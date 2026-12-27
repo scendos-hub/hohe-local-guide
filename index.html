@@ -368,22 +368,22 @@
   </style>
 <style>
 .hotel-wrap.customLogo{background:none;border:0;box-shadow:none;overflow:visible}
-.badge{display:grid;place-items:center;position:relative;box-sizing:border-box;width:var(--side,40px);height:var(--side,40px);color:#141414;background:white;border:1.5px solid #161616;border-radius:24%;filter:drop-shadow(0 2px 2px #0003);pointer-events:auto}
-.badge svg{width:90%;height:88%;position:relative}
-.badge.v2,.badge.v4,.badge.v5{background:#111;color:white;border:1.5px solid white}
-.badge.v3,.badge.v4{border-radius:50%}
-.badge.v3 svg,.badge.v4 svg{width:81%}
-.badge.v4{border-radius:50% 50% 50% 12%;transform:translateY(-66%) rotate(-45deg)}
-.badge.v4 svg{transform:rotate(45deg)}
-.badge.v5 svg{height:83%}
+.badge{display:grid;place-items:center;position:relative;box-sizing:border-box;width:var(--side,40px);height:var(--side,40px);color:#141414;background:white;border:1.5px solid transparent;border-radius:50%;filter:drop-shadow(0 2px 2px #0003)}
+.badge .wordmark{width:81%;height:88%;position:relative}
+.badge .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--side,40px);height:var(--side,40px);pointer-events:none}
+.badge circle{fill:none;stroke:#161616;stroke-width:var(--line);r:calc(50% - var(--line)/2)}
+.badge.v0{--line:1.5px}
+.badge.v1{--line:1.8px}
+.badge.v2{--line:2.1px}
+.badge.v3{--line:0px}
 #lab{flex:none;background:white;position:relative;border-top:1px solid #ddd;padding:max(10px,env(safe-area-inset-top)) 12px 10px;color:#191919;font:13px system-ui;z-index:5}
 #lab button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #dedede;border-radius:11px;padding:6px}
 #lab .tools,#lab label{display:flex;align-items:center;gap:6px}
 #lab strong{margin-right:auto;font-size:14px}
-#lab .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0;--side:36px;--hotel-red:#d52b2b}
+#lab .samples{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0;--side:40px}
 #lab .samples button{padding:3px 0 6px;min-width:0}
 #lab .samples button>div{height:48px;display:grid;place-items:center}
-#lab .samples .v4{transform:translateY(-5px) rotate(-45deg)}
+#lab small{font-size:11px;display:block;line-height:1.4}#lab b{font-size:12px}
 #lab .samples [aria-pressed=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414;background:#f2f2f0;font-weight:bold}
 #lab input{accent-color:black;flex:1;min-width:60px}
 #lab.folded .samples,#lab.folded label{display:none}
@@ -1435,39 +1435,39 @@ function logoLab(marker){
  const h='<path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/>';
  const o='<ellipse cx="230.5" cy="192" rx="8.5" ry="10.5"/><ellipse cx="278.5" cy="192" rx="8.5" ry="10.5"/><path fill-rule="evenodd" d="M254 214A54.5 65.5 0 1 1 254 345A54.5 65.5 0 1 1 254 214M254 218A29 62 0 1 0 254 342A29 62 0 1 0 254 218"/>';
  const full=h+o+'<path d="M278 335L322 307M419 378L438 366" stroke="currentColor" stroke-width="3.6"/><g transform="translate(232 58)">'+h+'</g><path fill-rule="evenodd" d="M532 308L458 354C467 403 512 409 537 374L541 377C500 431 433 396 433 338C433 264 513 250 532 308M456 350L511 317C502 248 449 274 456 350"/><path fill="none" stroke="currentColor" stroke-width="4" d="M122 372C112 362 94 366 94 376C94 390 124 385 124 401C124 416 101 416 91 403M135 367H170M152 367V413M178 413L201 367L223 413M187 395H215M233 366L253 392L273 366M253 392V413"/>';
- const names=['기존','화이트','블랙','원형','위치 핀','모노그램'];
- const wrap=marker.getElement(), original=wrap.innerHTML;
+ const names=['기존 1.5px','1.8px','2.1px','테두리 없음'];
+ const wrap=marker.getElement();
+ wrap.classList.add('customLogo');
  const lab=document.createElement('section');
  lab.id='lab';
- lab.innerHTML='<div class="tools"><strong>호텔 아이콘</strong><button id="homeHotel">호텔로</button><button id="swap">기존과 비교</button><button id="fold">접기</button></div><div class="samples"></div><label>새 아이콘 크기 <input type="range" min="30" max="54" step="2" value="40"><output>40 px</output></label>';
+ lab.innerHTML='<div class="tools"><strong>원형 테두리</strong><button id="homeHotel">호텔로</button><button id="swap"></button><button id="fold">접기</button></div><div class="samples"></div><label>아이콘 크기 <input type="range" min="30" max="54" step="2" value="40"><output>40 px</output></label>';
  document.querySelector('.app').prepend(lab);
  const slider=lab.querySelector('input'),grid=lab.querySelector('.samples');
- function badge(i){return '<span class="badge v'+i+'"><svg aria-hidden="true" fill="currentColor" viewBox="'+(i===5?'188 170 132 186':'34 60 515 362')+'">'+(i===5?o:full)+'</svg></span>'}
- let current=1,last=1;
+ function badge(i){return '<span class="badge v'+i+'"><svg class="ring" aria-hidden="true"><circle cx="50%" cy="50%"/></svg><svg class="wordmark" aria-hidden="true" fill="currentColor" viewBox="34 60 515 362">'+full+'</svg></span>'}
+ let current=0,last=1;
  function select(i){
    current=i;if(i)last=i;
-   wrap.classList.toggle('customLogo',!!i);
-   wrap.innerHTML=i?badge(i):original;
-   marker.setOffset([i?+slider.value/2:15,0]);
+   wrap.innerHTML=badge(i);
+   marker.setOffset([+slider.value/2,0]);
    [...grid.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
-   lab.querySelector('#swap').textContent=i?'기존과 비교':names[last]+' 보기';
+   lab.querySelector('#swap').textContent=i?'C1과 비교':'C'+(last+1)+' 보기';
  }
  names.forEach((name,i)=>{
    const btn=document.createElement('button');
-   btn.innerHTML='<div>'+(i?badge(i):'<span class="hotel-wrap compact-hotel" style="--hotel-red:#D52B2B">'+original+'</span>')+'</div><small>'+(i?'ABCDE'[i-1]+' · ':'')+name+'</small>';
+   btn.innerHTML='<div>'+badge(i)+'</div><b>C'+(i+1)+'</b><small>'+name+'</small>';
    btn.onclick=()=>select(i);grid.append(btn);
  });
  slider.oninput=()=>{
    document.documentElement.style.setProperty('--side',slider.value+'px');
    lab.querySelector('output').textContent=slider.value+' px';
-   if(current)marker.setOffset([+slider.value/2,0]);
+   marker.setOffset([+slider.value/2,0]);
  };
  lab.querySelector('#swap').onclick=()=>select(current?0:last);
  lab.querySelector('#homeHotel').onclick=()=>map.easeTo({center:marker.getLngLat(),zoom:16.2});
  lab.querySelector('#fold').onclick=e=>{
    e.target.textContent=lab.classList.toggle('folded')?'펼치기':'접기';map.resize();
  };
- select(1);map.resize();map.jumpTo({center:marker.getLngLat()});
+ select(0);map.resize();map.jumpTo({center:marker.getLngLat()});
 }
 function compareHotelSizes(marker){
   const wrap=marker.getElement();
