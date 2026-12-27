@@ -4,11 +4,11 @@ function seoulDay(now = Date.now()){
 }
 function specialService(place, day = seoulDay()){
   const h=place.hours;
-  if(h?.applyClosures){
+  if(h && h.applyClosures !== false && (h.monthlyClosed || h.closedDates)){
     const d=new Date(day+"T00:00:00Z");
     const rule=h.monthlyClosed;
-    const monthly=rule && rule.weekday===["sun","mon","tue","wed","thu","fri","sat"][d.getUTCDay()] && rule.weeks.includes(Math.ceil(d.getUTCDate()/7));
-    if(monthly || h.closedDates?.includes(day)){
+    const monthly=rule && rule.weekday===["sun","mon","tue","wed","thu","fri","sat"][d.getUTCDay()] && Array.isArray(rule.weeks) && rule.weeks.includes(Math.ceil(d.getUTCDate()/7));
+    if(monthly || (Array.isArray(h.closedDates) && h.closedDates.includes(day))){
       return {active:true,closed:true,message:{ko:"오늘은 휴무입니다.",en:"Closed today.",ja:"本日は休業です。",zhHans:"今日休息。",zhHant:"今日公休。"}};
     }
   }
