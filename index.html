@@ -372,7 +372,22 @@
     .red-options button{display:grid;justify-items:center;gap:6px;padding:7px 0;border:0;border-radius:12px;font:bold 13px Arial;color:#282420;cursor:pointer;background:white}
     .red-options button[aria-pressed=true]{background:#eeeae5;outline:1px solid #b8ada2}
   </style>
-</head>
+<style>
+#swatches{flex:none;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#fff;color:#282923;border-bottom:1px solid #ddd;font:13px system-ui;position:relative;z-index:6}
+#swatches header,#swatches footer{display:flex;align-items:center;gap:6px}
+#swatches header strong{font-size:15px;margin-right:auto}
+#swatches button,#swatches select{font:inherit;background:white;color:inherit;border:1px solid #ddd;border-radius:9px;padding:6px;cursor:pointer}
+#swatches .palette{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+#swatches .palette button{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 1px;background:#f8f8f6;border:1px solid transparent;font-size:12px}
+#swatches .place-marker{flex:none;pointer-events:none}
+#swatches .palette [aria-pressed=true]{border-color:#242424;box-shadow:inset 0 0 0 1px #242424;background:white;font-weight:700}
+#swatches footer output{margin-right:auto;font:12px monospace}
+#swatches footer button{padding:5px 8px;font-size:12px}
+#swatches footer [aria-pressed=true]{background:#222;color:white;border-color:#222}
+#swatches.fold .palette,#swatches.fold footer{display:none}
+html[data-tint] .place-marker.spot{background:var(--spot)}
+@media(max-width:359px){#swatches .palette button{flex-direction:column}}
+</style></head>
 
 <body>
 <main class="app">
@@ -1469,6 +1484,38 @@ const legacyHotelTest = introQuery.has("test") &&
   (introQuery.has("hotelRed") || ["30","36"].includes(introQuery.get("hotelSize")));
 const hoheWordmark = `<svg aria-hidden="true" fill="currentColor" viewBox="34 60 515 362"><path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/><ellipse cx="230.5" cy="192" rx="8.5" ry="10.5"/><ellipse cx="278.5" cy="192" rx="8.5" ry="10.5"/><path fill-rule="evenodd" d="M254 214A54.5 65.5 0 1 1 254 345A54.5 65.5 0 1 1 254 214M254 218A29 62 0 1 0 254 342A29 62 0 1 0 254 218"/><path d="M278 335L322 307M419 378L438 366" stroke="currentColor" stroke-width="3.6"/><g transform="translate(232 58)"><path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/></g><path fill-rule="evenodd" d="M532 308L458 354C467 403 512 409 537 374L541 377C500 431 433 396 433 338C433 264 513 250 532 308M456 350L511 317C502 248 449 274 456 350"/><path fill="none" stroke="currentColor" stroke-width="4" d="M122 372C112 362 94 366 94 376C94 390 124 385 124 401C124 416 101 416 91 403M135 367H170M152 367V413M178 413L201 367L223 413M187 395H215M233 366L253 392L273 366M253 392V413"/></svg>`;
 
+function spotColors(){
+ const tones=[['기존',''],['A 하늘','#90BDD3'],['B 코랄','#EF9682'],['C 연보라','#ACA7DA'],['D 민트','#80C9B9'],['E 로즈','#DB91A6']];
+ const stops=[['신설동',127.0266,37.57622,16.1],['시청',126.9773,37.5672,15.4],['성수',127.0597,37.5404,15.4]];
+ const panel=document.createElement('section');
+ panel.id='swatches';
+ panel.innerHTML='<header><strong>관광지 색상</strong><button id="compare"></button><button id="hideColors">접기</button></header><div class="palette"></div><footer><output></output></footer>';
+ document.querySelector('.app').prepend(panel);
+ const grid=panel.querySelector('.palette'),foot=panel.querySelector('footer'),swap=panel.querySelector('#compare');
+ let current=1,last=1;
+ function paint(i){
+  current=i;if(i)last=i;
+  const root=document.documentElement;
+  root.toggleAttribute('data-tint',!!i);
+  root.style.setProperty('--spot',tones[i][1]);
+  [...grid.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+  swap.textContent=i?'기존과 비교':tones[last][0]+' 보기';
+  foot.querySelector('output').textContent=tones[i][1]||'기존 색상';
+ }
+ tones.forEach(([name,color],i)=>{
+   const b=document.createElement('button');
+   b.innerHTML='<span aria-hidden="true" class="place-marker spot" style="background:'+(color||'#FEF3E2')+'">'+categoryIcon('spot')+'</span>'+name;
+   b.onclick=()=>paint(i);grid.append(b);
+ });
+ stops.forEach(([name,x,y,zoom],i)=>{
+   const b=document.createElement('button');b.textContent=name;
+   b.onclick=()=>{closeSheet();map.jumpTo({center:[x,y],zoom});for(const btn of foot.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===b))};
+   foot.append(b);
+ });
+ swap.onclick=()=>paint(current?0:last);
+ panel.querySelector('#hideColors').onclick=e=>{e.target.textContent=panel.classList.toggle('fold')?'펼치기':'접기';map.resize()};
+ paint(1);map.resize();foot.querySelector('button').click();
+}
 function markerEl(place){
   if(place.category === "hotel"){
     const wrap = document.createElement("div");
@@ -1584,6 +1631,7 @@ map.on("load", async ()=>{
       if(!added && analyticsSelectedPlace && sheet.classList.contains("open"))renderVisit(analyticsSelectedPlace);
     }
     refreshServicePins();
+    spotColors();
     onSeoulDayChange(refreshServicePins);
     if(photoDemo){
       const demoHotel=places.find(place=>place.category==="hotel");
