@@ -526,8 +526,8 @@
   </div>
 </div>
 
-<script src="./special-service.js?v=hours1225"></script>
-<script src="./guide-filters.js?v=release1225"></script>
+<script src="./special-service.js?v=closures1227"></script>
+<script src="./guide-filters.js?v=loading1227"></script>
 <script src="./analytics.js?v=anon1216"></script>
 <script>
 let places = [];
@@ -1481,6 +1481,40 @@ function markerEl(place){
   return el;
 }
 
+async function loadSeoulAdditions(baseline){
+  for(let attempt=1;attempt<=2;attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),attempt*15000);
+    try{
+      const response=await fetch("./seoul-49.json",{cache:"no-store",signal:controller.signal});
+      if(!response.ok) throw new Error("Seoul additions HTTP "+response.status);
+      const rows=await response.json();
+      if(!Array.isArray(rows)) throw new Error("Expected an array of Seoul additions");
+      const names=new Set(baseline.map(p=>p.name.trim()));
+      const valid=rows.filter((p,i)=>{
+        if(!p || typeof p.name!=="string" || !p.name.trim() || names.has(p.name.trim()) ||
+           !["food","cafe","bar"].includes(p.category) ||
+           !Number.isFinite(p.lat) || Math.abs(p.lat)>90 ||
+           !Number.isFinite(p.lng) || Math.abs(p.lng)>180 ||
+           !Array.isArray(p.guideTags) || !p.guideTags.every(t=>typeof t==="string") ||
+           (p.soloDishes!=null && (!Array.isArray(p.soloDishes) || !p.soloDishes.every(Array.isArray)))){
+          console.warn("Skipping invalid or duplicate Seoul row",i+1,p?.name);
+          return false;
+        }
+        names.add(p.name.trim());
+        return true;
+      });
+      if(!valid.length) throw new Error("No valid Seoul additions");
+      return valid;
+    }catch(error){
+      if(attempt===2) throw error;
+      console.warn("Retrying Seoul additions",error);
+    }finally{
+      clearTimeout(timer);
+    }
+  }
+}
+
 map.on("load", async ()=>{
   try {
     const response = await fetch("./places.json", { cache: "no-store" });
@@ -1489,25 +1523,7 @@ map.on("load", async ()=>{
     const data = await response.json();
     const baseline = Array.isArray(data) ? data : data.places;
     const reviewOnly = location.hostname !== "hohe-local-guide.vercel.app" && new URLSearchParams(location.search).get("review")==="49";
-    let additions = [];
-    const controller = new AbortController();
-    const deadline = setTimeout(()=>controller.abort(),6000);
-    try {
-      const response = await fetch("./seoul-49.json",{cache:"no-store",signal:controller.signal});
-      if(!response.ok) throw new Error("Seoul additions unavailable");
-      const rows = await response.json();
-      if(!Array.isArray(rows) || rows.length!==49 || !rows.every(p=>p && typeof p.name==="string" && p.name.trim() &&
-        ["food","cafe","bar"].includes(p.category) && Number.isFinite(p.lat) && Math.abs(p.lat)<=90 &&
-        Number.isFinite(p.lng) && Math.abs(p.lng)<=180 && Array.isArray(p.guideTags)))
-        throw new Error("Invalid Seoul additions");
-      additions = rows;
-    } catch(error) {
-      if(reviewOnly) throw error;
-      console.warn("Showing the base guide only",error);
-    } finally {
-      clearTimeout(deadline);
-    }
-    places = (reviewOnly ? baseline.filter(p=>p.category==="hotel") : baseline).concat(additions);
+    places = reviewOnly ? baseline.filter(p=>p.category==="hotel") : baseline.slice();
 
     // These two shops occupy the same building. Keep their true coordinates,
     // but separate the 36px icons by a few pixels so both remain tappable.
@@ -1522,7 +1538,7 @@ map.on("load", async ()=>{
       "하우스 노웨어 서울": [21, 0]
     };
 
-    places.forEach(place=>{
+    function addMarker(place){
       const marker = new maplibregl.Marker({
         element: markerEl(place),
         anchor: place.category==="hotel" ? "right" : "center",
@@ -1534,21 +1550,23 @@ map.on("load", async ()=>{
       if(place.category==="hotel" && introQuery.has("test") && !introQuery.has("hotelRed") &&
          ["30","36"].includes(introQuery.get("hotelSize")))compareHotelSizes(marker);
       if(place.category !== "experience") bounds.extend([place.lng,place.lat]);
-    });
+    }
+    places.forEach(addMarker);
 
-    if(places.length) initGuideFilters({
+    const refreshFilters=initGuideFilters({
       map, places, markers:guideMarkers, locale, hasHotelPick, hotelPickLabel,
       closeSheet, categoryIcon
     });
-    function refreshServicePins(){
-      if(choiceDialog.open)choiceDialog.close();
+    function refreshServicePins(added=null){
+      if(!added && choiceDialog.open)choiceDialog.close();
       for(const [p,el] of guideMarkers){
-        if(!p.specialService && !p.hours?.applyClosures)continue;
+        if(added && !added.has(p)) continue;
+        if(!p.specialService && !p.hours?.monthlyClosed && !p.hours?.closedDates)continue;
         const state=specialService(p);
         el.classList.toggle("service-paused",!!state?.active);
         el.setAttribute("aria-label",[primaryName(p),p.name,state?.active && serviceLabel(state,locale)].filter(Boolean).join(" "));
       }
-      if(analyticsSelectedPlace && sheet.classList.contains("open"))renderVisit(analyticsSelectedPlace);
+      if(!added && analyticsSelectedPlace && sheet.classList.contains("open"))renderVisit(analyticsSelectedPlace);
     }
     refreshServicePins();
     onSeoulDayChange(refreshServicePins);
@@ -1556,6 +1574,24 @@ map.on("load", async ()=>{
       const demoHotel=places.find(place=>place.category==="hotel");
       if(demoHotel)openPlace(demoHotel);
     }
+    let additions;
+    try{
+      additions=await loadSeoulAdditions(baseline);
+    }catch(error){
+      if(reviewOnly) throw error;
+      console.warn("Showing the base guide only",error);
+      return;
+    }
+    for(const place of additions){
+      try{
+        addMarker(place);
+        places.push(place);
+      }catch(error){
+        console.warn("Could not add marker",place.name,error);
+      }
+    }
+    refreshServicePins(new Set(additions));
+    refreshFilters();
     if (reviewOnly && places.length) {
       map.fitBounds(bounds,{
         padding:{top:85,right:44,bottom:90,left:44},
