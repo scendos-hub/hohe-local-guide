@@ -183,6 +183,12 @@
       background:var(--hotel-red);border:2px solid #fff;border-radius:11px;
       box-shadow:0 2px 7px #17223745;
     }
+    .hotel-wrap.hohe-logo{
+      width:36px;height:36px;display:grid;place-items:center;
+      box-sizing:border-box;background:#fff;color:#141414;border:1px solid #161616;
+      border-radius:50%;box-shadow:none;filter:drop-shadow(0 2px 2px #0003);
+    }
+    .hohe-logo svg{width:81%;height:88%;pointer-events:none}
     .hotel-wrap>.hotel{
       flex:none;width:32px;height:32px;background:transparent;
       border:0;border-radius:0;box-shadow:none;
@@ -1459,13 +1465,22 @@ function styleHotelMarker(wrap){
   panel.children[Number(selected)].click();
   document.querySelector(".app").append(panel);
 }
+const legacyHotelTest = introQuery.has("test") &&
+  (introQuery.has("hotelRed") || ["30","36"].includes(introQuery.get("hotelSize")));
+const hoheWordmark = `<svg aria-hidden="true" fill="currentColor" viewBox="34 60 515 362"><path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/><ellipse cx="230.5" cy="192" rx="8.5" ry="10.5"/><ellipse cx="278.5" cy="192" rx="8.5" ry="10.5"/><path fill-rule="evenodd" d="M254 214A54.5 65.5 0 1 1 254 345A54.5 65.5 0 1 1 254 214M254 218A29 62 0 1 0 254 342A29 62 0 1 0 254 218"/><path d="M278 335L322 307M419 378L438 366" stroke="currentColor" stroke-width="3.6"/><g transform="translate(232 58)"><path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/></g><path fill-rule="evenodd" d="M532 308L458 354C467 403 512 409 537 374L541 377C500 431 433 396 433 338C433 264 513 250 532 308M456 350L511 317C502 248 449 274 456 350"/><path fill="none" stroke="currentColor" stroke-width="4" d="M122 372C112 362 94 366 94 376C94 390 124 385 124 401C124 416 101 416 91 403M135 367H170M152 367V413M178 413L201 367L223 413M187 395H215M233 366L253 392L273 366M253 392V413"/></svg>`;
+
 function markerEl(place){
   if(place.category === "hotel"){
     const wrap = document.createElement("div");
-    wrap.className = "hotel-wrap compact-hotel";
     wrap.setAttribute("aria-label", primaryName(place));
-    wrap.innerHTML = `<div class="place-marker hotel">${categoryIcon(place.category)}</div><div class="hotel-label">HOHE</div>`;
-    styleHotelMarker(wrap);
+    if(legacyHotelTest){
+      wrap.className = "hotel-wrap compact-hotel";
+      wrap.innerHTML = `<div class="place-marker hotel">${categoryIcon(place.category)}</div><div class="hotel-label">HOHE</div>`;
+      styleHotelMarker(wrap);
+    }else{
+      wrap.className = "hotel-wrap hohe-logo";
+      wrap.innerHTML = hoheWordmark;
+    }
     wrap.addEventListener("click",e=>chooseMarker(e,place));
     return wrap;
   }
@@ -1541,8 +1556,8 @@ map.on("load", async ()=>{
     function addMarker(place){
       const marker = new maplibregl.Marker({
         element: markerEl(place),
-        anchor: place.category==="hotel" ? "right" : "center",
-        offset: place.category==="hotel" ? [15,0] : overlappingMarkerOffsets[place.name] || [0, 0]
+        anchor: place.category==="hotel" && legacyHotelTest ? "right" : "center",
+        offset: place.category==="hotel" ? (legacyHotelTest ? [15,0] : [0,0]) : overlappingMarkerOffsets[place.name] || [0, 0]
       })
         .setLngLat([place.lng,place.lat])
         .addTo(map);
