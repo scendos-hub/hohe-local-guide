@@ -330,10 +330,11 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     if(mode==="picks") button.title=hotelPickLabel;
     button.onclick=()=>commit(fresh(mode));
   });
-  onSeoulDayChange(()=>{
+  function refreshResults(){
     commit(active,true);
     if(dialog.open) updateDraft();
-  });
+  }
+  onSeoulDayChange(refreshResults);
   nav.hidden=false;
   more.querySelector("span").textContent=label("filter");
   byId("filterTitle").textContent=label("filter");
@@ -354,4 +355,5 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     const box=dialog.getBoundingClientRect();
     if(event.clientY<box.top || event.clientY>box.bottom || event.clientX<box.left || event.clientX>box.right) dialog.close();
   };
+  return refreshResults;
 }
