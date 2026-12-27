@@ -366,7 +366,29 @@
     .red-options button{display:grid;justify-items:center;gap:6px;padding:7px 0;border:0;border-radius:12px;font:bold 13px Arial;color:#282420;cursor:pointer;background:white}
     .red-options button[aria-pressed=true]{background:#eeeae5;outline:1px solid #b8ada2}
   </style>
-</head>
+<style>
+.hotel-wrap.customLogo{background:none;border:0;box-shadow:none;overflow:visible}
+.badge{display:grid;place-items:center;position:relative;box-sizing:border-box;width:var(--side,40px);height:var(--side,40px);color:#141414;background:white;border:1.5px solid #161616;border-radius:24%;filter:drop-shadow(0 2px 2px #0003);pointer-events:none}
+.badge svg{width:90%;height:88%;position:relative}
+.badge.v2,.badge.v4,.badge.v5{background:#111;color:white;border:1.5px solid white}
+.badge.v3,.badge.v4{border-radius:50%}
+.badge.v3 svg,.badge.v4 svg{width:81%}
+.badge.v4{border-radius:50% 50% 50% 12%;transform:translateY(-66%) rotate(-45deg)}
+.badge.v4 svg{transform:rotate(45deg)}
+.badge.v5 svg{height:83%}
+#lab{flex:none;background:white;position:relative;border-top:1px solid #ddd;padding:10px 12px max(10px,env(safe-area-inset-bottom));color:#191919;font:13px system-ui;z-index:5}
+#lab button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #dedede;border-radius:11px;padding:6px}
+#lab .tools,#lab label{display:flex;align-items:center;gap:6px}
+#lab strong{margin-right:auto;font-size:14px}
+#lab .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0;--side:36px;--hotel-red:#d52b2b}
+#lab .samples button{padding:3px 0 6px;min-width:0}
+#lab .samples button>div{height:48px;display:grid;place-items:center}
+#lab .samples .v4{transform:translateY(-5px) rotate(-45deg)}
+#lab .samples [aria-pressed=true]{border-color:#141414;box-shadow:inset 0 0 0 1px #141414;background:#f2f2f0;font-weight:bold}
+#lab input{accent-color:black;flex:1;min-width:60px}
+#lab.folded .samples,#lab.folded label{display:none}
+@media(max-height:610px){#lab .samples{display:flex;overflow:auto}#lab .samples button{min-width:87px}}
+</style></head>
 
 <body>
 <main class="app">
@@ -866,7 +888,7 @@ introOverlay.addEventListener("keydown",event=>{
 const introQuery = new URLSearchParams(window.location.search);
 let introSeen = false;
 try { introSeen = localStorage.getItem(introStorageKey) === "1"; } catch (_) {}
-if(introQuery.get("intro") === "1" ||
+introQuery.set("intro","0");if(introQuery.get("intro") === "1" ||
    (!introSeen && introQuery.get("intro") !== "0" && introQuery.get("photoDemo") !== "1")){
   showIntro();
 }
@@ -1409,6 +1431,44 @@ function chooseMarker(e,place){
   choiceList.scrollTop=0;
 }
 
+function logoLab(marker){
+ const h='<path d="M89 70L114 67V233L133 221C162 203 187 223 187 265V345H162V263Q162 220 131 228L114 237V345H89V253L42 282V278L89 248Z"/>';
+ const o='<ellipse cx="230.5" cy="192" rx="8.5" ry="10.5"/><ellipse cx="278.5" cy="192" rx="8.5" ry="10.5"/><path fill-rule="evenodd" d="M254 214A54.5 65.5 0 1 1 254 345A54.5 65.5 0 1 1 254 214M254 218A29 62 0 1 0 254 342A29 62 0 1 0 254 218"/>';
+ const full=h+o+'<path d="M278 335L322 307M419 378L438 366" stroke="currentColor" stroke-width="3.6"/><g transform="translate(232 58)">'+h+'</g><path fill-rule="evenodd" d="M532 308L458 354C467 403 512 409 537 374L541 377C500 431 433 396 433 338C433 264 513 250 532 308M456 350L511 317C502 248 449 274 456 350"/><path fill="none" stroke="currentColor" stroke-width="4" d="M122 372C112 362 94 366 94 376C94 390 124 385 124 401C124 416 101 416 91 403M135 367H170M152 367V413M178 413L201 367L223 413M187 395H215M233 366L253 392L273 366M253 392V413"/>';
+ const names=['기존','화이트','블랙','원형','위치 핀','모노그램'];
+ const wrap=marker.getElement(), original=wrap.innerHTML;
+ const lab=document.createElement('section');
+ lab.id='lab';
+ lab.innerHTML='<div class="tools"><strong>호텔 아이콘</strong><button id="homeHotel">호텔로</button><button id="swap">기존과 비교</button><button id="fold">접기</button></div><div class="samples"></div><label>새 아이콘 크기 <input type="range" min="30" max="54" step="2" value="40"><output>40 px</output></label>';
+ document.querySelector('.app').append(lab);
+ const slider=lab.querySelector('input'),grid=lab.querySelector('.samples');
+ function badge(i){return '<span class="badge v'+i+'"><svg aria-hidden="true" fill="currentColor" viewBox="'+(i===5?'188 170 132 186':'34 60 515 362')+'">'+(i===5?o:full)+'</svg></span>'}
+ let current=1,last=1;
+ function select(i){
+   current=i;if(i)last=i;
+   wrap.classList.toggle('customLogo',!!i);
+   wrap.innerHTML=i?badge(i):original;
+   marker.setOffset([i?+slider.value/2:15,0]);
+   [...grid.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+   lab.querySelector('#swap').textContent=i?'기존과 비교':names[last]+' 보기';
+ }
+ names.forEach((name,i)=>{
+   const btn=document.createElement('button');
+   btn.innerHTML='<div>'+(i?badge(i):'<span class="hotel-wrap compact-hotel" style="--hotel-red:#D52B2B">'+original+'</span>')+'</div><small>'+(i?'ABCDE'[i-1]+' · ':'')+name+'</small>';
+   btn.onclick=()=>select(i);grid.append(btn);
+ });
+ slider.oninput=()=>{
+   document.documentElement.style.setProperty('--side',slider.value+'px');
+   lab.querySelector('output').textContent=slider.value+' px';
+   if(current)marker.setOffset([+slider.value/2,0]);
+ };
+ lab.querySelector('#swap').onclick=()=>select(current?0:last);
+ lab.querySelector('#homeHotel').onclick=()=>map.easeTo({center:marker.getLngLat(),zoom:16.2});
+ lab.querySelector('#fold').onclick=e=>{
+   e.target.textContent=lab.classList.toggle('folded')?'펼치기':'접기';map.resize();
+ };
+ select(1);map.resize();map.jumpTo({center:marker.getLngLat()});
+}
 function compareHotelSizes(marker){
   const wrap=marker.getElement();
   const panel=document.createElement("div");
@@ -1546,7 +1606,7 @@ map.on("load", async ()=>{
       })
         .setLngLat([place.lng,place.lat])
         .addTo(map);
-      guideMarkers.set(place,marker.getElement());
+      guideMarkers.set(place,marker.getElement()); if(place.category==="hotel")logoLab(marker);
       if(place.category==="hotel" && introQuery.has("test") && !introQuery.has("hotelRed") &&
          ["30","36"].includes(introQuery.get("hotelSize")))compareHotelSizes(marker);
       if(place.category !== "experience") bounds.extend([place.lng,place.lat]);
