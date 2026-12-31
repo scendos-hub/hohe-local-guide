@@ -17,11 +17,11 @@ input,button{border:1px solid #ced7d0;border-radius:9px;padding:10px;background:
 <section><header>GOOGLE ANALYTICS 4 · 운영 지도</header><div id="gaHistory"></div><p>Google 수집 종료 전의 28일 보관 기록입니다. 날짜 선택과 무관하며, 각 행동의 사용자 수는 서로 겹칠 수 있습니다. 분석에 동의한 이용자가 대상이며 직원 접속도 포함될 수 있습니다. Vercel과 합산하지 않습니다.</p></section><header>가이드 행동 분석 · 운영 지도</header><p>한국 시간 기준 · 일별 합계만 저장하며 Vercel 및 Google 수치와 합산하지 않습니다.</p>
 <div class="grid" id="cards"></div>
 <section><h2>일별 페이지 열기</h2><p id="peak"></p><div id="chart"></div><div class="spread" id="axis"></div><details><summary>날짜별 수치</summary><div id="days"></div></details></section>
-<div class="grid"><article id="top"></article><article id="likes"></article></div>
+<article id="top"></article>
 <section id="places"></section><div class="grid" id="groups"></div>
 <section><h2>투숙객 100명당 호텔 QR 열기</h2><div class="row">기간 내 실투숙객 수 <input id="guest" type="number" min="1" step="1" placeholder="명"><strong id="ratio">—</strong></div><p>QR 링크를 연 횟수 ÷ 실투숙객 수 × 100입니다. 반복 방문이 포함되며 투숙객 수는 서버에 전송하지 않습니다.</p></section>
 <p>서울 시간 기준 · 수집 전 날짜는 — 표시. 동일 길이의 직전 기간 전체가 없으면 비교를 생략합니다. 오늘은 진행 중입니다. 국가·언어·기기·유입은 페이지 열기 기준, 카테고리는 상세 조회 기준입니다. 길찾기는 외부 지도 클릭, 공유는 공유창 완료 또는 링크 복사입니다.</p>
-<p>평균 표시 시간은 화면에 표시된 총시간을 페이지 열기 횟수로 나눈 추정치입니다. 마지막 전송은 누락될 수 있습니다. 추천은 기간과 무관한 현재 합계입니다.</p>
+<p>평균 표시 시간은 화면에 표시된 총시간을 페이지 열기 횟수로 나눈 추정치입니다. 마지막 전송은 누락될 수 있습니다.</p>
 </div></main>
 <script>
 const $=x=>document.querySelector(x),el=(tag,parent,value)=>{const n=document.createElement(tag);parent.append(n);if(value!=null)n.textContent=value;return n}
@@ -78,9 +78,6 @@ function render(d){
  $('#axis').replaceChildren();for(const x of new Set([series[0][0],series.at(-1)[0]]))el('small',$('#axis'),x)
  table($('#days'),'일별 방문',['날짜','열기'],series)
  table($('#top'),'인기 장소 TOP 10',['장소','조회','길찾기'],c.table.filter(r=>r[1]).slice(0,10).map(([p,v,n,g])=>[p,v,n+g]))
- table($('#likes'),'추천 순위 · 현재',['장소','추천'],d.likes?.filter(r=>r[1])||[])
- if(d.likes&&!d.likes.some(r=>r[1]))$('#likes p').textContent=d.likes.length+'곳 연결 · 현재 추천 없음'
- if(!d.likes)$('#likes p').textContent='추천 원본 미연결 · 미집계'
  table($('#places'),'장소별 행동',['장소','조회','길찾기','네이버','구글','사진','예약 링크'],c.table.map(([p,v,n,g,f,b])=>[p,v,n+g,n,g,f,b]))
  $('#groups').replaceChildren()
  for(const [k,list] of Object.entries(c.groups)){
