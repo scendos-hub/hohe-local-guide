@@ -361,6 +361,10 @@
 #bibButton:focus-visible{outline:2px solid #b30000}
 #bibInfo{margin:9px 0;padding:11px 13px;border-radius:12px;background:#fff4f2;color:#462b29;font-size:13px;line-height:1.55;word-break:keep-all}
 #bibInfo strong{display:block;color:#ab1215;margin-bottom:3px}
+#ribbonButton:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -5px -7px -2px;background:transparent;border:none;border-radius:50%;padding:0;cursor:pointer}
+#ribbonButton:focus-visible{outline:2px solid #164da3}
+#ribbonButton:hover,#ribbonButton[aria-expanded=true],#bibInfo.ribbon-info{background:#eff5ff;color:#273c56}
+#bibInfo.ribbon-info strong{color:#164da3}
 </style>
   <link rel="stylesheet" href="./guide-filters.css?v=choose1225">
   <style>
@@ -462,6 +466,26 @@
             <path d="M287 460C301 321 388 292 384 428Q352 457 287 460"/>
           </svg>
         </button>
+        <button type="button" id="ribbonButton" hidden aria-controls="bibInfo" aria-expanded="false"><svg width="33" height="24" viewBox="55 72 402 272" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="blue-left" x1="0" y1=".3" x2="1" y2=".9"><stop stop-color="#104c94"/><stop offset=".18" stop-color="#82a9d5"/><stop offset=".44" stop-color="#2667a8"/><stop offset=".8" stop-color="#123d83"/><stop offset="1" stop-color="#0c1f52"/></linearGradient>
+<linearGradient id="blue-right" x1="0" y1=".8" x2="1" y2=".35"><stop stop-color="#081941"/><stop offset=".45" stop-color="#124993"/><stop offset=".68" stop-color="#2766a7"/><stop offset=".83" stop-color="#87acd6"/><stop offset="1" stop-color="#14589d"/></linearGradient>
+<linearGradient id="blue-tie" x1=".62" y1="0" x2=".42" y2="1"><stop stop-color="#16589b"/><stop offset=".25" stop-color="#89b2de"/><stop offset=".5" stop-color="#133e86"/><stop offset=".72" stop-color="#0d1e48"/><stop offset="1" stop-color="#174288"/></linearGradient>
+<linearGradient id="blue-tail" x1="0" y1=".3" x2="1" y2=".65"><stop stop-color="#09183e"/><stop offset=".32" stop-color="#12448d"/><stop offset=".7" stop-color="#2266a7"/><stop offset="1" stop-color="#5184bb"/></linearGradient>
+</defs>
+<path fill="url(#blue-tail)" d="M253 246L290 163Q325 185 373 236Q408 274 454 274L408 341C338 337 312 270 253 246"/>
+<path fill="#a0c5e9" opacity=".5" d="M253 246C312 270 338 337 408 341L411 337C341 333 315 266 255 242"/>
+<path fill="url(#blue-tail)" transform="translate(300 0) scale(-1 1)" d="M50 223Q104 274 186 323L242 259Q172 223 109 178Z"/>
+<path fill="#8eb2db" d="M111 319Q181 279 234 232L236 236Q182 284 114 323Z"/>
+<path fill="url(#blue-right)" d="M260 213L293 132Q381 61 389 79L427 148Q434 162 332 199Z"/>
+<path fill="#84acde" d="M292 142Q392 90 388 77Q378 66 293 132Z"/>
+<path fill="#09336c" d="M293 138Q388 86 382 77Q370 70 293 132Z"/>
+<path fill="url(#blue-tie)" d="M183 207L205 129L294 131L257 248Q254 252 244 246Z"/>
+<path fill="#7da7de" opacity=".65" d="M290 131L294 131L257 248L253 249Z"/>
+<path fill="url(#blue-left)" d="M70 148L114 77Q121 66 205 129L184 208Q62 161 70 148Z"/>
+<path fill="#5386bd" d="M70 148Q77 141 185 205L184 209Q69 164 70 148"/>
+<path fill="#0a3167" d="M71 151Q81 150 184 209Q75 167 71 151"/>
+</svg></button>
         <span class="hotel-pick-badge" id="hotelPickBadge" hidden></span>
       </div>
       <aside id="bibInfo" hidden><strong></strong><span></span></aside>
@@ -1291,26 +1315,46 @@ const bibCopy = {
  zhHans:["首尔米其林指南 2026 · 必比登推介","这家餐厅以实惠的价格提供优质美食，获米其林指南必比登推介。"],
  zhHant:["首爾米其林指南 2026 · 必比登推介","這家餐廳以實惠的價格提供優質美食，獲米其林指南必比登推介。"]
 };
-const bibButton=document.getElementById("bibButton"), bibInfo=document.getElementById("bibInfo");
-function toggleBib(open){
- bibInfo.hidden=!open;
- bibButton.setAttribute("aria-expanded",String(open));
+
+const ribbonPlaces = new Map([["아이덴티티커피랩","2027"],["다로베 서울숲점","2027"],["베통 성수","2027"],["세스크 멘슬","2027"],["묵정","2027"],["시칠리 한남",""],["만리지화 본점",""],["이태리재",""],["무교동 북어국집",""],["충무집",""],["홍연",""],["랑빠스81",""],["진가 연남",""],["레에스티우",""],["재인",""],["철철복집",""],["태극당",""],["사루카메",""],["교다이야",""],["금돼지식당",""],["우래옥",""],["필동면옥",""],["옥동식 합정","2023"],["하동관 명동본점","2023"],["광화문국밥","2023"],["큰기와집","2023"],["발우공양","2023"]]);
+const ribbonCopy={
+ ko:["블루리본서베이","한국의 맛집 가이드인 블루리본서베이에서 리본을 1개 이상 받은 곳이에요.","선정 이력"],
+ en:["Blue Ribbon Survey","This restaurant or café has earned at least one ribbon from Blue Ribbon Survey, a Korean dining guide.","Award history"],
+ ja:["ブルーリボンサーベイ","韓国のグルメガイド「ブルーリボンサーベイ」でリボンを1つ以上獲得したお店です。","受賞歴"],
+ zhHans:["蓝丝带美食指南","这家店曾获韩国美食指南《蓝丝带美食指南》授予至少一条蓝丝带。","获选记录"],
+ zhHant:["藍絲帶美食指南","這家店曾獲韓國美食指南《藍絲帶美食指南》頒發至少一條藍絲帶。","入選紀錄"]
+};
+const bibButton=document.getElementById("bibButton"),ribbonButton=document.getElementById("ribbonButton"),bibInfo=document.getElementById("bibInfo");
+const awardButtons=[bibButton,ribbonButton];
+let activeAward=null;
+function showAward(button){
+ activeAward=button;
+ for(const b of awardButtons)b.setAttribute("aria-expanded",String(button===b));
+ bibInfo.hidden=!button;
+ if(!button)return;
+ bibInfo.classList.toggle("ribbon-info",button===ribbonButton);
+ bibInfo.firstElementChild.textContent=button.title;
+ bibInfo.lastElementChild.textContent=button.dataset.body;
 }
 function renderBib(place){
- toggleBib(false);
+ showAward(null);
  bibButton.hidden=!bibNames.has(place.name);
- const [label,body]=bibCopy[locale]||bibCopy.en;
- bibButton.setAttribute("aria-label",label);
- bibButton.title=label;
- bibInfo.firstElementChild.textContent=label;
- bibInfo.lastElementChild.textContent=body;
+ ribbonButton.hidden=!ribbonPlaces.has(place.name);
+ const [title,body,history]=ribbonCopy[locale]||ribbonCopy.en;
+ const year=ribbonPlaces.get(place.name);
+ const copy=[bibCopy[locale]||bibCopy.en,[title+" · "+(year||history),body]];
+ awardButtons.forEach((button,i)=>{
+   button.title=copy[i][0];
+   button.dataset.body=copy[i][1];
+   button.setAttribute("aria-label",button.title);
+ });
 }
-bibButton.addEventListener("click",()=>toggleBib(bibInfo.hidden));
+for(const b of awardButtons)b.addEventListener("click",()=>showAward(activeAward===b?null:b));
 document.addEventListener("click",e=>{
- if(!bibInfo.hidden&&!bibButton.contains(e.target)&&!bibInfo.contains(e.target))toggleBib(false);
+ if(activeAward&&!activeAward.contains(e.target)&&!bibInfo.contains(e.target))showAward(null);
 });
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!bibInfo.hidden){e.stopImmediatePropagation();toggleBib(false);bibButton.focus()}
+ if(e.key==="Escape"&&activeAward){e.stopImmediatePropagation();activeAward.focus();showAward(null)}
 },true);
 
 function openPlace(place){
