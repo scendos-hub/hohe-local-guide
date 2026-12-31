@@ -31,16 +31,6 @@
     .hotel-pick-badge::before{content:"";width:19px;height:23px;flex:none;
       background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 29'%3E%3Cpath fill='%2395483B' d='M5 15 2 28l5-3 3 4 2-11 2 11 3-4 5 3-3-13Z'/%3E%3Ccircle cx='12' cy='10.5' r='10' fill='%2395483B' stroke='%23fffdf9'/%3E%3Cpath fill='white' d='m12 3.7 1.97 4.1 4.53.64-3.28 3.17.79 4.51L12 14l-4.01 2.12.79-4.51L5.5 8.44l4.53-.64Z'/%3E%3C/svg%3E")}
     .hotel-pick-badge[hidden]{display:none}
-    .pilot-likes{flex:0 0 auto}
-    .pilot-likes[hidden]{display:none}
-    .pilot-like-button{display:grid;justify-items:center;align-content:center;gap:4px;min-width:51px;min-height:53px;padding:3px 6px;border:0;border-radius:8px;background:transparent;color:#854336;font:inherit;cursor:pointer}
-    .pilot-like-caption{font-size:10px;line-height:1.1;font-weight:700;white-space:nowrap}
-    .pilot-like-count{font-size:16px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-    .pilot-like-button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
-    .pilot-like-button:hover,.pilot-like-button[aria-pressed="true"]{background:#F3E4DC}
-    .pilot-like-button[aria-pressed="true"] svg{fill:#854336;stroke:#854336}
-    .pilot-like-button:focus-visible{outline:2px solid #854336;outline-offset:1px}
-    .pilot-like-button:disabled{opacity:.65;cursor:wait}
     /* color ver1: hotel #95483B, food #C36D43, cafe #67584A, bar #34383B, spot #65727A; white icon strokes. */
     /* color ver2: approved marker backgrounds; dark strokes on light backgrounds. */
     :root{
@@ -492,13 +482,6 @@
       <div class="sheet-local" id="sheetLocal"></div>
       <div class="sheet-desc" id="sheetDesc"></div>
     </div>
-      <div class="pilot-likes" id="pilotLikes" hidden>
-        <button class="pilot-like-button" id="pilotLikeButton" type="button" aria-pressed="false" aria-label="Recommend">
-          <span class="pilot-like-count" id="pilotLikeLabel" aria-hidden="true">–</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10M14 5v5h5a2 2 0 0 1 2 2.35l-1.1 6A2 2 0 0 1 18 20H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2l4-7a2 2 0 0 1 3 2Z"/></svg>
-          <span class="pilot-like-caption" id="pilotLikeCaption" aria-hidden="true">Recommend</span>
-        </button>
-      </div>
   </div>
   <div class="visit-note" id="visitNote" hidden></div>
   <div class="place-tip" id="placeTip" hidden>
@@ -1208,76 +1191,6 @@ bookingLink.addEventListener("click",()=>{
 });
 
 
-const likePlaceId = ({lat,lng})=>"p-"+Math.round(lat*1e6)+"-"+Math.round(lng*1e6);
-const likeCopy = {
-  ko:["추천해요","추천 취소","불러오는 중","다시 시도","이 브라우저에서는 추천을 저장할 수 없어요."],
-  en:["Recommend","Remove recommendation","Loading","Try again","This browser cannot store your vote."],
-  ja:["おすすめ","おすすめを取り消す","読み込み中","再試行","このブラウザーでは保存できません。"],
-  zhHans:["推荐","取消推荐","加载中","重试","此浏览器无法保存点赞。"],
-  zhHant:["推薦","取消推薦","載入中","重試","此瀏覽器無法儲存按讚。"]
-}[locale];
-const likeBox=document.getElementById("pilotLikes");
-const likeButton=document.getElementById("pilotLikeButton");
-const likeCount=document.getElementById("pilotLikeLabel");
-document.getElementById("pilotLikeCaption").textContent=likeCopy[0];
-const likeKeyName="hohe-guide-voter-v1";
-// Preserve the manager's pause on public recommendations.
-const PUBLIC_RECOMMENDATIONS_ENABLED = false;
-let likeId="",likeState=null,likeSeq=0;
-function getLikeKey(create=false){
-  try {
-    let id=localStorage.getItem(likeKeyName);
-    if(!id&&create){
-      id=crypto.randomUUID();
-      localStorage.setItem(likeKeyName,id);
-    }
-    return id||null;
-  } catch { return null; }
-}
-function paintLike(message=""){
-  const count=likeState?.count;
-  likeCount.textContent=Number.isInteger(count)?String(count):"–";
-  likeButton.setAttribute("aria-pressed",String(!!likeState?.liked));
-  const name=message || ((likeState?.liked?likeCopy[1]:likeCopy[0])+
-    (Number.isInteger(count)?" ("+count+")":""));
-  likeButton.setAttribute("aria-label",name);
-  likeButton.title=name;
-}
-async function syncLike(next){
-  const place=likeId; if(!PUBLIC_RECOMMENDATIONS_ENABLED || !place)return;
-  const seq=++likeSeq;
-  const write=typeof next==="boolean";
-  const key=getLikeKey(write);
-  if(write&&!key){paintLike(likeCopy[4]);return;}
-  likeButton.disabled=true;
-  if(!likeState)paintLike(likeCopy[2]);
-  try{
-    const res=await fetch("/api/likes?place="+encodeURIComponent(place),{
-      cache:"no-store",method:write?"POST":"GET",
-      headers:write?{"Content-Type":"application/json"}:key?{"X-Hohe-Vote-Key":key}:{},
-      ...(write?{body:JSON.stringify({place,key,liked:next})}:{})
-    });
-    if(!res.ok)throw Error("request");
-    const state=await res.json();
-    if(!Number.isInteger(state.count)||state.count<0||typeof state.liked!=="boolean")throw Error("result");
-    if(seq===likeSeq){likeState=state;paintLike();}
-  }catch{
-    if(seq===likeSeq){likeState=null;paintLike(likeCopy[3]);}
-  }finally{
-    if(seq===likeSeq)likeButton.disabled=false;
-  }
-}
-function canRecommend(place){
-  return PUBLIC_RECOMMENDATIONS_ENABLED && place.category !== "hotel" && place.category !== "transport";
-}
-function displayLike(place){
-  ++likeSeq; likeState=null;
-  likeId=canRecommend(place) ? likePlaceId(place) : "";
-  likeBox.hidden=!likeId;
-  if(likeId){paintLike(likeCopy[2]);void syncLike();}
-}
-likeButton.addEventListener("click",()=>void syncLike(likeState?!likeState.liked:undefined));
-window.addEventListener("focus",()=>{if(likeId&&!likeButton.disabled&&sheet.classList.contains("open"))void syncLike();});
 
 const hotelPickBadge = document.getElementById("hotelPickBadge");
 const hotelPickLabel = {
@@ -1359,7 +1272,6 @@ document.addEventListener("keydown",e=>{
 
 function openPlace(place){
   renderBib(place);
-  displayLike(place);
   displayHotelPick(place);
   analyticsSelectedPlace = place;
   window.HOHEAnalytics?.placeOpen(place);

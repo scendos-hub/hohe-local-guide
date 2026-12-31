@@ -1,7 +1,6 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 const places=JSON.parse(readFileSync(process.cwd()+'/places.json','utf8')).places
-// Keep the voting list independent from the visit metrics catalog.
 const catalog=new Map(places.map(p=>[p.name,p.category]))
 try {
  const extra=JSON.parse(readFileSync(process.cwd()+'/seoul-49.json','utf8'))
@@ -81,33 +80,6 @@ function report(days,start,end){
  const qr=['room','lobby','qr'].reduce((n,x)=>n+(total['유입|'+x]||0),0)
  return {series,groups,table,metrics:{'페이지 열기':total.visit||0,'장소 조회':total.view||0,'길찾기':(total.naver||0)+(total.google||0),'사진 열기':total.photo||0,'검색':total.search||0,'공유 완료':total.share||0,'예약 링크':total.booking||0,'평균 표시(초)':total.visit&&total.ms?Math.round(total.ms/total.visit/1000):null,'호텔 QR 열기':qr}}
 }
-import {list} from '@vercel/blob'
-const enabledPlaces=new Set(places.filter(p=>!['hotel','transport'].includes(p.category)).map(p=>'p-'+Math.round(p.lat*1e6)+'-'+Math.round(p.lng*1e6)))
-const maxActiveVotes=10000
-const prefix = 'local-guide-likes/v1/';
-
-// The v1 writer below stores a compact JSON array of unique SHA-256 hex
-// strings. [] is 2 bytes; each quoted hash plus separator adds 67 bytes,
-// with no trailing comma. Blob lists exact byte sizes, so a single page
-// covers all current places without downloading any voter records.
-async function listCounts(token) {
-  const counts = {};
-  let cursor;
-  do {
-    const page = await list({prefix, token, cursor, limit:1000});
-    for (const {pathname, size} of page.blobs) {
-      const id = pathname.slice(prefix.length, -5);
-      if (!pathname.endsWith('.json') || !enabledPlaces.has(id) || size === 2) continue;
-      const count = (size - 1) / 67;
-      if (!Number.isSafeInteger(count) || count < 1 || count > maxActiveVotes)
-        throw Error('unexpected_v1_size');
-      counts[id] = count;
-    }
-    if (page.hasMore && !page.cursor) throw Error('missing_cursor');
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return counts;
-}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
@@ -131,12 +103,6 @@ export default async function handler(req,res){
   if(!(b>a&&b-a<=90*day)||date(a)!==from||date(b-day)!==to||to>date(Date.now()))return res.status(400).end()
   const {days}=await read()
   const first=Object.keys(days).sort()[0]||null
-  let likes=null
-  const key=process.env.HOHE_REAL_LIKES_READ_WRITE_TOKEN
-  if(key)try{
-   const counts=await listCounts(key)
-   likes=places.filter(p=>!['hotel','transport'].includes(p.category)).map(p=>[p.name,counts['p-'+Math.round(p.lat*1e6)+'-'+Math.round(p.lng*1e6)]||0]).sort((a,b)=>b[1]-a[1])
-  }catch{}
-  return res.status(200).json({preview,persistent:!!token,likes,first,current:report(days,a,b),previous:first&&first<=date(2*a-b)?report(days,2*a-b,a).metrics:null})
+  return res.status(200).json({preview,persistent:!!token,first,current:report(days,a,b),previous:first&&first<=date(2*a-b)?report(days,2*a-b,a).metrics:null})
  }catch{return res.status(503).end()}
 }
