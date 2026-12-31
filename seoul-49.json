@@ -175,7 +175,29 @@
       "advance",
       "course"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-034/034-01.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-02.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-03.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-04.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-05.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-06.webp"
+      },
+      {
+        "src": "photos/seoul-034/034-07.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "예약제로 안내됩니다. 점심·저녁 모두 코스 중심이며 무알코올 음료 이용 후기가 있어요. 단품 가능 여부는 예약 시 확인하세요.",
@@ -191,7 +213,8 @@
     ],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=NNIOzujpFtgK",
     "pinCheckedDate": "2026-12-24",
-    "pinPlaceUrl": "https://place.map.kakao.com/1617472085"
+    "pinPlaceUrl": "https://place.map.kakao.com/1617472085",
+    "hotelPick": true
   },
   {
     "name": "사루카메",
@@ -1753,7 +1776,29 @@
       "rice",
       "seafood"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-079/079-01.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-02.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-03.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-04.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-05.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-06.webp"
+      },
+      {
+        "src": "photos/seoul-079/079-07.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [
       "https://www.siksinhot.com/P/1541687"
@@ -2159,7 +2204,29 @@
       "groupMeal",
       "conditional"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-077/077-01.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-02.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-03.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-04.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-05.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-06.webp"
+      },
+      {
+        "src": "photos/seoul-077/077-07.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "주말과 공휴일에는 늦어도 전날까지 예약해 주세요.",
@@ -2172,7 +2239,8 @@
       "https://stage-kr.visitseoul.net/restaurants/%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90%EC%A7%91/KOP002495",
       "https://www.menupan.com/restaurant/onepage.asp?acode=R106583"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ptdkgPyubwi5"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ptdkgPyubwi5",
+    "hotelPick": true
   },
   {
     "name": "을지면옥",
@@ -2330,7 +2398,38 @@
       "reserve",
       "course"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-078/078-01.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-02.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-03.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-04.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-05.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-06.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-07.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-08.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-09.webp"
+      },
+      {
+        "src": "photos/seoul-078/078-10.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [
       "https://www.ktriptips.com/kor/food/562425",
@@ -2979,7 +3078,32 @@
     "guideTags": [
       "dessert"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-069/069-01.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-02.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-03.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-04.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-05.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-06.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-07.webp"
+      },
+      {
+        "src": "photos/seoul-069/069-08.webp"
+      }
+    ],
     "icon": "☕",
     "visitNote": {
       "ko": "매장 좌석을 이용하려면 예약 여부를 먼저 확인하세요. 포장과 조건이 다를 수 있어요.",
@@ -2991,7 +3115,8 @@
     "reviewSources": [
       "https://www.tabling.co.kr/place/677cd01766de5f0698856e93"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=s0PanY1MWsWQ"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=s0PanY1MWsWQ",
+    "hotelPick": true
   },
   {
     "name": "재인",
@@ -3053,7 +3178,29 @@
       "dessert",
       "beverage"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-072/072-01.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-02.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-03.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-04.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-05.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-06.webp"
+      },
+      {
+        "src": "photos/seoul-072/072-07.webp"
+      }
+    ],
     "icon": "☕",
     "visitNote": {
       "ko": "매장에서는 1인 1음료 주문이 필요합니다. 디저트만 원하면 포장할 수 있어요.",
@@ -3240,7 +3387,47 @@
       "reserve",
       "beverage"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-062/062-01.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-02.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-03.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-04.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-05.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-06.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-07.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-08.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-09.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-10.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-11.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-12.webp"
+      },
+      {
+        "src": "photos/seoul-062/062-13.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "주류 또는 일반 음료 주문이 필요하다는 후기가 있어요.",
@@ -3252,7 +3439,8 @@
     "reviewSources": [
       "https://www.diningcode.com/profile.php?rid=FFpDBloAUts6"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=FFpDBloAUts6"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=FFpDBloAUts6",
+    "hotelPick": true
   },
   {
     "name": "시칠리 한남",
@@ -3324,7 +3512,32 @@
       "reserve",
       "beverage"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-067/067-01.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-02.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-03.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-04.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-05.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-06.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-07.webp"
+      },
+      {
+        "src": "photos/seoul-067/067-08.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "저녁 코스 이용 시 음료 주문이 필요했다는 후기가 있습니다. 무알코올 음료도 이용한 사례가 있어요.",
@@ -3406,7 +3619,29 @@
       "west",
       "course"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-066/066-01.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-02.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-03.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-04.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-05.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-06.webp"
+      },
+      {
+        "src": "photos/seoul-066/066-07.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "주말 점심에는 코스 외에 단품으로도 주문한 사례가 있어요.",
@@ -3495,7 +3730,29 @@
       "conditional",
       "courseOnly"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-080/080-01.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-02.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-03.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-04.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-05.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-06.webp"
+      },
+      {
+        "src": "photos/seoul-080/080-07.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "사찰음식 코스로 운영됩니다. 희식은 사전 예약이 필요하며, 다른 코스도 예약 후 방문을 권합니다.",
@@ -3509,7 +3766,8 @@
       "https://access.visitkorea.or.kr/food/detail.do?cotId=df458652-71f7-4c21-9707-4997ca711bbe",
       "https://gajaseoul.com/ko/store/balwugongyang"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=gFxIOnl6TMQV"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=gFxIOnl6TMQV",
+    "hotelPick": true
   },
   {
     "name": "피오니 홍대점",
@@ -3572,7 +3830,23 @@
     "guideTags": [
       "dessert"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-031/031-01.webp"
+      },
+      {
+        "src": "photos/seoul-031/031-02.webp"
+      },
+      {
+        "src": "photos/seoul-031/031-03.webp"
+      },
+      {
+        "src": "photos/seoul-031/031-04.webp"
+      },
+      {
+        "src": "photos/seoul-031/031-05.webp"
+      }
+    ],
     "icon": "☕",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=XUNzARsMJz0Y"
@@ -4119,7 +4393,26 @@
     "guideTags": [
       "dessert"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-033/033-01.webp"
+      },
+      {
+        "src": "photos/seoul-033/033-02.webp"
+      },
+      {
+        "src": "photos/seoul-033/033-03.webp"
+      },
+      {
+        "src": "photos/seoul-033/033-04.webp"
+      },
+      {
+        "src": "photos/seoul-033/033-05.webp"
+      },
+      {
+        "src": "photos/seoul-033/033-06.webp"
+      }
+    ],
     "icon": "☕",
     "reviewSources": [
       "https://www.diningcode.com/profile.php?rid=pD0LPdSY8jr5"
