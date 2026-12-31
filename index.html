@@ -1029,7 +1029,7 @@ function getPhotos(place){
     return place.photos.filter(photo=>{
       const u=photo && (photo.src || photo.url);
       return typeof u === "string" && (/^https:\/\//.test(u) || /^(\/|\.\/|photos\/)(?!\/)/.test(u));
-    }).slice(0,10).map(photo=>({
+    }).map(photo=>({
       src:photo.src || photo.url,
       alt:photoText(photo.alt,primaryName(place)),
       caption:photoText(photo.caption,"")
@@ -1543,7 +1543,7 @@ map.on("load", async ()=>{
     // but separate the 36px icons by a few pixels so both remain tappable.
     const overlappingMarkerOffsets = {
       "진진": [12,-12],
-      "서교동 진향": [-12,12],
+
       "나그네파전": [16, -14],
       "트라타 고대본점": [-8, 0],
       "늘안암": [18, 14],

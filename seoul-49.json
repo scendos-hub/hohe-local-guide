@@ -66,7 +66,32 @@
       "reserve",
       "beverage"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/001-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/001-07.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "1인 1음료 주문이 필요해요. 무알코올 음료도 가능합니다. 미리 예약하는 것을 권해요.",
@@ -82,7 +107,8 @@
       "https://www.siksinhot.com/P/1216915"
     ],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=kBjJffFuv1hK",
-    "drinkConfirmedByHotel": true
+    "drinkConfirmedByHotel": true,
+    "hotelPick": true
   },
   {
     "name": "바위파스타바 하우스 오브 신세계 강남점",
@@ -256,10 +282,36 @@
         "seafood"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/018-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/018-05.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=JWjtDbGUUZVE"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=JWjtDbGUUZVE",
+    "hotelPick": true
   },
   {
     "name": "푸글렌 서울",
@@ -326,10 +378,24 @@
       "coffee",
       "cafeBar"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/002-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/002-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/002-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/002-04.webp"
+      }
+    ],
     "icon": "🍸",
     "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ZNdr9GsNz3C1"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ZNdr9GsNz3C1",
+    "hotelPick": true
   },
   {
     "name": "빈브라더스 커피하우스 서울",
@@ -396,7 +462,35 @@
       "drip",
       "conditional"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/017-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-09.webp"
+      },
+      {
+        "src": "photos/seoul-030/017-07.webp"
+      }
+    ],
     "icon": "☕",
     "visitNote": {
       "ko": "6층 시즈널 커피 바는 예약제입니다. 일반 카페는 7층으로 가세요.",
@@ -409,7 +503,8 @@
       "https://www.maisonkorea.com/food/2026/05/a-cafe-with-a-good-view/",
       "https://dive.hyundaicard.com/web/content/contentView.hdc?contentId=16941"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=urCeNctBgQiW"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=urCeNctBgQiW",
+    "hotelPick": true
   },
   {
     "name": "제비다방",
@@ -475,10 +570,36 @@
       "coffee",
       "cafeBar"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/026-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/026-08.webp"
+      }
+    ],
     "icon": "🍸",
     "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ZrLG99VjYPGF"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ZrLG99VjYPGF",
+    "hotelPick": true
   },
   {
     "name": "이츠야",
@@ -546,7 +667,20 @@
         "rice"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/025-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/025-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/025-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/025-04.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=I4naqK276hDm",
@@ -647,7 +781,32 @@
         "noodles"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/024-09.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/024-08.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "우동 매장은 현장 대기 방식이에요. 이자카야 예약과 구분하세요.",
@@ -898,7 +1057,26 @@
         "mild"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/003-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/003-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/003-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/003-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/003-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/003-05.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [
       "https://www.diningcode.com/profile.php?rid=4fgdW6Inktww",
@@ -911,7 +1089,8 @@
       "ja": "行列が長い場合は、Catchtableで遠隔受付ができるか確認してみてください。",
       "zhHans": "排队较长时，可在 Catchtable 查看能否远程取号。",
       "zhHant": "排隊較長時，可在 Catchtable 查看能否遠端取號。"
-    }
+    },
+    "hotelPick": true
   },
   {
     "name": "누 로스팅 하우스",
@@ -974,10 +1153,33 @@
     "guideTags": [
       "drip"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/013-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/013-07.webp"
+      }
+    ],
     "icon": "☕",
     "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=myk74N2AhemA"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=myk74N2AhemA",
+    "hotelPick": true
   },
   {
     "name": "아이덴티티커피랩",
@@ -1045,7 +1247,26 @@
     "guideTags": [
       "drip"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/021-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/021-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/021-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/021-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/021-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/021-06.webp"
+      }
+    ],
     "icon": "☕",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=0QVsPgCUF8wD"
@@ -1145,7 +1366,38 @@
       "reserve",
       "alcohol"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/022-09.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/022-10.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "저녁에는 와인 주문이 필요하며 잔으로도 가능합니다. 점심은 와인 없이 이용한 후기가 있어요.",
@@ -1158,7 +1410,8 @@
       "https://polle.com/punzis/posts/1400",
       "https://www.diningcode.com/profile.php?rid=rqNsoUF47yAh"
     ],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=rqNsoUF47yAh"
+    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=rqNsoUF47yAh",
+    "hotelPick": true
   },
   {
     "name": "살사리까",
@@ -1225,7 +1478,26 @@
       "world",
       "light"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/019-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/019-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/019-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/019-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/019-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/019-06.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=VE93DxCuuyCN"
@@ -1304,7 +1576,26 @@
         "offal"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/004-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/004-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/004-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/004-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/004-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/004-06.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=JoJejHek5u8P"
@@ -2837,7 +3128,35 @@
       "course",
       "beverage"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/005-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/005-09.webp"
+      }
+    ],
     "icon": "☕",
     "visitNote": {
       "ko": "매장에서는 1인당 음료 1잔과 디저트 1개를 주문해야 해요.",
@@ -3348,7 +3667,26 @@
         "hot"
       ]
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/029-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/029-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/029-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/029-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/029-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/029-06.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "예약을 받지 않아 현장에서 순서대로 이용합니다.",
@@ -3362,91 +3700,6 @@
       "https://polle.com/place/2ARSF1/%EC%B9%B4%EB%A0%88%EC%8B%9C"
     ],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=ZPVf48tiL6iU"
-  },
-  {
-    "name": "맛이차이나 상수",
-    "enName": "Masichaina Sangsu",
-    "jaName": "マシチャイナ 上水",
-    "zhHansName": "Masichaina Sangsu",
-    "zhHantName": "Masichaina Sangsu",
-    "category": "food",
-    "desc": "Chinese noodles & sweet and sour pork",
-    "descs": {
-      "ko": "중식 면요리·탕수육",
-      "en": "Chinese noodles & sweet and sour pork",
-      "ja": "中華麺と酢豚",
-      "zhHans": "中式面食与糖醋肉",
-      "zhHant": "中式麵食與糖醋肉"
-    },
-    "tip": {
-      "ko": "둘이 방문하면 면 요리는 한 그릇씩, 탕수육은 나눠 드셔 보세요.",
-      "en": "For two, try a noodle dish each and share sweet and sour pork.",
-      "ja": "2人なら麺を1杯ずつ、酢豚はシェアするのがおすすめです。",
-      "zhHans": "两人用餐可以各点一碗面，再分享一份糖醋肉。",
-      "zhHant": "兩人用餐可以各點一碗麵，再分享一份糖醋肉。"
-    },
-    "address": "서울 마포구 독막로 68 상수빌딩 2·3층",
-    "lat": 37.547641123694,
-    "lng": 126.92076592586,
-    "pinSourceUrl": "https://jusoga.com/b/1144011500103210001026828/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EB%A7%88%ED%8F%AC%EA%B5%AC-%EB%8F%85%EB%A7%89%EB%A1%9C-68-%EC%83%81%EC%88%98%EB%8F%99",
-    "sourceUrl": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=66922",
-    "naverUrl": "https://map.naver.com/p/entry/place/31777479",
-    "naverLinkStatus": "verified-place-link",
-    "googleUrl": "https://www.google.com/maps/search/?api=1&query=%EB%A7%9B%EC%9D%B4%EC%B0%A8%EC%9D%B4%EB%82%98%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%85%EB%A7%89%EB%A1%9C%2068&query_place_id=ChIJj5JaNNCYfDUR0_kln30LJGU",
-    "googleLinkStatus": "place-id",
-    "hours": {
-      "timeZone": "Asia/Seoul",
-      "weekly": {
-        "mon": [
-          "11:30–15:30",
-          "17:00–21:30"
-        ],
-        "tue": [
-          "11:30–15:30",
-          "17:00–21:30"
-        ],
-        "wed": [
-          "11:30–15:30",
-          "17:00–21:30"
-        ],
-        "thu": [
-          "11:30–15:30",
-          "17:00–21:30"
-        ],
-        "fri": [
-          "11:30–15:30",
-          "17:00–21:30"
-        ],
-        "sat": [
-          "11:30–21:30"
-        ],
-        "sun": [
-          "11:30–21:30"
-        ]
-      },
-      "sourceUrl": "https://map.naver.com/p/entry/place/31777479",
-      "checkedDate": "2026-12-25",
-      "verification": "naver-place",
-      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=L0v1LqE4R8e4",
-      "lastOrderByDay": {
-        "mon": "14:50 / 20:50",
-        "tue": "14:50 / 20:50",
-        "wed": "14:50 / 20:50",
-        "thu": "14:50 / 20:50",
-        "fri": "14:50 / 20:50",
-        "sat": "20:50",
-        "sun": "20:50"
-      }
-    },
-    "guideTags": [
-      "cn",
-      "noodles",
-      "groupMeal"
-    ],
-    "photos": [],
-    "icon": "🍴",
-    "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=L0v1LqE4R8e4"
   },
   {
     "name": "진진",
@@ -3532,7 +3785,23 @@
       "guides",
       "reserve"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/028-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/028-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/028-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/028-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/028-05.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "본관은 예약을 권합니다. 다른 지점의 현장 입장 안내와 구분하세요.",
@@ -3546,88 +3815,6 @@
       "https://www.tel-co.net/food/spot/1300"
     ],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=NZWW3ZN1ENkq"
-  },
-  {
-    "name": "서교동 진향",
-    "enName": "Jinhyang Seogyo",
-    "jaName": "チニャン 西橋洞",
-    "zhHansName": "Jinhyang Seogyo",
-    "zhHantName": "Jinhyang Seogyo",
-    "category": "food",
-    "desc": "Noodles with black bean sauce",
-    "descs": {
-      "ko": "간짜장",
-      "en": "Noodles with black bean sauce",
-      "ja": "カンジャジャン麺",
-      "zhHans": "干炸酱面",
-      "zhHant": "乾炸醬麵"
-    },
-    "tip": {
-      "ko": "간짜장은 따로 나오는 소스를 면에 조금씩 비벼 드세요.",
-      "en": "Mix the separately served black bean sauce into the noodles a little at a time.",
-      "ja": "別添えの黒味噌ソースを少しずつ麺に混ぜてください。",
-      "zhHans": "将另上的炸酱逐渐拌入面条。",
-      "zhHant": "將另上的炸醬逐漸拌入麵條。"
-    },
-    "address": "서울 마포구 월드컵북로1길 62 1층",
-    "lat": 37.553645617399,
-    "lng": 126.91833037245,
-    "pinSourceUrl": "https://jusoga.com/b/1144012000103750032010475/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EB%A7%88%ED%8F%AC%EA%B5%AC-%EC%9B%94%EB%93%9C%EC%BB%B5%EB%B6%81%EB%A1%9C1%EA%B8%B8-62-%EC%84%9C%EA%B5%90%EB%8F%99",
-    "sourceUrl": "https://www.diningcode.com/profile.php?rid=5CQmRX7zr0Pm",
-    "naverUrl": "https://map.naver.com/p/entry/place/37812777",
-    "naverLinkStatus": "verified-place-link",
-    "googleUrl": "https://www.google.com/maps/search/?api=1&query=%EC%A7%84%ED%96%A5%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%B6%81%EB%A1%9C1%EA%B8%B8%2062&query_place_id=ChIJU82fHNqZfDURyo0Hf4tPx4c",
-    "googleLinkStatus": "place-id",
-    "hours": {
-      "timeZone": "Asia/Seoul",
-      "weekly": {
-        "mon": [],
-        "tue": [
-          "11:00–14:00",
-          "17:00–21:30"
-        ],
-        "wed": [
-          "11:00–14:00",
-          "17:00–21:30"
-        ],
-        "thu": [
-          "11:00–14:00",
-          "17:00–21:30"
-        ],
-        "fri": [
-          "11:00–14:00",
-          "17:00–21:30"
-        ],
-        "sat": [
-          "11:00–14:30",
-          "17:00–21:30"
-        ],
-        "sun": [
-          "11:30–14:30",
-          "17:00–21:30"
-        ]
-      },
-      "sourceUrl": "https://map.naver.com/p/entry/place/37812777",
-      "checkedDate": "2026-12-25",
-      "verification": "naver-place",
-      "lastOrder": "20:30",
-      "previousSourceUrl": "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%84%9C%EA%B5%90%EB%8F%99-%EC%A7%84%ED%96%A5"
-    },
-    "guideTags": [
-      "cn",
-      "noodles",
-      "solo"
-    ],
-    "soloDishes": [
-      [
-        "cn",
-        "noodles"
-      ]
-    ],
-    "photos": [],
-    "icon": "🍴",
-    "reviewSources": [],
-    "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=5CQmRX7zr0Pm"
   },
   {
     "name": "티엔미미 홍대점",
@@ -3702,7 +3889,32 @@
       "groupMeal",
       "reserve"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/030-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/030-08.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [
       "https://tvmatzip.co.kr/restaurant/tianmimi-hongdae/",
@@ -3715,7 +3927,8 @@
       "ja": "予約がおすすめです。単品もあり、セットは2名からです。",
       "zhHans": "建议预约。可单点，套餐限两人起。",
       "zhHant": "建議預約。可單點，套餐限兩人起。"
-    }
+    },
+    "hotelPick": true
   },
   {
     "name": "비스트로고트 홍대점",
@@ -3807,7 +4020,23 @@
       "west",
       "reserve"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/016-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/016-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/016-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/016-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/016-05.webp"
+      }
+    ],
     "icon": "🍴",
     "visitNote": {
       "ko": "좌석이 한정돼 예약을 권합니다. 예약 없이 방문하면 대기하거나 이용이 어려울 수 있어요.",
@@ -3986,7 +4215,47 @@
       "drinks",
       "reserve"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/014-10.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-09.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-08.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-11.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-06.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-07.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-12.webp"
+      },
+      {
+        "src": "photos/seoul-030/014-13.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [
       "https://www.diningcode.com/profile.php?rid=PAzWbQCWj7pg",
@@ -4084,7 +4353,26 @@
       "groupMeal",
       "drinks"
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/seoul-030/027-01.webp"
+      },
+      {
+        "src": "photos/seoul-030/027-02.webp"
+      },
+      {
+        "src": "photos/seoul-030/027-03.webp"
+      },
+      {
+        "src": "photos/seoul-030/027-04.webp"
+      },
+      {
+        "src": "photos/seoul-030/027-05.webp"
+      },
+      {
+        "src": "photos/seoul-030/027-06.webp"
+      }
+    ],
     "icon": "🍴",
     "reviewSources": [],
     "photoReviewUrl": "https://www.diningcode.com/profile.php?rid=0Q2K5Zk3e8k6"
