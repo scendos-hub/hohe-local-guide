@@ -33,7 +33,7 @@ const guideFilterTags = {
   // Regular service by 09:00 or food orders after 22:00. Not live availability.
   breakfast: ["무교동 북어국집","영춘옥","어머니대성집","소문난성수감자탕","마복림할머니집","고른햇살","옥천옥"],
   late: ["꿉당 성수점","영춘옥","유자유김치떡볶이 본점","삼성통닭 본점","어머니대성집","미옥숯불구이","소문난성수감자탕","달맞이광장바베큐 본점","금돼지식당"],
-  guides: ["호반","세스크 멘슬","다로베 서울숲점","서령 본점","무교동 북어국집","충무집","깡통만두","영춘옥","홍연","철철복집","오레노 라멘 본점","교다이야","회현식당","진주회관","부촌육회","계림","우래옥","필동면옥","안암","금돼지식당","고사리 익스프레스 신당","할매집","호라파","명동교자 본점","정면","계월","삼청동수제비","오일제","광화문국밥","원할머니보쌈족발 본점","나마스테 동묘점"]
+
 };
 
 const guideLabels = {
@@ -96,7 +96,9 @@ const guideLabels = {
   solo:["Solo Dining","혼밥","ひとりごはん","一人食","一人用餐"],
   breakfast:["Breakfast","아침 식사","朝食","早餐","早餐"],
   late:["Late Night","늦은 식사","夜食","夜宵","宵夜"],
-  guides:["Michelin or Blue Ribbon","미쉐린 또는 블루리본","ミシュラン・ブルーリボン","米其林或蓝丝带","米其林或藍絲帶"],
+  awards:["Dining guides","미식 가이드","グルメガイド","美食指南","美食指南"],
+  michelin:["MICHELIN Bib Gourmand","미쉐린 빕 구르망","ミシュラン ビブグルマン","米其林必比登推介","米其林必比登推介"],
+  blueRibbon:["Blue Ribbon Survey","블루리본","ブルーリボンサーベイ","蓝丝带美食指南","藍絲帶美食指南"],
   drip:["Specialty & Pour Over","스페셜티·핸드드립","スペシャルティ・ハンドドリップ","精品手冲咖啡","精品手沖咖啡"],
   note:["Breakfast by 9 AM · Late orders after 10 PM. Check the day’s hours and last orders.","아침은 오전 9시까지 식사 시작 가능, 늦은 식사는 밤 10시 이후 주문 가능 기준입니다. 방문일 영업시간과 마지막 주문을 확인해 주세요.","朝食は9時までに食事を始められる店、夜食は22時以降も注文できる店です。当日の営業時間とラストオーダーをご確認ください。","早餐可在上午9点前或9点开始用餐，夜宵可在晚上10点后点餐。请确认当天营业时间和最后点餐时间。","早餐可在上午9點前或9點開始用餐，宵夜可在晚上10點後點餐。請確認當天營業時間和最後點餐時間。"],
   reset:["Reset","초기화","リセット","重置","重設"],
@@ -108,6 +110,12 @@ const guideLabels = {
 function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPickLabel, closeSheet, categoryIcon}){
   const style=document.createElement("style");
   style.textContent=`
+#filterBody .guide-awards>div{gap:10px}
+#filterBody .guide-awards button{display:grid;place-items:center;position:relative;width:76px;height:48px;padding:0;border-radius:16px;background:#fff;color:var(--ink);--accent:#1656a3;--tint:#edf5ff}
+#filterBody .guide-awards button[data-key="michelin"]{color:#c90000;--accent:#bc1414;--tint:#fff2ef}
+#filterBody .guide-awards button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#filterBody .guide-awards button[aria-pressed=true]:after{content:"";position:absolute;right:8px;top:7px;width:4px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#filterBody .guide-awards button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #filterBody .mealTiles>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
 #filterBody .mealTiles h3{font-size:17px;margin:16px 0 12px}
 #filterBody .mealTiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:13px;min-height:72px;padding:8px}
@@ -131,7 +139,9 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   const categories = ["all","food","coffee","picks","bakery","bar","shop","spot","experience","transport","hotel"];
   const menus = ["bbq","noodles","soup","street","seafood","stew","rice","chicken","pork","offal"];
   const cuisines = ["kr","cn","jp","west","world"];
-  const needs = ["classics","solo","breakfast","late","guides","light","drinks","groupMeal","hot","mild","temple","veg","reserve","course","advance","conditional","courseOnly","alcohol","beverage"];
+  const needs = ["classics","solo","breakfast","late","light","drinks","groupMeal","hot","mild","temple","veg","reserve","course","advance","conditional","courseOnly","alcohol","beverage"];
+  const awardKeys=["michelin","blueRibbon"];
+  const supportsAwards=mode=>["all","food","coffee","bakery","bar","picks"].includes(mode);
   const fresh = (mode="all") => ({mode, tags:[]});
   const tagged = (p,key) => p.guideTags?.includes(key) || guideFilterTags[key]?.includes(p.name);
   const soloDishes = {
@@ -146,6 +156,8 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   let active = fresh(), draft;
   function results({mode,tags}){
     // Jinju Hoegwan's kongguksu is seasonal. Keep the restaurant in general results.
+    const awards=tags.filter(k=>awardKeys.includes(k));
+    tags=tags.filter(k=>!awardKeys.includes(k));
     const seasonal = mode==="food" && tags.some(k=>["solo","noodles","mild"].includes(k));
     const month = seasonal ? (new Date(Date.now()+9*3600000).getUTCMonth()+1) : 0;
     const styles = tags.filter(key=>cuisines.includes(key));
@@ -153,6 +165,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     const required = tags.filter(key=>needs.includes(key));
     const day=seoulDay();
     return places.filter(p=>{
+      if(awards.length && !awards.some(k=>(k==="michelin"?bibNames:ribbonPlaces).has(p.name))) return false;
       if(mode==="all") return true;
       if(mode==="picks") return hasHotelPick(p);
       if(specialService(p,day)?.active) return false;
@@ -215,16 +228,16 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     for(const [p,el] of markers) el.classList.toggle("filtered-out",!shown.has(p));
     const {mode,tags}=active;
     for(const button of nav.querySelectorAll("[data-mode]")){
-      button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
+      button.setAttribute("aria-pressed",String(button.dataset.mode===mode && (mode!=="all" || !tags.length)));
     }
     more.classList.toggle("is-filtered",!!tags.length || !nav.querySelector('[data-mode="'+mode+'"]'));
-    summary.hidden=mode==="all";
+    summary.hidden=mode==="all" && !tags.length;
     const title=mode==="picks"?hotelPickLabel:label(mode);
     const details=tags.map(label);
     summary.textContent=[title,...details,matches.length].join(" · ");
     summary.title=summary.textContent;
 
-    if(!refresh && mode!=="all") revealNearest(matches);
+    if(!refresh && (mode!=="all" || tags.length)) revealNearest(matches);
   }
   function updateDraft(){
     for(const btn of body.querySelectorAll("button[data-key]")){
@@ -255,7 +268,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       btn.onclick=()=>{
         if(category){
           if(draft.mode===key) return;
-          draft=fresh(key);body.scrollTop=0;
+          draft={mode:key,tags:supportsAwards(key)?draft.tags.filter(k=>awardKeys.includes(k)):[]};body.scrollTop=0;
           renderOptions();
           body.querySelector('[data-key="'+key+'"]').focus({preventScroll:true});
         }else{
@@ -272,6 +285,16 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   function renderOptions(){
     body.replaceChildren();
     byId("filterTitle").textContent=label(draft.mode==="food"?"titleFood":"filter");
+    if(supportsAwards(draft.mode)){
+      const section=group("awards",awardKeys);
+      section.className="guide-awards";
+      section.querySelectorAll("button").forEach((btn,i)=>{
+        btn.title=label(btn.dataset.key);
+        btn.setAttribute("aria-label",btn.title);
+        const svg=byId(i?"ribbonButton":"bibButton").querySelector("svg").outerHTML;
+        btn.innerHTML=svg.replaceAll("blue-","filter-blue-");
+      });
+    }
     if(draft.mode==="food"){
       const tiles=group("occasion",["solo","breakfast","late","light","drinks","groupMeal"]);
       tiles.className="mealTiles";
@@ -311,7 +334,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       toggle.onclick=()=>expand(extra[0].hidden);
       expand(extra.some(b=>draft.tags.includes(b.dataset.key)));
       row.append(toggle);
-      fold("features",["classics","guides","temple","veg"].filter(k=>places.some(p=>p.category==="food" && tagged(p,k))));
+      fold("features",["classics","temple","veg"].filter(k=>places.some(p=>p.category==="food" && tagged(p,k))));
       fold("visit",["advance","conditional","reserve","course","courseOnly","alcohol","beverage"].filter(k=>places.some(p=>p.category==="food" && tagged(p,k))));
       fold("taste",["mild","hot"]);
     }
