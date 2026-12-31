@@ -84,7 +84,7 @@ export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
  const h=req.headers
- if(!token)return res.status(404).end()
+ if(!token){console.error('insights: storage configuration missing');return res.status(404).end()}
  try{
   if(req.method==='POST'){
    if((!preview&&h.host!=='hohe-local-guide.vercel.app')||h.origin!=='https://'+h.host||!/^application\/json\b/.test(h['content-type']||'')||Number(h['content-length'])>12000)return res.status(403).end()
@@ -97,12 +97,20 @@ export default async function handler(req,res){
   }
   if(req.method!=='GET')return res.status(405).end()
   const secret=process.env.HOHE_REPORT_SECRET
-  if(!secret||!timingSafeEqual(hash(h.authorization||''),hash('Bearer '+secret)))return res.status(401).end()
+  if(!secret||!timingSafeEqual(hash(h.authorization||''),hash('Bearer '+secret))){
+   console.warn(secret?'insights: report authorization failed':'insights: report configuration missing')
+   return res.status(401).end()
+  }
   const {from,to}=req.query
   const a=Date.parse(from+'T00:00:00+09:00'),b=Date.parse(to+'T00:00:00+09:00')+day
   if(!(b>a&&b-a<=90*day)||date(a)!==from||date(b-day)!==to||to>date(Date.now()))return res.status(400).end()
   const {days}=await read()
   const first=Object.keys(days).sort()[0]||null
   return res.status(200).json({preview,persistent:!!token,first,current:report(days,a,b),previous:first&&first<=date(2*a-b)?report(days,2*a-b,a).metrics:null})
- }catch{return res.status(503).end()}
+ }catch(error){
+  const kind=error?.constructor?.name
+  const reason=/^(Blob[A-Za-z]+Error|TypeError|SyntaxError|RangeError)$/.test(kind)?kind:'unexpected error'
+  console.error('insights',req.method==='GET'?'read':'write',reason)
+  return res.status(503).end()
+ }
 }
