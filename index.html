@@ -356,7 +356,12 @@
       .sheet{width:556px;left:50%;right:auto;transform:translate(-50%,calc(100% + 32px))}
       .sheet.open{transform:translate(-50%,0)}
     }
-  </style>
+  #bibButton:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -7px -7px -6px;background:transparent;border:none;border-radius:50%;padding:0;cursor:pointer;color:#c90000}
+#bibButton[aria-expanded=true],#bibButton:hover{background:#fff0ee}
+#bibButton:focus-visible{outline:2px solid #b30000}
+#bibInfo{margin:9px 0;padding:11px 13px;border-radius:12px;background:#fff4f2;color:#462b29;font-size:13px;line-height:1.55;word-break:keep-all}
+#bibInfo strong{display:block;color:#ab1215;margin-bottom:3px}
+</style>
   <link rel="stylesheet" href="./guide-filters.css?v=choose1225">
   <style>
     #locateBtn{width:auto;min-width:68px;padding:0 15px;border-radius:24px;font-size:14px;white-space:nowrap}
@@ -447,8 +452,19 @@
     <div class="place-heading-copy">
       <div class="place-title">
         <div class="sheet-name" id="sheetName"></div>
+        <button type="button" id="bibButton" aria-expanded="false" aria-controls="bibInfo" hidden>
+          <svg viewBox="-5 -5 522 522" width="25" height="25" aria-hidden="true" fill="currentColor">
+            <path d="M93 481Q-48 374 70 257C55 142 127 86 191 70C215 7 320 7 345 70C433 96 475 163 464 257Q579 360 445 483" fill="none" stroke="currentColor" stroke-width="39" stroke-linecap="round"/>
+            <path d="M174 58Q199 38 226 44Q207 59 233 81L182 87ZM360 58Q335 38 308 44Q327 59 301 81L352 87Z"/>
+            <g fill="none" stroke="currentColor" stroke-width="16"><ellipse cx="192" cy="228" rx="59" ry="84"/><ellipse cx="348" cy="228" rx="59" ry="84"/></g>
+            <ellipse cx="193" cy="266" rx="36" ry="51"/><ellipse cx="349" cy="266" rx="36" ry="51"/>
+            <path d="M155 415C196 476 339 484 411 411" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
+            <path d="M287 460C301 321 388 292 384 428Q352 457 287 460"/>
+          </svg>
+        </button>
         <span class="hotel-pick-badge" id="hotelPickBadge" hidden></span>
       </div>
+      <aside id="bibInfo" hidden><strong></strong><span></span></aside>
       <div class="sheet-local" id="sheetLocal"></div>
       <div class="sheet-desc" id="sheetDesc"></div>
     </div>
@@ -1267,7 +1283,38 @@ function renderVisit(place){
   renderHours(place);
 }
 
+const bibNames = new Set("옥동식 합정|정면|교다이야|사루카메|오레노 라멘 본점|진진|계월|맷돌|능동미나리 신용산점|오일제|삼청동수제비|안암|할매집|호라파|고사리 익스프레스 신당|금돼지식당|서령 본점|우래옥|필동면옥".split("|"));
+const bibCopy = {
+ ko:["미쉐린 가이드 서울 2026 · 빕 구르망","미쉐린 가이드가 합리적인 가격에 훌륭한 음식을 즐길 수 있는 곳으로 선정한 식당이에요."],
+ en:["MICHELIN Guide Seoul 2026 · Bib Gourmand","The MICHELIN Guide chose this restaurant for its great food at a reasonable price."],
+ ja:["ミシュランガイドソウル 2026 · ビブグルマン","価格以上の満足感が得られるおいしい料理を提供するお店として、ミシュランガイドに選ばれました。"],
+ zhHans:["首尔米其林指南 2026 · 必比登推介","这家餐厅以实惠的价格提供优质美食，获米其林指南必比登推介。"],
+ zhHant:["首爾米其林指南 2026 · 必比登推介","這家餐廳以實惠的價格提供優質美食，獲米其林指南必比登推介。"]
+};
+const bibButton=document.getElementById("bibButton"), bibInfo=document.getElementById("bibInfo");
+function toggleBib(open){
+ bibInfo.hidden=!open;
+ bibButton.setAttribute("aria-expanded",String(open));
+}
+function renderBib(place){
+ toggleBib(false);
+ bibButton.hidden=!bibNames.has(place.name);
+ const [label,body]=bibCopy[locale]||bibCopy.en;
+ bibButton.setAttribute("aria-label",label);
+ bibButton.title=label;
+ bibInfo.firstElementChild.textContent=label;
+ bibInfo.lastElementChild.textContent=body;
+}
+bibButton.addEventListener("click",()=>toggleBib(bibInfo.hidden));
+document.addEventListener("click",e=>{
+ if(!bibInfo.hidden&&!bibButton.contains(e.target)&&!bibInfo.contains(e.target))toggleBib(false);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!bibInfo.hidden){e.stopImmediatePropagation();toggleBib(false);bibButton.focus()}
+},true);
+
 function openPlace(place){
+  renderBib(place);
   displayLike(place);
   displayHotelPick(place);
   analyticsSelectedPlace = place;
