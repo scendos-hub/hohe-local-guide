@@ -346,7 +346,8 @@
       .sheet{width:556px;left:50%;right:auto;transform:translate(-50%,calc(100% + 32px))}
       .sheet.open{transform:translate(-50%,0)}
     }
-  #bibButton:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -7px -7px -6px;background:transparent;border:none;border-radius:50%;padding:0;cursor:pointer;color:#c90000}
+  #bibButton:not(.star-only) .past-star,#bibButton.star-only svg:first-child{display:none}
+#bibButton:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin:-7px -7px -7px -6px;background:transparent;border:none;border-radius:50%;padding:0;cursor:pointer;color:#c90000}
 #bibButton[aria-expanded=true],#bibButton:hover{background:#fff0ee}
 #bibButton:focus-visible{outline:2px solid #b30000}
 #bibInfo{margin:9px 0;padding:11px 13px;border-radius:12px;background:#fff4f2;color:#462b29;font-size:13px;line-height:1.55;word-break:keep-all}
@@ -455,6 +456,9 @@
             <path d="M155 415C196 476 339 484 411 411" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
             <path d="M287 460C301 321 388 292 384 428Q352 457 287 460"/>
           </svg>
+          <svg class="past-star" aria-hidden="true" width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M12 9C8 -1 24 -1 20 9C27 1 35 15 24 16C35 17 27 31 20 23C24 33 8 33 12 23C5 31 -3 17 8 16C-3 15 5 1 12 9Z"/>
+          </svg>
         </button>
         <button type="button" id="ribbonButton" hidden aria-controls="bibInfo" aria-expanded="false"><svg width="33" height="24" viewBox="55 72 402 272" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -555,7 +559,7 @@
 </div>
 
 <script src="./special-service.js?v=closures1227"></script>
-<script src="./guide-filters.js?v=combined1231"></script>
+<script src="./guide-filters.js?v=history0101"></script>
 <script src="./analytics.js?v=anon1216"></script>
 <script>
 let places = [];
@@ -1220,16 +1224,26 @@ function renderVisit(place){
   renderHours(place);
 }
 
-const bibNames = new Set("옥동식 합정|정면|교다이야|사루카메|오레노 라멘 본점|진진|계월|맷돌|능동미나리 신용산점|오일제|삼청동수제비|안암|할매집|호라파|고사리 익스프레스 신당|금돼지식당|서령 본점|우래옥|필동면옥".split("|"));
-const bibCopy = {
- ko:["미쉐린 가이드 서울 2026 · 빕 구르망","미쉐린 가이드가 합리적인 가격에 훌륭한 음식을 즐길 수 있는 곳으로 선정한 식당이에요."],
- en:["MICHELIN Guide Seoul 2026 · Bib Gourmand","The MICHELIN Guide chose this restaurant for its great food at a reasonable price."],
- ja:["ミシュランガイドソウル 2026 · ビブグルマン","価格以上の満足感が得られるおいしい料理を提供するお店として、ミシュランガイドに選ばれました。"],
- zhHans:["首尔米其林指南 2026 · 必比登推介","这家餐厅以实惠的价格提供优质美食，获米其林指南必比登推介。"],
- zhHant:["首爾米其林指南 2026 · 必比登推介","這家餐廳以實惠的價格提供優質美食，獲米其林指南必比登推介。"]
+// Years identify documented editions, not a claim of current status.
+const bibYears = new Map([["옥동식 합정",2026],["정면",2026],["교다이야",2026],["사루카메",2026],["오레노 라멘 본점",2026],["진진",2026],["계월",2026],["맷돌",2026],["능동미나리 신용산점",2026],["오일제",2026],["삼청동수제비",2026],["안암",2026],["할매집",2026],["호라파",2026],["고사리 익스프레스 신당",2026],["금돼지식당",2026],["서령 본점",2026],["우래옥",2026],["필동면옥",2026],["부촌육회",2024],["광화문국밥",2024],["명동교자 본점",2024],["하동관 명동본점",2023],["이태리재",2017]]);
+const starYears = new Map([["큰기와집",2017],["발우공양",2017],["진진",2017]]);
+const bibNames = new Set([...bibYears.keys(),...starYears.keys()]);
+const michelinHistory={
+ ko:["미쉐린 가이드 서울","빕 구르망","1스타","미쉐린 가이드에서 스타를 받은 이력이 있는 식당이에요."],
+ en:["MICHELIN Guide Seoul","Bib Gourmand","One MICHELIN Star","This restaurant earned a MICHELIN Star in the edition shown."],
+ ja:["ミシュランガイドソウル","ビブグルマン","一つ星","このお店は上記の年版でミシュランの一つ星を獲得しました。"],
+ zhHans:["首尔米其林指南","必比登推介","米其林一星","这家餐厅曾在上述年份获得米其林一星。"],
+ zhHant:["首爾米其林指南","必比登推介","米其林一星","這家餐廳曾在上述年份獲得米其林一星。"]
+};
+const bibMeaning = {
+ ko:"미쉐린 가이드가 합리적인 가격에 훌륭한 음식을 즐길 수 있는 곳으로 선정한 식당이에요.",
+ en:"The MICHELIN Guide chose this restaurant for its great food at a reasonable price.",
+ ja:"価格以上の満足感が得られるおいしい料理を提供するお店として、ミシュランガイドに選ばれました。",
+ zhHans:"这家餐厅以实惠的价格提供优质美食，获米其林指南必比登推介。",
+ zhHant:"這家餐廳以實惠的價格提供優質美食，獲米其林指南必比登推介。"
 };
 
-const ribbonPlaces = new Map([["아이덴티티커피랩","2027"],["다로베 서울숲점","2027"],["베통 성수","2027"],["세스크 멘슬","2027"],["묵정","2027"],["시칠리 한남",""],["만리지화 본점",""],["이태리재",""],["무교동 북어국집",""],["충무집",""],["홍연",""],["랑빠스81",""],["진가 연남",""],["레에스티우",""],["재인",""],["철철복집",""],["태극당",""],["사루카메",""],["교다이야",""],["금돼지식당",""],["우래옥",""],["필동면옥",""],["옥동식 합정","2023"],["하동관 명동본점","2023"],["광화문국밥","2023"],["큰기와집","2023"],["발우공양","2023"],["어니언 안국","2027"],["헤베커피","2027"],["더 스팟 패뷸러스",""],["피어커피","2023"],["피어커피 광희문","2023"]]);
+const ribbonPlaces = new Map([["아이덴티티커피랩","2027"],["다로베 서울숲점","2027"],["베통 성수","2027"],["세스크 멘슬","2027"],["묵정","2027"],["시칠리 한남",""],["만리지화 본점",""],["이태리재",""],["무교동 북어국집",""],["충무집",""],["홍연",""],["랑빠스81",""],["진가 연남",""],["레에스티우",""],["재인",""],["철철복집",""],["태극당",""],["사루카메",""],["교다이야",""],["금돼지식당",""],["우래옥",""],["필동면옥",""],["옥동식 합정","2023"],["하동관 명동본점","2023"],["광화문국밥","2023"],["큰기와집","2023"],["발우공양","2023"],["어니언 안국","2027"],["헤베커피","2027"],["더 스팟 패뷸러스",""],["피어커피","2023"],["피어커피 광희문","2023"],["바토스",""],["호반",""],["깡통만두",""],["영춘옥",""],["회현식당",""],["진주회관","2023"],["우동 카덴 합정","2023"],["양미옥 남대문점",""],["두가헌 레스토랑","2023"],["제이엘 디저트바","2027"],["서령 본점","2026"],["진진",""],["폰트 용산점",""],["소문난성수감자탕",""],["안암","2024"],["호라파","2024"],["나마스테 동묘점","2026"],["어머니대성집",""],["애성회관","2024"],["부촌육회",""],["아트와떵","2024"],["붓처스컷 광화문점","2027"],["대화정 진짜해장국","2027"],["을지다락",""],["사랑방칼국수",""],["카레시 합정본점",""],["티엔미미 홍대점","2027"],["비스트로고트 홍대점",""]]);
 const ribbonCopy={
  ko:["블루리본서베이","한국의 맛집 가이드인 블루리본서베이에서 리본을 1개 이상 받은 곳이에요.","선정 이력"],
  en:["Blue Ribbon Survey","This restaurant or café has earned at least one ribbon from Blue Ribbon Survey, a Korean dining guide.","Award history"],
@@ -1255,7 +1269,12 @@ function renderBib(place){
  ribbonButton.hidden=!ribbonPlaces.has(place.name);
  const [title,body,history]=ribbonCopy[locale]||ribbonCopy.en;
  const year=ribbonPlaces.get(place.name);
- const copy=[bibCopy[locale]||bibCopy.en,[title+" · "+(year||history),body]];
+ const [guide,bib,star,starNote]=michelinHistory[locale]||michelinHistory.en;
+ const bibYear=bibYears.get(place.name), starYear=starYears.get(place.name);
+ bibButton.classList.toggle("star-only",!!starYear&&!bibYear);
+ const editions=[bibYear && (bibYear+" · "+bib),starYear && (starYear+" · "+star)].filter(Boolean);
+ const copy=[[guide+" "+editions.join(" / "),bibYear?(bibMeaning[locale]||bibMeaning.en):starNote],
+   [title+" · "+history+(year?" ("+year+")":""),body]];
  awardButtons.forEach((button,i)=>{
    button.title=copy[i][0];
    button.dataset.body=copy[i][1];
