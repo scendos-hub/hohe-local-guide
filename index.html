@@ -592,7 +592,7 @@
 
 <script src="./special-service.js?v=languages6a"></script>
 <script src="./guide-filters.js?v=languages6a"></script>
-<script src="./analytics.js?v=languages6a"></script>
+<script src="./analytics.js?v=languages6b"></script>
 <script>
 let places = [];
 
@@ -605,6 +605,7 @@ function detectLocale(){
   if(base==="in") return "id";
   if(raw.startsWith("ja")) return "ja";
   if(raw.startsWith("ko")) return "ko";
+  if(base==="yue")return "zhHant";
   if(raw.startsWith("zh")){
     if(raw.includes("tw") || raw.includes("hk") || raw.includes("mo") || raw.includes("hant")) return "zhHant";
     return "zhHans";
@@ -615,8 +616,22 @@ function detectLocale(){
 const locale = detectLocale();
 // Fetch only the requested language. Source strings are keys so edits never serve stale copy.
 const extraLanguage = ["fr","es","de","id","vi","th"].includes(locale);
-const placeCopy = extraLanguage ? fetch("./i18n/"+locale+".json?v=6a",{signal:AbortSignal.timeout?.(10000)})
- .then(r=>r.ok?r.json():{}).catch(()=>({})) : Promise.resolve({});
+async function loadPlaceCopy(){
+ if(!extraLanguage)return {};
+ for(let attempt=0;attempt<2;attempt++){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),attempt?8000:5000);
+   try{
+     const response=await fetch("./i18n/"+locale+".json?v=6b",{cache:attempt?"reload":"default",signal:controller.signal});
+     if(response.ok){
+       const copy=await response.json();
+       if(copy && typeof copy.Hotel==="string")return copy;
+     }
+   }catch{}finally{clearTimeout(timer)}
+ }
+ return {};
+}
+const placeCopy=loadPlaceCopy();
 async function localizePlaces(rows){
  if(!extraLanguage)return;
  const translations=await placeCopy;
@@ -634,12 +649,12 @@ if(extraLanguage){
  document.documentElement.classList.add('translated-guide');
  document.querySelector('.place-tip-label').textContent=({fr:'Conseil',es:'Consejo',de:'Tipp',id:'Tips',vi:'Gợi ý',th:'แนะนำ'})[locale];
 }
-const accessibleText={fr:{"closeBtn":"Fermer","photoGallery":"Photos de l'endroit","busPaymentPanel":"méthodes de paiement dans les bus","photoViewer":"Visionneuse de photos","photoViewerClose":"Gros plan sur la photo","photoViewerPrev":"Photo précédente","photoViewerNext":"Photo suivante"},
-es:{"closeBtn":"Cerrar","photoGallery":"Fotos de lugares","busPaymentPanel":"Métodos de pago del autobús","photoViewer":"visor de fotos","photoViewerClose":"Primer plano de la foto","photoViewerPrev":"Foto anterior","photoViewerNext":"Siguiente foto"},
-de:{"closeBtn":"Schließen","photoGallery":"Fotos an einem Ort","busPaymentPanel":"Zahlungsmethoden im Bus","photoViewer":"Fotobetrachter","photoViewerClose":"Nahaufnahme","photoViewerPrev":"Vorheriges Foto","photoViewerNext":"Nächstes Foto"},
-id:{"closeBtn":"Tutup","photoGallery":"Tempatkan foto","busPaymentPanel":"Metode pembayaran bus","photoViewer":"Penampil foto","photoViewerClose":"Foto dekat","photoViewerPrev":"Foto sebelumnya","photoViewerNext":"Foto berikutnya"},
-vi:{"closeBtn":"Đóng","photoGallery":"Đặt ảnh","busPaymentPanel":"Phương thức thanh toán xe buýt","photoViewer":"Trình xem ảnh","photoViewerClose":"Ảnh cận cảnh","photoViewerPrev":"Ảnh trước đó","photoViewerNext":"Ảnh tiếp theo"},
-th:{"closeBtn":"ปิด","photoGallery":"รูปภาพสถานที่","busPaymentPanel":"วิธีการชำระเงินค่าโดยสารรถบัส","photoViewer":"โปรแกรมดูรูปภาพ","photoViewerClose":"ภาพถ่ายระยะใกล้","photoViewerPrev":"ภาพก่อนหน้า","photoViewerNext":"รูปถัดไป"},};
+const accessibleText={fr:{"closeBtn":"Fermer","photoGallery":"Photos de l'endroit","busPaymentPanel":"méthodes de paiement dans les bus","photoViewer":"Visionneuse de photos","photoViewerClose":"Fermer la photo","photoViewerPrev":"Photo précédente","photoViewerNext":"Photo suivante"},
+es:{"closeBtn":"Cerrar","photoGallery":"Fotos de lugares","busPaymentPanel":"Métodos de pago del autobús","photoViewer":"visor de fotos","photoViewerClose":"Cerrar foto","photoViewerPrev":"Foto anterior","photoViewerNext":"Siguiente foto"},
+de:{"closeBtn":"Schließen","photoGallery":"Fotos an einem Ort","busPaymentPanel":"Zahlungsmethoden im Bus","photoViewer":"Fotobetrachter","photoViewerClose":"Foto schließen","photoViewerPrev":"Vorheriges Foto","photoViewerNext":"Nächstes Foto"},
+id:{"closeBtn":"Tutup","photoGallery":"Tempatkan foto","busPaymentPanel":"Metode pembayaran bus","photoViewer":"Penampil foto","photoViewerClose":"Tutup foto","photoViewerPrev":"Foto sebelumnya","photoViewerNext":"Foto berikutnya"},
+vi:{"closeBtn":"Đóng","photoGallery":"Đặt ảnh","busPaymentPanel":"Phương thức thanh toán xe buýt","photoViewer":"Trình xem ảnh","photoViewerClose":"Đóng ảnh","photoViewerPrev":"Ảnh trước đó","photoViewerNext":"Ảnh tiếp theo"},
+th:{"closeBtn":"ปิด","photoGallery":"รูปภาพสถานที่","busPaymentPanel":"วิธีการชำระเงินค่าโดยสารรถบัส","photoViewer":"โปรแกรมดูรูปภาพ","photoViewerClose":"ปิดรูปภาพ","photoViewerPrev":"ภาพก่อนหน้า","photoViewerNext":"รูปถัดไป"},};
 for(const [id,label] of Object.entries(accessibleText[locale]||{}))document.getElementById(id)?.setAttribute("aria-label",label);
 
 const ui = {

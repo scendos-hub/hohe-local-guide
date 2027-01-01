@@ -48,21 +48,37 @@ function tick(){
  start=document.hidden?0:now
  flush()
 }
+const toolLabels={
+ ko:['언어','장소 검색','검색','공유','검색 결과 없음','공유 또는 복사 완료'],
+ en:['Language','Search places','Search','Share','No results','Shared or copied'],
+ ja:['言語','場所を検索','検索','共有','該当なし','共有またはコピーしました'],
+ zhHans:['语言','搜索地点','搜索','分享','没有结果','已分享或复制'],
+ zhHant:['語言','搜尋地點','搜尋','分享','沒有結果','已分享或複製'],
+ fr:['Langue','Rechercher un lieu','Chercher','Partager','Aucun résultat','Lien partagé ou copié'],
+ es:['Idioma','Buscar lugares','Buscar','Compartir','Sin resultados','Enlace compartido o copiado'],
+ de:['Sprache','Ort suchen','Suchen','Teilen','Keine Treffer','Link geteilt oder kopiert'],
+ id:['Bahasa','Cari tempat','Cari','Bagikan','Tidak ada hasil','Tautan dibagikan atau disalin'],
+ vi:['Ngôn ngữ','Tìm địa điểm','Tìm','Chia sẻ','Không có kết quả','Đã chia sẻ hoặc sao chép'],
+ th:['ภาษา','ค้นหาสถานที่','ค้นหา','แชร์','ไม่พบผลลัพธ์','แชร์หรือคัดลอกแล้ว']
+}
 function guideTools(){
  if(argsGuide.get('tools')!=='1')return
  const box=document.createElement('form')
  box.style.cssText='display:flex;gap:6px;margin:14px 0;flex-wrap:wrap'
  box.innerHTML='<input type="search" required maxlength="60" aria-label="Search" placeholder="장소 검색 · Search" style="min-width:0;width:52%;font-size:16px"><button>검색</button><button type="button">공유</button><output style="width:100%"></output>'
- const [input,,share]=box.elements,out=box.querySelector('output')
+ const [input,submit,share]=box.elements,out=box.querySelector('output')
+ const [,placeholder,search,sendLabel,empty,done]=toolLabels[guideLanguage]
+ input.placeholder=placeholder;input.setAttribute('aria-label',placeholder)
+ submit.textContent=search;share.textContent=sendLabel
  box.onsubmit=e=>{
   e.preventDefault()
   const q=input.value.trim().toLowerCase()
   if(!q||!places.length)return
   const names=p=>[p.name,p.enName,p.jaName,p.zhHansName,p.zhHantName]
-  const hits=places.filter(p=>[...names(p),p.category,p.desc].some(t=>t&&String(t).toLowerCase().includes(q)))
+  const hits=places.filter(p=>[...names(p),p.category,p.desc,localizedDesc(p)].some(t=>t&&String(t).toLowerCase().includes(q)))
   const safe=places.find(p=>names(p).some(t=>t&&t.toLowerCase()===q))?.name
   insights.send('search','',0,safe||(['hotel','food','cafe','bar','shop','spot','transport','experience','bakery','커피','카페','맛집','고기','공항','coffee','bbq','bus','airport'].includes(q)?q:'기타'))
-  out.textContent=hits.length?'':'검색 결과 없음'
+  out.textContent=hits.length?'':empty
   hits.slice(0,10).forEach(p=>{
    const b=document.createElement('button');b.type='button';b.textContent=primaryName(p)
    b.onclick=()=>{dismissIntro();openPlace(p)};out.append(b)
@@ -71,7 +87,7 @@ function guideTools(){
  share.onclick=async()=>{
   const url=location.origin+'/?src=share&tools=1'
   try{if(navigator.share)await navigator.share({url});else await navigator.clipboard.writeText(url)
-   insights.send('share');out.textContent='공유 또는 복사 완료'
+   insights.send('share');out.textContent=done
   }catch{}
  }
  document.querySelector('#introExplore')?.before(box)
@@ -80,7 +96,7 @@ function guideTools(){
     const intro = document.querySelector(".intro-dialog");
     if (!intro) return;
     const label = document.createElement("label");
-    label.textContent = "Language / 言語 / 语言 / 語言 / 언어 ";
+    label.textContent = (guideLanguage==="en"?"Language":toolLabels[guideLanguage][0]+" / Language")+" ";
     label.style.cssText = "display:block;margin:12px auto;font-size:13px;color:#555";
     const select = document.createElement("select");
     select.id = "guideLanguage";
