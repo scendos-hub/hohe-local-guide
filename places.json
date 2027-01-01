@@ -9745,7 +9745,31 @@
         },
         "sourceUrl": "https://korean.visitseoul.net/editorspicks/2026-Jangchung/KONzu73ot",
         "checkedDate": "2026-11-16"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-120/120-01.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-02.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-03.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-04.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-05.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-06.webp"
+        },
+        {
+          "src": "photos/seoul-120/120-07.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "천년동안도",
@@ -9807,7 +9831,31 @@
         },
         "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/%EC%B2%9C%EB%85%84%EB%8F%99%EC%95%88%EB%8F%84/KOP040936",
         "checkedDate": "2026-11-16"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-090/090-01.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-02.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-03.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-04.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-05.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-06.webp"
+        },
+        {
+          "src": "photos/seoul-090/090-07.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "필동면옥",
@@ -9937,7 +9985,27 @@
         "checkedDate": "2026-11-16",
         "lastOrder": "20:20"
       },
-      "hotelPick": true
+      "hotelPick": true,
+      "photos": [
+        {
+          "src": "photos/seoul-112/112-01.webp"
+        },
+        {
+          "src": "photos/seoul-112/112-02.webp"
+        },
+        {
+          "src": "photos/seoul-112/112-03.webp"
+        },
+        {
+          "src": "photos/seoul-112/112-04.webp"
+        },
+        {
+          "src": "photos/seoul-112/112-05.webp"
+        },
+        {
+          "src": "photos/seoul-112/112-06.webp"
+        }
+      ]
     },
     {
       "name": "마복림할머니집",
@@ -10006,7 +10074,31 @@
           "zhHans": "资料显示每月第二、第四个周一休息，请提前确认。",
           "zhHant": "資料顯示每月第二、第四個週一休息，請提前確認。"
         }
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-102/102-01.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-02.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-03.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-04.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-05.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-06.webp"
+        },
+        {
+          "src": "photos/seoul-102/102-07.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "명동교자 본점",
@@ -10075,7 +10167,33 @@
           "zhHans": "中秋节当天休息。",
           "zhHant": "中秋節當天休息。"
         }
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-103/103-01.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-02.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-03.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-04.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-05.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-06.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-07.webp"
+        },
+        {
+          "src": "photos/seoul-103/103-08.webp"
+        }
+      ]
     },
     {
       "name": "바토스",
@@ -10247,7 +10365,30 @@
         "sourceUrl": "https://korean.visitseoul.net/restaurants/%EC%88%9C%ED%9D%AC%EB%84%A4%EB%B9%88%EB%8C%80%EB%96%A1/KOP014610",
         "checkedDate": "2026-11-16",
         "lastOrder": "20:30"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-086/086-01.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-02.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-03.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-04.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-05.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-06.webp"
+        },
+        {
+          "src": "photos/seoul-086/086-07.webp"
+        }
+      ]
     },
     {
       "name": "삼청동수제비",
@@ -10309,7 +10450,30 @@
         },
         "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/Samcheong-dongSujebi/KOPqgbap0",
         "checkedDate": "2026-11-16"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-083/083-01.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-02.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-03.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-04.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-05.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-06.webp"
+        },
+        {
+          "src": "photos/seoul-083/083-07.webp"
+        }
+      ]
     },
     {
       "name": "고사리 익스프레스 신당",
@@ -10372,7 +10536,37 @@
         "sourceUrl": "https://korean.visitseoul.net/restaurants/GosariExpress/KOPujk758",
         "checkedDate": "2026-11-16",
         "lastOrder": "20:30"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-097/097-01.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-02.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-03.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-04.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-05.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-06.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-07.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-08.webp"
+        },
+        {
+          "src": "photos/seoul-097/097-09.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "금돼지식당",
@@ -10435,7 +10629,31 @@
         "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/geumdwaeji-sikdang",
         "checkedDate": "2026-11-16",
         "lastOrder": "22:20"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-099/099-01.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-02.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-03.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-04.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-05.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-06.webp"
+        },
+        {
+          "src": "photos/seoul-099/099-07.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "오일제",
@@ -11077,7 +11295,27 @@
           "2026-12-31"
         ],
         "applyClosures": true
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-084/084-01.webp"
+        },
+        {
+          "src": "photos/seoul-084/084-02.webp"
+        },
+        {
+          "src": "photos/seoul-084/084-03.webp"
+        },
+        {
+          "src": "photos/seoul-084/084-04.webp"
+        },
+        {
+          "src": "photos/seoul-084/084-05.webp"
+        },
+        {
+          "src": "photos/seoul-084/084-06.webp"
+        }
+      ]
     },
     {
       "name": "호라파",
@@ -11140,7 +11378,31 @@
         },
         "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/horapa",
         "checkedDate": "2026-11-16"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-094/094-01.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-02.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-03.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-04.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-05.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-06.webp"
+        },
+        {
+          "src": "photos/seoul-094/094-07.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "할매집",
@@ -11205,7 +11467,28 @@
         },
         "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/halmaejip",
         "checkedDate": "2026-11-16"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-093/093-01.webp"
+        },
+        {
+          "src": "photos/seoul-093/093-02.webp"
+        },
+        {
+          "src": "photos/seoul-093/093-03.webp"
+        },
+        {
+          "src": "photos/seoul-093/093-04.webp"
+        },
+        {
+          "src": "photos/seoul-093/093-05.webp"
+        },
+        {
+          "src": "photos/seoul-093/093-06.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "광화문국밥",
@@ -11295,7 +11578,25 @@
           "2027-01-01"
         ],
         "applyClosures": true
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-098/098-01.webp"
+        },
+        {
+          "src": "photos/seoul-098/098-02.webp"
+        },
+        {
+          "src": "photos/seoul-098/098-03.webp"
+        },
+        {
+          "src": "photos/seoul-098/098-04.webp"
+        },
+        {
+          "src": "photos/seoul-098/098-05.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "우육미",
@@ -11363,7 +11664,40 @@
         "sourceUrl": "https://uyukmi.com/ko",
         "checkedDate": "2026-11-16",
         "lastOrder": "21:00"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-113/113-01.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-02.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-03.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-04.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-05.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-06.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-07.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-08.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-09.webp"
+        },
+        {
+          "src": "photos/seoul-113/113-10.webp"
+        }
+      ],
+      "hotelPick": true
     },
     {
       "name": "히노신",
@@ -11760,7 +12094,21 @@
         "sourceUrl": "https://naver.me/F0z2mGnm",
         "checkedDate": "2026-12-18",
         "lastOrder": "21:30"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-114/114-01.webp"
+        },
+        {
+          "src": "photos/seoul-114/114-02.webp"
+        },
+        {
+          "src": "photos/seoul-114/114-03.webp"
+        },
+        {
+          "src": "photos/seoul-114/114-04.webp"
+        }
+      ]
     },
     {
       "name": "나마스테 동묘점",
@@ -12502,7 +12850,30 @@
         },
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=oFt7VQgJPD1x",
         "checkedDate": "2026-12-19"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-095/095-01.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-02.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-03.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-04.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-05.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-06.webp"
+        },
+        {
+          "src": "photos/seoul-095/095-07.webp"
+        }
+      ]
     },
     {
       "name": "세스크 멘슬",
@@ -12744,7 +13115,48 @@
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=hAebbrQ1gHyi",
         "checkedDate": "2026-12-19",
         "lastOrder": "20:30"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-108/108-01.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-02.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-03.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-04.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-05.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-06.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-07.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-08.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-09.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-10.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-11.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-12.webp"
+        },
+        {
+          "src": "photos/seoul-108/108-13.webp"
+        }
+      ]
     },
     {
       "name": "무교동 북어국집",
@@ -12831,7 +13243,21 @@
           "2027-01-11"
         ],
         "applyClosures": true
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-104/104-01.webp"
+        },
+        {
+          "src": "photos/seoul-104/104-02.webp"
+        },
+        {
+          "src": "photos/seoul-104/104-03.webp"
+        },
+        {
+          "src": "photos/seoul-104/104-04.webp"
+        }
+      ]
     },
     {
       "name": "충무집",
@@ -12897,7 +13323,24 @@
         },
         "sourceUrl": "https://www.ktriptips.com/kor/food/4161494",
         "checkedDate": "2026-12-19"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-119/119-01.webp"
+        },
+        {
+          "src": "photos/seoul-119/119-02.webp"
+        },
+        {
+          "src": "photos/seoul-119/119-03.webp"
+        },
+        {
+          "src": "photos/seoul-119/119-04.webp"
+        },
+        {
+          "src": "photos/seoul-119/119-05.webp"
+        }
+      ]
     },
     {
       "name": "애성회관",
@@ -12963,71 +13406,21 @@
         },
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=7hVyqU2qXf1W",
         "checkedDate": "2026-12-19"
-      }
-    },
-    {
-      "name": "효제루",
-      "enName": "Hyojeru",
-      "jaName": "ヒョジェル",
-      "zhHansName": "Hyojeru",
-      "zhHantName": "Hyojeru",
-      "descs": {
-        "ko": "해물짬뽕과 탕수육",
-        "en": "Spicy seafood noodles",
-        "ja": "海鮮チャンポンと酢豚",
-        "zhHans": "海鲜辣汤面和糖醋肉",
-        "zhHant": "海鮮辣湯麵和糖醋肉"
       },
-      "desc": "Spicy seafood noodles",
-      "category": "food",
-      "lat": 37.5726881681784,
-      "lng": 127.00219370857995,
-      "address": "서울 종로구 대학로 18 1층",
-      "icon": "🍴",
-      "naverUrl": "https://map.naver.com/p/entry/place/1523773931",
-      "naverLinkStatus": "verified-place-link",
-      "googleUrl": "https://www.google.com/maps/search/?api=1&query=%ED%9A%A8%EC%A0%9C%EB%A3%A8%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%8C%80%ED%95%99%EB%A1%9C%2018%201%EC%B8%B5&query_place_id=ChIJr1DzDsGjfDURuYBJZ3tWKhU",
-      "googleLinkStatus": "verified-place-link",
-      "googleVerifiedAt": "2026-12-19",
-      "pinSourceUrl": "https://polle.com/place/3I2Kwx/%ED%9A%A8%EC%A0%9C%EB%A3%A8",
-      "sourceUrl": "https://polle.com/place/3I2Kwx/%ED%9A%A8%EC%A0%9C%EB%A3%A8",
-      "tip": {
-        "ko": "해물짬뽕의 매콤한 국물에 바삭하고 달콤한 탕수육을 곁들여 보세요.",
-        "en": "Balance the spicy seafood noodle soup with crisp sweet-and-sour pork to share.",
-        "ja": "辛い海鮮チャンポンには、サクッと甘酸っぱい酢豚をシェアして。",
-        "zhHans": "海鲜辣汤面配一份酥脆酸甜的糖醋肉，适合一起分享。",
-        "zhHant": "海鮮辣湯麵配一份酥脆酸甜的糖醋肉，適合一起分享。"
-      },
-      "hours": {
-        "timeZone": "Asia/Seoul",
-        "weekly": {
-          "mon": [
-            "11:00–15:00",
-            "17:00–21:00"
-          ],
-          "tue": [
-            "11:00–15:00",
-            "17:00–21:00"
-          ],
-          "wed": [
-            "11:00–15:00",
-            "17:00–21:00"
-          ],
-          "thu": [
-            "11:00–15:00",
-            "17:00–21:00"
-          ],
-          "fri": [
-            "11:00–15:00",
-            "17:00–21:00"
-          ],
-          "sat": [],
-          "sun": []
+      "photos": [
+        {
+          "src": "photos/seoul-109/109-01.webp"
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=Z9QaHOVpLFod",
-        "checkedDate": "2026-12-19",
-        "lastOrder": "13:30 / 19:30"
-      }
+        {
+          "src": "photos/seoul-109/109-02.webp"
+        },
+        {
+          "src": "photos/seoul-109/109-03.webp"
+        },
+        {
+          "src": "photos/seoul-109/109-04.webp"
+        }
+      ]
     },
     {
       "name": "꿉당 성수점",
@@ -13251,7 +13644,21 @@
         },
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=UvhFuVUiB5mH",
         "checkedDate": "2026-12-19"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-085/085-01.webp"
+        },
+        {
+          "src": "photos/seoul-085/085-02.webp"
+        },
+        {
+          "src": "photos/seoul-085/085-03.webp"
+        },
+        {
+          "src": "photos/seoul-085/085-04.webp"
+        }
+      ]
     },
     {
       "name": "홍연",
@@ -13388,7 +13795,30 @@
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=6TIkRriByvkW",
         "checkedDate": "2026-12-19",
         "lastOrder": "21:00"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-118/118-01.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-02.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-03.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-04.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-05.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-06.webp"
+        },
+        {
+          "src": "photos/seoul-118/118-07.webp"
+        }
+      ]
     },
     {
       "name": "오레노 라멘 본점",
@@ -13676,7 +14106,30 @@
         },
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=3Iupq3x5RoJ6",
         "checkedDate": "2026-12-19"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-117/117-01.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-02.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-03.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-04.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-05.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-06.webp"
+        },
+        {
+          "src": "photos/seoul-117/117-07.webp"
+        }
+      ]
     },
     {
       "name": "부촌육회",
@@ -13745,7 +14198,42 @@
           "2026-12-31"
         ],
         "applyClosures": true
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-081/081-01.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-02.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-03.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-04.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-05.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-06.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-07.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-08.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-09.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-10.webp"
+        },
+        {
+          "src": "photos/seoul-081/081-11.webp"
+        }
+      ]
     },
     {
       "name": "은주정",
@@ -13806,7 +14294,24 @@
         "sourceUrl": "https://www.diningcode.com/profile.php?rid=KVxliDL16kgC",
         "checkedDate": "2026-12-19",
         "lastOrder": "21:30"
-      }
+      },
+      "photos": [
+        {
+          "src": "photos/seoul-115/115-01.webp"
+        },
+        {
+          "src": "photos/seoul-115/115-02.webp"
+        },
+        {
+          "src": "photos/seoul-115/115-03.webp"
+        },
+        {
+          "src": "photos/seoul-115/115-04.webp"
+        },
+        {
+          "src": "photos/seoul-115/115-05.webp"
+        }
+      ]
     },
     {
       "name": "헤키",
