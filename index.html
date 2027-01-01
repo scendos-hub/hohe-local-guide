@@ -377,6 +377,13 @@
     .red-options button{display:grid;justify-items:center;gap:6px;padding:7px 0;border:0;border-radius:12px;font:bold 13px Arial;color:#282420;cursor:pointer;background:white}
     .red-options button[aria-pressed=true]{background:#eeeae5;outline:1px solid #b8ada2}
   </style>
+<style>
+.translated-guide #quickFilters button,.translated-guide #filterDialog button,
+.translated-guide .bus-panel,.translated-guide .intro-dialog,.translated-guide .place-tip {overflow-wrap:anywhere;hyphens:auto}
+.translated-guide #filterBody button{max-width:100%;white-space:normal;height:auto}
+.translated-guide .place-tip-label{white-space:nowrap;flex-shrink:0}
+.translated-guide #quickFilters button span {max-width:100%}
+</style>
 </head>
 
 <body>
@@ -583,9 +590,9 @@
   </div>
 </div>
 
-<script src="./special-service.js?v=closures1227"></script>
-<script src="./guide-filters.js?v=food-c4-0101"></script>
-<script src="./analytics.js?v=anon1216"></script>
+<script src="./special-service.js?v=languages6a"></script>
+<script src="./guide-filters.js?v=languages6a"></script>
+<script src="./analytics.js?v=languages6a"></script>
 <script>
 let places = [];
 
@@ -593,6 +600,9 @@ function detectLocale(){
   const forced = new URLSearchParams(window.location.search).get("lang");
   const raw = (forced || (navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
 
+  const base=raw.split(/[-_]/)[0];
+  if(["fr","es","de","id","vi","th"].includes(base)) return base;
+  if(base==="in") return "id";
   if(raw.startsWith("ja")) return "ja";
   if(raw.startsWith("ko")) return "ko";
   if(raw.startsWith("zh")){
@@ -603,9 +613,34 @@ function detectLocale(){
 }
 
 const locale = detectLocale();
+// Fetch only the requested language. Source strings are keys so edits never serve stale copy.
+const extraLanguage = ["fr","es","de","id","vi","th"].includes(locale);
+const placeCopy = extraLanguage ? fetch("./i18n/"+locale+".json?v=6a",{signal:AbortSignal.timeout?.(10000)})
+ .then(r=>r.ok?r.json():{}).catch(()=>({})) : Promise.resolve({});
+async function localizePlaces(rows){
+ if(!extraLanguage)return;
+ const translations=await placeCopy;
+ function visit(obj){
+   if(!obj || typeof obj!=="object")return;
+   if(typeof obj.en==="string" && !obj[locale] && Object.hasOwn(translations,obj.en)) obj[locale]=translations[obj.en];
+   Object.values(obj).forEach(visit);
+ }
+ visit(rows);
+}
 window.HOHEAnalytics?.init(locale);
-const htmlLang = {en:"en", ja:"ja", ko:"ko", zhHans:"zh-CN", zhHant:"zh-TW"}[locale] || "en";
+const htmlLang = {en:"en", ja:"ja", ko:"ko", zhHans:"zh-CN", zhHant:"zh-TW"}[locale] || locale;
 document.documentElement.lang = htmlLang;
+if(extraLanguage){
+ document.documentElement.classList.add('translated-guide');
+ document.querySelector('.place-tip-label').textContent=({fr:'Conseil',es:'Consejo',de:'Tipp',id:'Tips',vi:'Gợi ý',th:'แนะนำ'})[locale];
+}
+const accessibleText={fr:{"closeBtn":"Fermer","photoGallery":"Photos de l'endroit","busPaymentPanel":"méthodes de paiement dans les bus","photoViewer":"Visionneuse de photos","photoViewerClose":"Gros plan sur la photo","photoViewerPrev":"Photo précédente","photoViewerNext":"Photo suivante"},
+es:{"closeBtn":"Cerrar","photoGallery":"Fotos de lugares","busPaymentPanel":"Métodos de pago del autobús","photoViewer":"visor de fotos","photoViewerClose":"Primer plano de la foto","photoViewerPrev":"Foto anterior","photoViewerNext":"Siguiente foto"},
+de:{"closeBtn":"Schließen","photoGallery":"Fotos an einem Ort","busPaymentPanel":"Zahlungsmethoden im Bus","photoViewer":"Fotobetrachter","photoViewerClose":"Nahaufnahme","photoViewerPrev":"Vorheriges Foto","photoViewerNext":"Nächstes Foto"},
+id:{"closeBtn":"Tutup","photoGallery":"Tempatkan foto","busPaymentPanel":"Metode pembayaran bus","photoViewer":"Penampil foto","photoViewerClose":"Foto dekat","photoViewerPrev":"Foto sebelumnya","photoViewerNext":"Foto berikutnya"},
+vi:{"closeBtn":"Đóng","photoGallery":"Đặt ảnh","busPaymentPanel":"Phương thức thanh toán xe buýt","photoViewer":"Trình xem ảnh","photoViewerClose":"Ảnh cận cảnh","photoViewerPrev":"Ảnh trước đó","photoViewerNext":"Ảnh tiếp theo"},
+th:{"closeBtn":"ปิด","photoGallery":"รูปภาพสถานที่","busPaymentPanel":"วิธีการชำระเงินค่าโดยสารรถบัส","photoViewer":"โปรแกรมดูรูปภาพ","photoViewerClose":"ภาพถ่ายระยะใกล้","photoViewerPrev":"ภาพก่อนหน้า","photoViewerNext":"รูปถัดไป"},};
+for(const [id,label] of Object.entries(accessibleText[locale]||{}))document.getElementById(id)?.setAttribute("aria-label",label);
 
 const ui = {
   en:{
@@ -616,6 +651,60 @@ const ui = {
     noLocation:"Location is not available on this device.",
     allowLocation:"Please allow location access to show your position.",
     loadError:"The local guide could not be loaded. Please try again."
+  },
+fr:{
+    myLocation:"Ma position",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"Voici votre hôtel.",
+    noLocation:"La géolocalisation n'est pas disponible sur cet appareil.",
+    allowLocation:"Veuillez autoriser l'accès à votre position pour que nous puissions l'afficher.",
+    loadError:"Le guide local n'a pas pu être chargé. Veuillez réessayer."
+  },
+es:{
+    myLocation:"Mi ubicación",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"Este es su hotel.",
+    noLocation:"La función de ubicación no está disponible en este dispositivo.",
+    allowLocation:"Por favor, permite el acceso a la ubicación para mostrar tu posición.",
+    loadError:"No se pudo cargar la guía local. Inténtelo de nuevo."
+  },
+de:{
+    myLocation:"Mein Standort",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"Dies ist Ihr Hotel.",
+    noLocation:"Die Standortbestimmung ist auf diesem Gerät nicht möglich.",
+    allowLocation:"Bitte erlauben Sie den Zugriff auf Ihren Standort, damit Ihre Position angezeigt werden kann.",
+    loadError:"Der lokale Reiseführer konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+id:{
+    myLocation:"Lokasi saya",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"Ini hotel Anda.",
+    noLocation:"Lokasi tidak tersedia di perangkat ini.",
+    allowLocation:"Mohon izinkan akses lokasi untuk menampilkan posisi Anda.",
+    loadError:"Panduan lokal tidak dapat dimuat. Silakan coba lagi."
+  },
+vi:{
+    myLocation:"Vị trí của tôi",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"Đây là khách sạn của bạn.",
+    noLocation:"Thông tin vị trí không khả dụng trên thiết bị này.",
+    allowLocation:"Vui lòng cho phép truy cập vị trí để hiển thị vị trí của bạn.",
+    loadError:"Không thể tải hướng dẫn viên địa phương. Vui lòng thử lại."
+  },
+th:{
+    myLocation:"ตำแหน่งของฉัน",
+    naver:"NAVER MAP",
+    google:"GOOGLE MAPS",
+    hotel:"นี่คือโรงแรมของคุณ",
+    noLocation:"อุปกรณ์นี้ไม่สามารถระบุตำแหน่งได้",
+    allowLocation:"โปรดอนุญาตให้เข้าถึงตำแหน่งที่ตั้งเพื่อแสดงตำแหน่งของคุณ",
+    loadError:"ไม่สามารถโหลดคู่มือท่องเที่ยวท้องถิ่นได้ โปรดลองใหม่อีกครั้ง"
   },
   ja:{
     myLocation:"現在地",
@@ -658,6 +747,12 @@ const ui = {
 
 const experienceUi = {
   en:{book:"BOOK THE EXPERIENCE ↗"},
+fr:{book:"RÉSERVEZ L'EXPÉRIENCE ↗"},
+es:{book:"RESERVA LA EXPERIENCIA ↗"},
+de:{book:"BUCHEN SIE DAS ERLEBNIS ↗"},
+id:{book:"PESAN PENGALAMANNYA ↗"},
+vi:{book:"ĐẶT TRẢI NGHIỆM NGAY ↗"},
+th:{book:"จองประสบการณ์ ↗"},
   ko:{book:"체험 예약하기 ↗"},
   ja:{book:"体験を予約 ↗"},
   zhHans:{book:"预约体验 ↗"},
@@ -673,6 +768,60 @@ const introUi = {
     phoneDescription:"Call our front desk if you need help communicating while you're out.",
     call:"CALL ↗",callLabel:"Call Hohe City at +82 10-4647-2646",
     explore:"EXPLORE THE MAP →",about:"About this guide",close:"Close introduction"
+  },
+fr:{
+    title:"Découvrez notre quartier",
+    description:"Notre responsable d’hôtel a sélectionné ces adresses en privilégiant les lieux appréciés des habitants.",
+    help:"La réception peut vous aider à réserver une table, à commander en ligne et à organiser vos visites.",
+    phoneTitle:"Besoin d’aide en coréen ?",
+    phoneDescription:"En cas de difficulté pour communiquer pendant vos sorties, appelez la réception.",
+    call:"Appeler ↗",callLabel:"Appeler Hohe City au +82 10-4647-2646",
+    explore:"Voir la carte →",about:"À propos du guide",close:"Fermer la présentation"
+  },
+es:{
+    title:"Descubre nuestro barrio",
+    description:"El gerente del hotel ha elegido estos lugares pensando en los favoritos de la gente del barrio.",
+    help:"En recepción podemos ayudarte a reservar mesa, hacer pedidos en línea y resolver dudas sobre tu viaje.",
+    phoneTitle:"¿Necesitas ayuda con el coreano?",
+    phoneDescription:"Si necesitas ayuda para comunicarte durante tu visita, llama a recepción.",
+    call:"Llamar ↗",callLabel:"Llamar a Hohe City al +82 10-4647-2646",
+    explore:"Ver el mapa →",about:"Acerca de la guía",close:"Cerrar introducción"
+  },
+de:{
+    title:"Unser Viertel entdecken",
+    description:"Unsere Hotelleitung hat für diese Karte vor allem Orte ausgewählt, die bei Einheimischen beliebt sind.",
+    help:"Unsere Rezeption hilft bei Tischreservierungen, Onlinebestellungen und Fragen zur Reise.",
+    phoneTitle:"Hilfe mit Koreanisch nötig?",
+    phoneDescription:"Rufen Sie die Rezeption an, wenn Sie unterwegs Hilfe bei der Verständigung brauchen.",
+    call:"Anrufen ↗",callLabel:"Hohe City anrufen unter +82 10-4647-2646",
+    explore:"Zur Karte →",about:"Über den Reiseführer",close:"Einführung schließen"
+  },
+id:{
+    title:"Jelajahi sekitar hotel",
+    description:"Manajer hotel kami memilih tempat-tempat di peta ini dengan mengutamakan favorit warga setempat.",
+    help:"Resepsionis kami siap membantu Anda memesan meja, membuat pesanan online, dan menjawab pertanyaan seputar perjalanan.",
+    phoneTitle:"Butuh bantuan bahasa Korea?",
+    phoneDescription:"Hubungi resepsionis jika Anda membutuhkan bantuan berkomunikasi saat bepergian.",
+    call:"Telepon ↗",callLabel:"Hubungi Hohe City di +82 10-4647-2646",
+    explore:"Buka peta →",about:"Tentang panduan ini",close:"Tutup pengantar"
+  },
+vi:{
+    title:"Khám phá khu phố",
+    description:"Quản lý khách sạn đã chọn các địa điểm trên bản đồ này, ưu tiên những nơi người dân địa phương yêu thích.",
+    help:"Lễ tân có thể giúp bạn đặt bàn, đặt hàng trực tuyến và giải đáp thắc mắc về chuyến đi.",
+    phoneTitle:"Bạn cần hỗ trợ tiếng Hàn?",
+    phoneDescription:"Nếu cần hỗ trợ giao tiếp khi đi chơi, hãy gọi cho lễ tân.",
+    call:"Gọi ↗",callLabel:"Gọi Hohe City theo số +82 10-4647-2646",
+    explore:"Xem bản đồ →",about:"Về cẩm nang này",close:"Đóng phần giới thiệu"
+  },
+th:{
+    title:"สำรวจย่านของเรา",
+    description:"ผู้จัดการโรงแรมของเราคัดเลือกสถานที่บนแผนที่นี้ โดยเน้นสถานที่ยอดนิยมของคนในย่านนี้",
+    help:"พนักงานต้อนรับช่วยจองร้านอาหาร สั่งของออนไลน์ และตอบคำถามเกี่ยวกับการเดินทางได้",
+    phoneTitle:"ต้องการความช่วยเหลือด้านภาษาเกาหลีไหม",
+    phoneDescription:"หากต้องการความช่วยเหลือในการสื่อสารระหว่างเที่ยว โทรหาแผนกต้อนรับได้เลย",
+    call:"โทร ↗",callLabel:"โทรหา Hohe City ที่ +82 10-4647-2646",
+    explore:"ดูแผนที่ →",about:"เกี่ยวกับคู่มือนี้",close:"ปิดคำแนะนำ"
   },
   ko:{
     title:"우리 동네를 만나보세요",
@@ -715,6 +864,12 @@ const introUi = {
 // Operating hours are displayed in the place's local time (Asia/Seoul).
 const hoursUi = {
   en:{today:"Today's hours",weekly:"View all opening hours",closed:"Closed",unknown:"Please confirm",nextDay:"next day",note:"Holiday hours may differ. Please check before visiting.",conflict:"Hours vary by source. Check before visiting.",breakTime:"Break",lastOrder:"Last order",days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},
+fr:{today:"Horaires du jour",weekly:"Tous les horaires",closed:"Fermé",unknown:"À confirmer",nextDay:"lendemain",note:"Les horaires peuvent varier pendant les jours fériés. Veuillez vérifier avant de vous déplacer.",conflict:"Les horaires varient selon les sources. Veuillez vérifier avant de vous déplacer.",breakTime:"Pause",lastOrder:"Dernière commande",days:["Lun.","Mar.","Mer.","Jeu.","Ven.","Sam.","Dim."]},
+es:{today:"Horario de hoy",weekly:"Ver todos los horarios",closed:"Cerrado",unknown:"Por confirmar",nextDay:"al día siguiente",note:"El horario durante los días festivos puede variar. Por favor, compruébelo antes de su visita.",conflict:"El horario varía según la fuente. Compruébelo antes de su visita.",breakTime:"Descanso",lastOrder:"Último pedido",days:["Lun.","Mar.","Mié.","Jue.","Vie.","Sáb.","Dom."]},
+de:{today:"Heute geöffnet",weekly:"Alle Öffnungszeiten",closed:"Geschlossen",unknown:"Bitte prüfen",nextDay:"nächsten Tag",note:"Die Öffnungszeiten an Feiertagen können abweichen. Bitte informieren Sie sich vor Ihrem Besuch.",conflict:"Die Öffnungszeiten variieren je nach Quelle. Bitte informieren Sie sich vor Ihrem Besuch.",breakTime:"Pause",lastOrder:"Letzte Bestellung",days:["Mo.","Di.","Mi.","Do.","Fr.","Sa.","So."]},
+id:{today:"Jam buka hari ini",weekly:"Lihat semua jam buka",closed:"Tutup",unknown:"Harap konfirmasi",nextDay:"keesokan harinya",note:"Jam operasional selama liburan mungkin berbeda. Mohon periksa terlebih dahulu sebelum berkunjung.",conflict:"Jam buka bervariasi tergantung sumbernya. Periksa terlebih dahulu sebelum berkunjung.",breakTime:"Istirahat",lastOrder:"Pesanan terakhir",days:["Sen","Sel","Rab","Kam","Jum","Sab","Min"]},
+vi:{today:"Giờ mở cửa hôm nay",weekly:"Xem giờ mở cửa cả tuần",closed:"Đóng cửa",unknown:"Vui lòng xác nhận",nextDay:"ngày hôm sau",note:"Giờ mở cửa vào các ngày lễ có thể khác nhau. Vui lòng kiểm tra trước khi đến.",conflict:"Giờ mở cửa có thể khác nhau tùy theo nguồn thông tin. Vui lòng kiểm tra trước khi đến.",breakTime:"Nghỉ giữa ca",lastOrder:"Nhận món đến",days:["T2","T3","T4","T5","T6","T7","CN"]},
+th:{today:"เวลาทำการวันนี้",weekly:"ดูเวลาทำการทั้งสัปดาห์",closed:"ปิด",unknown:"โปรดตรวจสอบ",nextDay:"วันถัดไป",note:"เวลาทำการในช่วงวันหยุดอาจแตกต่างกัน โปรดตรวจสอบก่อนเข้าใช้บริการ",conflict:"เวลาทำการอาจแตกต่างกันไปตามแหล่งข้อมูล โปรดตรวจสอบก่อนเข้าชม",breakTime:"พักระหว่างวัน",lastOrder:"รับออเดอร์สุดท้าย",days:["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."]},
   ja:{today:"本日の営業時間",weekly:"曜日別の営業時間を見る",closed:"定休日",unknown:"要確認",nextDay:"翌日",note:"祝日などは営業時間が異なる場合があります。",conflict:"掲載サイトによって営業時間が異なります。来店前にご確認ください。",breakTime:"休憩時間",lastOrder:"ラストオーダー",days:["月","火","水","木","金","土","日"]},
   zhHans:{today:"今日营业时间",weekly:"查看每周营业时间",closed:"休息",unknown:"请确认",nextDay:"次日",note:"节假日营业时间可能有所不同。",conflict:"各平台营业时间信息不一致，建议到店前再次确认。",breakTime:"休息时间",lastOrder:"最后点单",days:["周一","周二","周三","周四","周五","周六","周日"]},
   zhHant:{today:"今日營業時間",weekly:"查看每週營業時間",closed:"公休",unknown:"請確認",nextDay:"隔日",note:"節假日營業時間可能有所不同。",conflict:"各平台營業時間不一致，建議到店前再次確認。",breakTime:"休息時間",lastOrder:"最後點餐",days:["週一","週二","週三","週四","週五","週六","週日"]},
@@ -723,6 +878,12 @@ const hoursUi = {
 
 const busUi = {
   en:{heading:"Bus 6002 · Sinseol-dong stop (06008)",first:"First bus · from Cheongnyangni",last:"Last bus · from Cheongnyangni",unverified:"Check timetable",daily:"Daily",interval:"Frequency",minutes:"min",adult:"Adult",child:"Child",official:"Official 6002 timetable ↗",caution:"Times above are official departures from Cheongnyangni, NOT boarding times at Sinseol-dong. The bus arrives here later. Check the stop's arrival information before boarding."},
+fr:{heading:"Bus 6002 · Arrêt Sinseol-dong (06008)",first:"Premier départ de Cheongnyangni",last:"Dernier départ de Cheongnyangni",unverified:"Consultez l'horaire",daily:"Tous les jours",interval:"Fréquence",minutes:"min",adult:"Adulte",child:"Enfant",official:"Horaire officiel de la ligne 6002 ↗",caution:"Ces horaires indiquent le départ de Cheongnyangni. Le bus passe plus tard à Sinseol-dong. Vérifiez l’heure d’arrivée à l’arrêt."},
+es:{heading:"Bus 6002 · Parada Sinseol-dong (06008)",first:"Primera salida de Cheongnyangni",last:"Última salida de Cheongnyangni",unverified:"Consultar horario",daily:"A diario",interval:"Frecuencia",minutes:"min",adult:"Adulto",child:"Niño",official:"Horario oficial del autobús 6002 ↗",caution:"Estas horas corresponden a la salida de Cheongnyangni. El autobús pasa más tarde por Sinseol-dong. Consulta la hora de llegada en la parada."},
+de:{heading:"Bus 6002 · Haltestelle Sinseol-dong (06008)",first:"Erste Fahrt ab Cheongnyangni",last:"Letzte Fahrt ab Cheongnyangni",unverified:"Fahrplan prüfen",daily:"Täglich",interval:"Frequenz",minutes:"Min.",adult:"Erwachsene",child:"Kind",official:"Offizieller Fahrplan 6002 ↗",caution:"Die Zeiten gelten für die Abfahrt in Cheongnyangni. In Sinseol-dong kommt der Bus später an. Prüfen Sie die Anzeige an der Haltestelle."},
+id:{heading:"Bus 6002 · Halte Sinseol-dong (06008)",first:"Bus pertama dari Cheongnyangni",last:"Bus terakhir dari Cheongnyangni",unverified:"Periksa jadwal",daily:"Sehari-hari",interval:"Frekuensi",minutes:"menit",adult:"Dewasa",child:"Anak",official:"Jadwal resmi 6002 ↗",caution:"Jadwal di atas adalah waktu keberangkatan dari Cheongnyangni. Bus tiba lebih lambat di Sinseol-dong. Periksa waktu kedatangan di halte."},
+vi:{heading:"Xe buýt 6002 · Trạm Sinseol-dong (06008)",first:"Chuyến đầu từ Cheongnyangni",last:"Chuyến cuối từ Cheongnyangni",unverified:"Kiểm tra lịch trình",daily:"Hằng ngày",interval:"Tính thường xuyên",minutes:"phút",adult:"Người lớn",child:"Đứa trẻ",official:"Lịch trình chính thức của tuyến xe buýt 6002 ↗",caution:"Giờ trên là giờ xuất phát từ Cheongnyangni. Xe đến Sinseol-dong muộn hơn. Hãy xem giờ xe đến tại trạm."},
+th:{heading:"รถบัส 6002 · ป้าย Sinseol-dong (06008)",first:"เที่ยวแรกจาก Cheongnyangni",last:"เที่ยวสุดท้ายจาก Cheongnyangni",unverified:"ตรวจสอบตารางเวลา",daily:"รายวัน",interval:"ความถี่",minutes:"นาที",adult:"ผู้ใหญ่",child:"เด็ก",official:"ตารางเวลาอย่างเป็นทางการของสาย 6002 ↗",caution:"เวลาข้างต้นคือเวลาออกจาก Cheongnyangni รถจะมาถึง Sinseol-dong ภายหลัง โปรดตรวจสอบเวลาที่รถจะมาถึงที่ป้าย"},
   ja:{heading:"6002番 · 新設洞停留所 (06008)",first:"始発 · 清凉里駅発",last:"最終 · 清凉里駅発",unverified:"要確認",daily:"毎日",interval:"運行間隔",minutes:"分",adult:"大人",child:"子ども",official:"公式6002時刻表 ↗",caution:"上記は清凉里駅発の公式時刻です。新設洞停留所の乗車時刻ではなく、バスはその後に到着します。乗車前に停留所の到着情報をご確認ください。"},
   zhHans:{heading:"6002路 · 新设洞站 (06008)",first:"首班车 · 清凉里始发",last:"末班车 · 清凉里始发",unverified:"请确认",daily:"每天",interval:"发车间隔",minutes:"分钟",adult:"成人",child:"儿童",official:"6002路官方时刻表 ↗",caution:"上述时间为清凉里站的官方发车时间，并非新设洞站的乘车时间。车辆稍后到达本站，请乘车前确认本站到站信息。"},
   zhHant:{heading:"6002路 · 新設洞站 (06008)",first:"首班車 · 清涼里始發",last:"末班車 · 清涼里始發",unverified:"請確認",daily:"每天",interval:"發車間隔",minutes:"分鐘",adult:"成人",child:"兒童",official:"6002路官方時刻表 ↗",caution:"上述時間為清涼里站的官方發車時間，並非新設洞站的乘車時間。車輛稍後到達本站，搭乘前請確認本站到站資訊。"},
@@ -738,6 +899,60 @@ const busPaymentUi = {
     wowpass:"WOWPASS: the T-money balance must be topped up separately from the regular WOWPASS balance.",
     change:"If you pay with a ₩50,000 bill, the driver may not have enough cash to give change. Please prepare smaller ₩10,000 or ₩5,000 bills. Foreign-currency exchange rates have not been confirmed.",
     source:"Official payment information ↗"
+  },
+fr:{
+    heading:"Modes de paiement · Vers l'aéroport d'Incheon",
+    cash:"Espèces acceptées",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"Carte de transport acceptée",transitValue:"✓ T-money / WOWPASS (Fonction T-money)",
+    credit:"Carte de crédit ordinaire (paiement direct)",creditValue:"✕ Non acceptée",
+    wowpass:"WOWPASS : le solde T-money doit être rechargé séparément du solde WOWPASS habituel.",
+    change:"Si vous payez avec un billet de 50 000 wons, le chauffeur risque de ne pas avoir assez d'argent pour vous rendre la monnaie. Veuillez prévoir des billets de 10 000 ou 5 000 wons. Les taux de change des devises étrangères ne sont pas encore confirmés.",
+    source:"Informations officielles sur le paiement ↗"
+  },
+es:{
+    heading:"Métodos de pago · Al aeropuerto de Incheon",
+    cash:"Se acepta efectivo",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"Se acepta tarjeta de transporte.",transitValue:"✓ T-money / WOWPASS (función T-money)",
+    credit:"Tarjeta de crédito ordinaria (pago directo)",creditValue:"✕ No se acepta",
+    wowpass:"WOWPASS: el saldo de T-money debe recargarse por separado del saldo habitual de WOWPASS.",
+    change:"Si paga con un billete de ₩50 000, es posible que el conductor no tenga suficiente efectivo para darle cambio. Por favor, prepare billetes de ₩10 000 o ₩5 000. Los tipos de cambio no han sido confirmados.",
+    source:"Información oficial de pago ↗"
+  },
+de:{
+    heading:"Zahlungsmethoden · Zum Flughafen Incheon",
+    cash:"Bargeld wird akzeptiert",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"Fahrkarte wird akzeptiert",transitValue:"✓ T-Geld / WOWPASS (T-Geld-Funktion)",
+    credit:"Reguläre Kreditkarte (Direktzahlung)",creditValue:"✕ Nicht akzeptiert",
+    wowpass:"WOWPASS: Das T-Money-Guthaben muss separat vom regulären WOWPASS-Guthaben aufgeladen werden.",
+    change:"Wenn Sie mit einem 50.000-Won-Schein bezahlen, hat der Fahrer möglicherweise nicht genügend Bargeld, um Wechselgeld herauszugeben. Bitte halten Sie kleinere Scheine im Wert von 10.000 oder 5.000 Won bereit. Die Wechselkurse für Fremdwährungen sind noch nicht bestätigt.",
+    source:"Offizielle Zahlungsinformationen ↗"
+  },
+id:{
+    heading:"Metode pembayaran · Ke Bandara Incheon",
+    cash:"Uang tunai diterima",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"Kartu transportasi diterima.",transitValue:"✓ T-money / WOWPASS (fungsi T-money)",
+    credit:"Kartu kredit biasa (pembayaran langsung)",creditValue:"✕ Tidak diterima",
+    wowpass:"WOWPASS: saldo T-money harus diisi ulang secara terpisah dari saldo WOWPASS reguler.",
+    change:"Jika Anda membayar dengan uang kertas ₩50.000, pengemudi mungkin tidak memiliki cukup uang tunai untuk memberikan kembalian. Harap siapkan uang kertas pecahan ₩10.000 atau ₩5.000. Kurs pertukaran mata uang asing belum dikonfirmasi.",
+    source:"Informasi pembayaran resmi ↗"
+  },
+vi:{
+    heading:"Phương thức thanh toán · Đến sân bay Incheon",
+    cash:"Chấp nhận thanh toán bằng tiền mặt.",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"Chấp nhận thẻ giao thông",transitValue:"✓ T-money / WOWPASS (chức năng T-money)",
+    credit:"Thẻ tín dụng thông thường (thanh toán trực tiếp)",creditValue:"✕ Không chấp nhận",
+    wowpass:"WOWPASS: Số dư T-money phải được nạp riêng biệt với số dư WOWPASS thông thường.",
+    change:"Nếu bạn thanh toán bằng tờ 50.000 won, tài xế có thể không có đủ tiền mặt để trả lại tiền thừa. Vui lòng chuẩn bị các tờ tiền mệnh giá nhỏ hơn như 10.000 won hoặc 5.000 won. Tỷ giá hối đoái ngoại tệ chưa được xác nhận.",
+    source:"Thông tin thanh toán chính thức ↗"
+  },
+th:{
+    heading:"วิธีการชำระเงิน · ไปยังสนามบินอินชอน",
+    cash:"รับชำระด้วยเงินสด",cashValue:"✓ KRW · USD · CNY · EUR · JPY",
+    transit:"รับบัตรโดยสาร",transitValue:"✓ T-money / WOWPASS (ฟังก์ชัน T-money)",
+    credit:"บัตรเครดิตทั่วไป (ชำระเงินโดยตรง)",creditValue:"✕ ไม่รับ",
+    wowpass:"WOWPASS: ยอดเงิน T-money ต้องเติมแยกต่างหากจากยอดเงิน WOWPASS ปกติ",
+    change:"หากคุณจ่ายด้วยธนบัตร 50,000 วอน คนขับอาจไม่มีเงินทอนเพียงพอ โปรดเตรียมธนบัตร 10,000 หรือ 5,000 วอนไว้ด้วย อัตราแลกเปลี่ยนเงินตราต่างประเทศยังไม่ได้รับการยืนยัน",
+    source:"ข้อมูลการชำระเงินอย่างเป็นทางการ ↗"
   },
   ja:{
     heading:"お支払い方法 · 仁川空港行き",
@@ -965,7 +1180,12 @@ function renderHours(place){
 
   hoursTodayLabel.textContent = hoursUi.today;
   const closedToday = hours.closedDates?.includes(new Intl.DateTimeFormat("sv-SE", {timeZone}).format(now));
-  hoursTodayValue.textContent = closedToday ? ({ko:"휴무",en:"Closed",ja:"休業",zhHans:"休息",zhHant:"公休"}[locale] || "Closed") : isMonthlyClosingDay ? hoursUi.closed : formatted(todayKey,true);
+  hoursTodayValue.textContent = closedToday ? ({fr:"Fermé",
+es:"Cerrado",
+de:"Geschlossen",
+id:"Tutup",
+vi:"Đóng cửa",
+th:"ปิด",ko:"휴무",en:"Closed",ja:"休業",zhHans:"休息",zhHant:"公休"}[locale] || "Closed") : isMonthlyClosingDay ? hoursUi.closed : formatted(todayKey,true);
   weeklyHoursSummary.textContent = hoursUi.weekly;
   const extraParts = [];
   if(hours.breakTime) extraParts.push(hoursUi.breakTime + ": " + hours.breakTime);
@@ -1054,6 +1274,12 @@ let currentViewerIndex = 0;
 let lastPhotoTrigger = null;
 const photoUi = {
   en:{sample:"LAYOUT DEMO · Not a real hotel photo",front:"Example: exterior image",entrance:"Example: entrance image",photo:"Place photo"},
+fr:{sample:"DÉMO DE MISE EN PAGE · Photo non contractuelle",front:"Exemple : image extérieure",entrance:"Exemple : image d'entrée",photo:"Photo de l'emplacement"},
+es:{sample:"DEMOSTRACIÓN DE DISEÑO · No es una foto real de un hotel",front:"Ejemplo: imagen exterior",entrance:"Ejemplo: imagen de entrada",photo:"Foto del lugar"},
+de:{sample:"LAYOUT-DEMO · Kein echtes Hotelfoto",front:"Beispiel: Außenansicht",entrance:"Beispiel: Eingangsbild",photo:"Foto platzieren"},
+id:{sample:"DEMO TATA LETAK · Bukan foto hotel asli",front:"Contoh: gambar eksterior",entrance:"Contoh: gambar pintu masuk",photo:"Tempatkan foto"},
+vi:{sample:"BẢN VẼ MINH HỌA BỐ TRÍ · Không phải ảnh khách sạn thật",front:"Ví dụ: hình ảnh bên ngoài",entrance:"Ví dụ: hình ảnh lối vào",photo:"Đặt ảnh"},
+th:{sample:"ตัวอย่างการจัดวาง · ไม่ใช่ภาพถ่ายโรงแรมจริง",front:"ตัวอย่าง: ภาพภายนอก",entrance:"ตัวอย่าง: ภาพทางเข้า",photo:"สถานที่ถ่ายรูป"},
   ja:{sample:"表示サンプル · 実際のホテル写真ではありません",front:"サンプル：建物の外観",entrance:"サンプル：入口",photo:"施設の写真"},
   zhHans:{sample:"界面示例 · 非酒店真实照片",front:"示例：建筑外观",entrance:"示例：入口",photo:"地点照片"},
   zhHant:{sample:"版面示例 · 非飯店真實照片",front:"範例：建築外觀",entrance:"範例：入口",photo:"地點照片"},
@@ -1104,6 +1330,12 @@ function updatePhotoMeta(index){
 // Instagram is loaded only when a guest taps Play; changing places or closing the sheet unloads it.
 const reelUi = {
   en:{play:"WATCH REEL",open:"Open on Instagram ↗",title:"Instagram Reel about this place"},
+fr:{play:"BOBINE DE MONTRE",open:"Ouvrir sur Instagram ↗",title:"Reel Instagram sur cet endroit"},
+es:{play:"VER EL VIDEO",open:"Abrir en Instagram ↗",title:"Vídeo de Instagram sobre este lugar"},
+de:{play:"Filmrolle ansehen",open:"Auf Instagram öffnen ↗",title:"Instagram-Reel über diesen Ort"},
+id:{play:"TONTON REEL",open:"Buka di Instagram ↗",title:"Video pendek Instagram tentang tempat ini"},
+vi:{play:"XEM PHIM",open:"Mở trên Instagram ↗",title:"Video ngắn trên Instagram về địa điểm này."},
+th:{play:"ชมคลิปวิดีโอ",open:"เปิดดูใน Instagram ↗",title:"วิดีโอสั้นใน Instagram เกี่ยวกับสถานที่แห่งนี้"},
   ja:{play:"リールを見る",open:"Instagramで開く ↗",title:"このスポットのInstagramリール"},
   zhHans:{play:"观看短视频",open:"在 Instagram 中打开 ↗",title:"此地点的 Instagram Reels 短视频"},
   zhHant:{play:"觀看短影片",open:"在 Instagram 開啟 ↗",title:"此地點的 Instagram Reels 短影片"},
@@ -1225,6 +1457,12 @@ const hotelPickBadge = document.getElementById("hotelPickBadge");
 const hotelPickLabel = {
   ko:"매니저 엄선",
   en:"HOHE’s Favorites",
+fr:"Coups de cœur HOHE",
+es:"Favoritos de HOHE",
+de:"HOHE-Tipps",
+id:"Pilihan HOHE",
+vi:"HOHE đề xuất",
+th:"HOHE แนะนำ",
   ja:"マネージャー厳選",
   zhHans:"经理精选",
   zhHant:"經理精選"
@@ -1256,6 +1494,12 @@ const bibNames = new Set([...bibYears.keys(),...starYears.keys()]);
 const michelinHistory={
  ko:["미쉐린 가이드 서울","빕 구르망","1스타","미쉐린 가이드에서 스타를 받은 이력이 있는 식당이에요."],
  en:["MICHELIN Guide Seoul","Bib Gourmand","One MICHELIN Star","This restaurant earned a MICHELIN Star in the edition shown."],
+fr:["MICHELIN Guide Seoul","Bib Gourmand","Une étoile MICHELIN","Ce restaurant a obtenu une étoile MICHELIN dans l'édition présentée."],
+es:["MICHELIN Guide Seoul","Bib Gourmand","Una estrella MICHELIN","Este restaurante obtuvo una estrella MICHELIN en la edición que se muestra."],
+de:["MICHELIN Guide Seoul","Bib Gourmand","Ein MICHELIN Stern","Dieses Restaurant erhielt in der gezeigten Ausgabe einen MICHELIN-Stern."],
+id:["MICHELIN Guide Seoul","Bib Gourmand","Satu Bintang MICHELIN","Restoran ini meraih Bintang MICHELIN dalam edisi yang ditampilkan."],
+vi:["MICHELIN Guide Seoul","Bib Gourmand","Một sao MICHELIN","Nhà hàng này đã giành được một sao Michelin trong ấn bản được hiển thị."],
+th:["MICHELIN Guide Seoul","Bib Gourmand","หนึ่งดาวมิชลิน","ร้านอาหารแห่งนี้ได้รับรางวัลมิชลินสตาร์ในฉบับที่แสดงอยู่นี้"],
  ja:["ミシュランガイドソウル","ビブグルマン","一つ星","このお店は上記の年版でミシュランの一つ星を獲得しました。"],
  zhHans:["首尔米其林指南","必比登推介","米其林一星","这家餐厅曾在上述年份获得米其林一星。"],
  zhHant:["首爾米其林指南","必比登推介","米其林一星","這家餐廳曾在上述年份獲得米其林一星。"]
@@ -1263,6 +1507,12 @@ const michelinHistory={
 const bibMeaning = {
  ko:"미쉐린 가이드가 합리적인 가격에 훌륭한 음식을 즐길 수 있는 곳으로 선정한 식당이에요.",
  en:"The MICHELIN Guide chose this restaurant for its great food at a reasonable price.",
+fr:"Le Guide MICHELIN a sélectionné ce restaurant pour sa cuisine de grande qualité à un prix raisonnable.",
+es:"La Guía MICHELIN eligió este restaurante por su excelente comida a un precio razonable.",
+de:"Der Guide MICHELIN hat dieses Restaurant aufgrund seines hervorragenden Essens zu einem vernünftigen Preis ausgewählt.",
+id:"Panduan MICHELIN memilih restoran ini karena makanannya yang enak dengan harga yang wajar.",
+vi:"Cẩm nang Michelin đã chọn nhà hàng này vì món ăn tuyệt vời với giá cả hợp lý.",
+th:"คู่มือมิชลินเลือกให้ร้านอาหารแห่งนี้เนื่องจากมีอาหารที่ยอดเยี่ยมในราคาที่สมเหตุสมผล",
  ja:"価格以上の満足感が得られるおいしい料理を提供するお店として、ミシュランガイドに選ばれました。",
  zhHans:"这家餐厅以实惠的价格提供优质美食，获米其林指南必比登推介。",
  zhHant:"這家餐廳以實惠的價格提供優質美食，獲米其林指南必比登推介。"
@@ -1320,6 +1570,12 @@ const ribbonPlaces = new Map([
  ["티엔미미 홍대점",[[2027,2]]]
 ].filter(([,records])=>records.some(([,count])=>[1,2,3].includes(count))));
 const ribbonLabels={
+fr:["Édition actuelle","","Ancienne distinction",n=>"Blue Ribbon × "+n],
+es:["Edición actual","","Premio anterior",n=>"Blue Ribbon × "+n],
+de:["Aktuelle Ausgabe","","Frühere Auszeichnung",n=>"Blue Ribbon × "+n],
+id:["Edisi terkini","","Penghargaan sebelumnya",n=>"Blue Ribbon × "+n],
+vi:["Ấn bản hiện tại","","Giải thưởng trước đây",n=>"Blue Ribbon × "+n],
+th:["ฉบับปัจจุบัน","","รางวัลในอดีต",n=>"Blue Ribbon × "+n],
  ko:["현재","년판","역대 기록",n=>"리본 "+n+"개"],
  en:["Current"," edition","Past award",n=>n+(n===1?" ribbon":" ribbons")],
  ja:["現在","年版","過去の受賞",n=>"リボン"+n+"つ"],
@@ -1337,6 +1593,12 @@ function ribbonDetails(records,description){
 const ribbonCopy={
  ko:["블루리본서베이","한국의 맛집 가이드인 블루리본서베이에서 리본을 1개 이상 받은 곳이에요.","선정 이력"],
  en:["Blue Ribbon Survey","This restaurant or café has earned at least one ribbon from Blue Ribbon Survey, a Korean dining guide.","Award history"],
+fr:["Blue Ribbon Survey","Ce restaurant ou café a reçu au moins un ruban du Blue Ribbon Survey, un guide gastronomique coréen.","Palmarès"],
+es:["Blue Ribbon Survey","Este restaurante o cafetería ha obtenido al menos una distinción de Blue Ribbon Survey, una guía gastronómica coreana.","Historial de premios"],
+de:["Blue Ribbon Survey","Dieses Restaurant oder Café hat mindestens eine Auszeichnung von Blue Ribbon Survey, einem koreanischen Restaurantführer, erhalten.","Auszeichnungen"],
+id:["Blue Ribbon Survey","Restoran atau kafe ini telah meraih setidaknya satu penghargaan dari Blue Ribbon Survey, sebuah panduan kuliner Korea.","Riwayat penghargaan"],
+vi:["Blue Ribbon Survey","Nhà hàng hoặc quán cà phê này đã nhận được ít nhất một giải thưởng từ Blue Ribbon Survey, một cẩm nang ẩm thực Hàn Quốc.","Lịch sử nhận giải"],
+th:["Blue Ribbon Survey","ร้านอาหารหรือคาเฟ่แห่งนี้ได้รับรางวัลอย่างน้อยหนึ่งรางวัลจาก Blue Ribbon Survey ซึ่งเป็นคู่มือแนะนำร้านอาหารของเกาหลี","ประวัติรางวัล"],
  ja:["ブルーリボンサーベイ","韓国のグルメガイド「ブルーリボンサーベイ」でリボンを1つ以上獲得したお店です。","受賞歴"],
  zhHans:["蓝丝带美食指南","这家店曾获韩国美食指南《蓝丝带美食指南》授予至少一条蓝丝带。","获选记录"],
  zhHant:["藍絲帶美食指南","這家店曾獲韓國美食指南《藍絲帶美食指南》頒發至少一條藍絲帶。","入選紀錄"]
@@ -1461,6 +1723,12 @@ const choiceClose=document.getElementById("choiceClose");
 const choiceText=({
   ko:["장소 선택","이 지역 확대","닫기"],
   en:["Choose a place","Zoom in here","Close"],
+fr:["Choisissez un endroit","Zoomez ici","Fermer"],
+es:["Elige un lugar","Acércate aquí","Cerrar"],
+de:["Wähle einen Ort","Hier hineinzoomen","Schließen"],
+id:["Pilih tempat","Perbesar di sini","Tutup"],
+vi:["Chọn một địa điểm","Phóng to tại đây","Đóng"],
+th:["เลือกสถานที่","ซูมเข้าตรงนี้","ปิด"],
   ja:["場所を選択","このエリアを拡大","閉じる"],
   zhHans:["选择地点","放大此区域","关闭"],
   zhHant:["選擇地點","放大此區域","關閉"]
@@ -1650,6 +1918,7 @@ map.on("load", async ()=>{
     const data = await response.json();
     const baseline = Array.isArray(data) ? data : data.places;
     const reviewOnly = location.hostname !== "hohe-local-guide.vercel.app" && new URLSearchParams(location.search).get("review")==="49";
+    await localizePlaces(baseline);
     places = reviewOnly ? baseline.filter(p=>p.category==="hotel") : baseline.slice();
 
     // These two shops occupy the same building. Keep their true coordinates,
@@ -1704,6 +1973,7 @@ map.on("load", async ()=>{
     let additions;
     try{
       additions=await loadSeoulAdditions(baseline);
+      await localizePlaces(additions);
     }catch(error){
       if(reviewOnly) throw error;
       console.warn("Showing the base guide only",error);

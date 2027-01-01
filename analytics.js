@@ -85,7 +85,7 @@ function guideTools(){
     const select = document.createElement("select");
     select.id = "guideLanguage";
     select.style.cssText = "max-width:100%;padding:8px;border:1px solid #bfb6ab;border-radius:8px;background:#fff;color:#262522";
-    const labels = { en: "English", ja: "日本語", zhHans: "简体中文", zhHant: "繁體中文", ko: "한국어" };
+    const labels = { en: "English", ja: "日本語", zhHans: "简体中文", zhHant: "繁體中文", ko: "한국어", fr:"Français", es:"Español", de:"Deutsch", id:"Bahasa Indonesia", vi:"Tiếng Việt", th:"ไทย" };
     Object.keys(labels).forEach(function (language) {
       const option = document.createElement("option");
       option.value = language;
@@ -110,7 +110,12 @@ function init(lang){
  guideTools()
  const note=document.createElement('p')
  note.style.cssText='margin:9px auto;font-size:12px;line-height:1.4;color:#695f56;text-align:center'
- note.textContent=({ko:'가이드 개선을 위해 개인을 식별하지 않는 이용 통계를 집계합니다.',ja:'ガイドの改善のため、個人を特定しない利用統計を集計しています。',zhHans:'为改进指南，我们会汇总不识别个人身份的使用统计数据。',zhHant:'為改善指南，我們會彙整無法識別個人身分的使用統計資料。'})[lang]||'Anonymous usage statistics help us improve this guide.'
+ note.textContent=({fr:"Des statistiques anonymes nous aident à améliorer ce guide.",
+es:"Las estadísticas anónimas de uso nos ayudan a mejorar esta guía.",
+de:"Anonyme Nutzungsstatistiken helfen uns, diesen Reiseführer zu verbessern.",
+id:"Statistik penggunaan anonim membantu kami menyempurnakan panduan ini.",
+vi:"Thống kê sử dụng ẩn danh giúp chúng tôi cải thiện cẩm nang này.",
+th:"สถิติการใช้งานแบบไม่ระบุตัวตนช่วยให้เราปรับปรุงคู่มือนี้ได้",ko:'가이드 개선을 위해 개인을 식별하지 않는 이용 통계를 집계합니다.',ja:'ガイドの改善のため、個人を特定しない利用統計を集計しています。',zhHans:'为改进指南，我们会汇总不识别个人身份的使用统计数据。',zhHant:'為改善指南，我們會彙整無法識別個人身分的使用統計資料。'})[lang]||'Anonymous usage statistics help us improve this guide.'
  document.querySelector('#introExplore')?.before(note)
  if(disabled)return
  send('visit');start=document.hidden?0:Date.now()

@@ -34,7 +34,7 @@ function summarize(batch,h,now){
    const c=h['x-vercel-ip-country'],ua=h['user-agent']||''
    add(counts,'국가|'+(/^[A-Z]{2}$/.test(c)?c:'미상'))
    add(counts,'기기|'+(/iPad|Tablet/i.test(ua)?'태블릿':/Mobile|Android|iPhone/i.test(ua)?'모바일':'PC'))
-   add(counts,'언어|'+allowed(e.lang,['ko','en','ja','zhHans','zhHant']))
+   add(counts,'언어|'+allowed(e.lang,['ko','en','ja','zhHans','zhHant','fr','es','de','id','vi','th']))
    add(counts,'유입|'+allowed(e.src,['qr','email','share','google','naver','instagram','direct','referral','room','lobby']))
    add(counts,'접속 시각|'+new Date(now+32400000).getUTCHours()+'시')
   }else if(k==='search')add(counts,'검색어|'+(terms.has(e.q)?e.q:'기타'))
