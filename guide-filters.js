@@ -36,7 +36,36 @@ const guideFilterTags = {
 
 };
 
+const localDishes = {
+  sundaeSoup:["호반"],
+  sundaePlate:["호반","재벌국수"],
+  yukhoe:["부촌육회","능동미나리 신용산점"],
+  gejang:["큰기와집"],
+  gopchang:["동신곱창 신설동본점","연해장"],
+  daechang:["양미옥 남대문점"],
+  seonji:["어머니대성집","청진옥","대화정 진짜해장국"],
+  meongge:["충무집"],
+  jjukkumi:["나정순할매쭈꾸미","용두동 쭈꾸미 본점"],
+  bok:["철철복집"],
+  bugeo:["무교동 북어국집"],
+  oxtail:["영춘옥"]
+};
 const guideLabels = {
+  localEats:["Local Delicacies","로컬 별미","ご当地グルメ","地道韩国味","道地韓國味"],
+  dishHint:["Choose one or more dishes","음식을 골라보세요 · 여러 개 선택 가능","料理を選択（複数可）","选择菜品（可多选）","選擇菜色（可複選）"],
+  allLocal:["All dishes","별미 전체","すべての料理","全部菜品","全部菜色"],
+  sundaeSoup:["Blood sausage soup","순대국","スンデクッ","血肠汤饭","血腸湯飯"],
+  sundaePlate:["Korean blood sausage","순대","スンデ","韩式血肠","韓式血腸"],
+  yukhoe:["Yukhoe (raw beef)","육회","ユッケ","生拌牛肉","生拌牛肉"],
+  gejang:["Soy-marinated crab","간장게장","カンジャンケジャン","酱油腌蟹","醬油醃蟹"],
+  gopchang:["Gopchang (intestines)","곱창","コプチャン","韩式肥肠","韓式肥腸"],
+  daechang:["Grilled tripe & large intestine","특양·대창","ミノ・大腸焼き","烤牛肚和牛大肠","烤牛肚和牛大腸"],
+  seonji:["Ox blood soup","선지해장국","牛の血入りスープ","牛血醒酒汤","牛血醒酒湯"],
+  meongge:["Sea squirt rice","멍게밥","ホヤご飯","海鞘饭","海鞘飯"],
+  jjukkumi:["Spicy webfoot octopus","주꾸미볶음","イイダコ炒め","辣炒小章鱼","辣炒小章魚"],
+  bok:["Pufferfish soup","복어탕","ふぐ鍋","河豚汤","河豚湯"],
+  bugeo:["Dried pollock soup","북어해장국","干しスケトウダラのスープ","干明太鱼汤","乾明太魚湯"],
+  oxtail:["Oxtail soup","꼬리곰탕","牛テールスープ","牛尾汤","牛尾湯"],
   titleFood:["Restaurant filters","식당 필터","飲食店の絞り込み","餐厅筛选","餐廳篩選"],
   less:["Less","접기","閉じる","收起","收合"],
   expand:["More","더보기","もっと見る","更多","更多"],
@@ -110,6 +139,13 @@ const guideLabels = {
 function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPickLabel, closeSheet, categoryIcon}){
   const style=document.createElement("style");
   style.textContent=`
+#filterBody .local-picker{margin:16px 0}
+#filterBody .local-picker>button{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:13px;font-weight:700;padding:12px 15px}
+#filterBody .local-picker>button:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+#filterBody .local-picker>button[aria-expanded=true]:after{transform:rotate(225deg);margin:4px 3px 0}
+#filterBody #dishOptions[hidden]{display:none}
+#filterBody #dishOptions h3{font-size:13px;font-weight:500;color:#655749;margin:12px 0 10px}
+#filterBody #dishOptions button{padding:8px 11px}
 #filterBody .guide-awards>div{gap:10px}
 #filterBody .guide-awards button{display:grid;place-items:center;position:relative;width:76px;height:48px;padding:0;border-radius:16px;background:#fff;color:var(--ink);--accent:#1656a3;--tint:#edf5ff}
 #filterBody .guide-awards button[data-key="manager"]{--accent:#ac6a00;--tint:#fff7df}
@@ -141,6 +177,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   const menus = ["bbq","noodles","soup","street","seafood","stew","rice","chicken","pork","offal"];
   const cuisines = ["kr","cn","jp","west","world"];
   const needs = ["classics","solo","breakfast","late","light","drinks","groupMeal","hot","mild","temple","veg","reserve","course","advance","conditional","courseOnly","alcohol","beverage"];
+  const dishKeys=Object.keys(localDishes);
   const awardKeys=["michelin","blueRibbon","manager"];
   const supportsAwards=mode=>["all","food","coffee","bakery","bar","picks","manager"].includes(mode);
   const fresh = (mode="all") => ({mode, tags:[]});
@@ -159,6 +196,8 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     // Jinju Hoegwan's kongguksu is seasonal. Keep the restaurant in general results.
     const awards=tags.filter(k=>awardKeys.includes(k));
     tags=tags.filter(k=>!awardKeys.includes(k));
+    const selectedDishes=tags.filter(k=>dishKeys.includes(k));
+    const localNames=tags.includes("localEats")?new Set((selectedDishes.length?selectedDishes:dishKeys).flatMap(k=>localDishes[k])):null;
     const seasonal = mode==="food" && tags.some(k=>["solo","noodles","mild"].includes(k));
     const month = seasonal ? (new Date(Date.now()+9*3600000).getUTCMonth()+1) : 0;
     const styles = tags.filter(key=>cuisines.includes(key));
@@ -166,6 +205,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     const required = tags.filter(key=>needs.includes(key));
     const day=seoulDay();
     return places.filter(p=>{
+      if(localNames && !localNames.has(p.name)) return false;
       if(awards.length && !awards.some(k=>k==="manager"?hasHotelPick(p):(k==="michelin"?bibNames:ribbonPlaces).has(p.name))) return false;
       if(mode==="all") return true;
       if(mode==="picks") return hasHotelPick(p) || bibNames.has(p.name) || ribbonPlaces.has(p.name);
@@ -244,7 +284,11 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   function updateDraft(){
     for(const btn of body.querySelectorAll("button[data-key]")){
       const key=btn.dataset.key;
-      const selected=key===draft.mode || draft.tags.includes(key);
+      const selected=key==="allLocal"?!draft.tags.some(k=>dishKeys.includes(k)):key===draft.mode || draft.tags.includes(key);
+      if(key==="localEats"){
+        btn.setAttribute("aria-expanded",String(selected));
+        byId("dishOptions").hidden=!selected;
+      }
       btn.setAttribute("aria-pressed",String(selected));
     }
     for(const fold of body.querySelectorAll("details")){
@@ -270,11 +314,13 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       btn.onclick=()=>{
         if(category){
           if(draft.mode===key && (key!=="picks" || !draft.tags.length)) return;
-          draft={mode:key,tags:key!=="picks" && supportsAwards(key)?draft.tags.filter(k=>awardKeys.includes(k)):[]};body.scrollTop=0;
+          const keepLocal=["all","food"].includes(key);
+          draft={mode:key,tags:key!=="picks" && supportsAwards(key)?draft.tags.filter(k=>awardKeys.includes(k) || (keepLocal && (k==="localEats" || dishKeys.includes(k)))):[]};body.scrollTop=0;
           renderOptions();
           body.querySelector('[data-key="'+key+'"]').focus({preventScroll:true});
         }else{
-          draft.tags=draft.tags.includes(key)?draft.tags.filter(k=>k!==key):[...draft.tags,key];
+          if(key==="allLocal" || key==="localEats") draft.tags=draft.tags.filter(k=>!dishKeys.includes(k));
+          if(key!=="allLocal") draft.tags=draft.tags.includes(key)?draft.tags.filter(k=>k!==key):[...draft.tags,key];
           updateDraft();
         }
       };
@@ -297,6 +343,15 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
         const svg=byId(i?"ribbonButton":"bibButton").querySelector("svg").outerHTML;
         btn.innerHTML=svg.replaceAll("blue-","filter-blue-");
       });
+    }
+    if(["all","food"].includes(draft.mode)){
+      const picker=group("localEats",["localEats"]);
+      picker.className="local-picker";
+      const trigger=picker.querySelector("button");
+      trigger.setAttribute("aria-controls","dishOptions");
+      const options=group("dishHint",["allLocal",...dishKeys]);
+      options.id="dishOptions";
+      picker.replaceChildren(trigger,options);
     }
     if(draft.mode==="food"){
       const tiles=group("occasion",["solo","breakfast","late","light","drinks","groupMeal"]);
