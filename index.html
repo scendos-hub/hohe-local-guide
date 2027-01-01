@@ -584,7 +584,7 @@
 </div>
 
 <script src="./special-service.js?v=closures1227"></script>
-<script src="./guide-filters.js?v=local-2bef8b34"></script>
+<script src="./guide-filters.js?v=food-c4-0101"></script>
 <script src="./analytics.js?v=anon1216"></script>
 <script>
 let places = [];
@@ -1682,7 +1682,7 @@ map.on("load", async ()=>{
 
     const refreshFilters=initGuideFilters({
       map, places, markers:guideMarkers, locale, hasHotelPick, hotelPickLabel,
-      closeSheet, categoryIcon
+      closeSheet, categoryIcon, openPlace, primaryName, localizedDesc
     });
     function refreshServicePins(added=null){
       if(!added && choiceDialog.open)choiceDialog.close();
