@@ -26,10 +26,12 @@
     .place-heading{display:flex;align-items:flex-start;gap:10px}
     .place-heading-copy{flex:1;min-width:0}
     .place-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
-    .hotel-pick-badge{display:inline-flex;align-items:center;gap:4px;color:#853c30;
+    .hotel-pick-badge{display:inline-flex;align-items:center;gap:4px;color:#181818;
       font-size:12px;font-weight:750;line-height:1.35;white-space:nowrap;vertical-align:middle}
-    .hotel-pick-badge::before{content:"";width:19px;height:23px;flex:none;
-      background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 29'%3E%3Cpath fill='%2395483B' d='M5 15 2 28l5-3 3 4 2-11 2 11 3-4 5 3-3-13Z'/%3E%3Ccircle cx='12' cy='10.5' r='10' fill='%2395483B' stroke='%23fffdf9'/%3E%3Cpath fill='white' d='m12 3.7 1.97 4.1 4.53.64-3.28 3.17.79 4.51L12 14l-4.01 2.12.79-4.51L5.5 8.44l4.53-.64Z'/%3E%3C/svg%3E")}
+    .hotel-pick-badge::before,#filterBody button[data-key="manager"]::before{content:"";display:inline-block;width:45px;height:21px;flex:none;vertical-align:middle;
+      background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20138%2061%22%3E%3Cpath%20d%3D%22M5%201h10v12C20%207%2034%208%2034%2022v21H24V25c0-8-9-8-9%200v18H5Z%22%2F%3E%3Cpath%20transform%3D%22translate(64)%22%20d%3D%22M5%201h10v12C20%207%2034%208%2034%2022v21H24V25c0-8-9-8-9%200v18H5Z%22%2F%3E%3Ccircle%20cx%3D%2251.5%22%20cy%3D%2227%22%20r%3D%2211.5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M133%2030h-22q2%208%2011%203h10c-5%2017-33%2013-33-6%200-23%2036-23%2034%203M110%2023h13q-6-11-13%200%22%2F%3E%3Cpath%20fill%3D%22%23ffad00%22%20d%3D%22M2%2053Q56%2042%20134%2051l-8%20.2%2011%201.7-18-1%2015%202-23-1.6%208%201-30-1.4%205%20.7-19-.3%206%20.6-21%20.1%203%20.5-13%20.2%203%20.4Q26%2055%204%2060C0%2061-2%2055%202%2053%22%2F%3E%3Cpath%20stroke%3D%22%23ffad00%22%20stroke-width%3D%22.45%22%20d%3D%22M43%2055q32-4%2085%200m-21-1%2024%202m-61-2%2018-.3%22%2F%3E%3C%2Fsvg%3E")}
+    #filterBody button[data-key="manager"]::before{margin-right:6px}
+    #filterBody button[data-key="manager"][aria-pressed=true]::before{background-color:white;border-radius:4px;background-size:90% auto}
     .hotel-pick-badge[hidden]{display:none}
     /* color ver1: hotel #95483B, food #C36D43, cafe #67584A, bar #34383B, spot #65727A; white icon strokes. */
     /* color ver2: approved marker backgrounds; dark strokes on light backgrounds. */
