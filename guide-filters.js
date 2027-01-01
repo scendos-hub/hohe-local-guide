@@ -1,54 +1,66 @@
 // Categories are independent of the marker icon. Keep the canonical places.json names here.
+// Solo dining requires a single main without a minimum of two portions.
+// Late service without published last orders is explicitly curated.
 const guideFilterTags = {
-  // Explicitly listed Korean dishes only. Do not infer a cuisine from missing tags.
-  kr: ["신솔돈","재벌국수","육전식당 신설동본점","비비밀","육전제면소","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","용두동 쭈꾸미 본점","안목 성수","소문난성수감자탕","달맞이광장바베큐 본점","필동면옥","우래옥","마복림할머니집","명동교자 본점","원조순희네빈대떡","삼청동수제비","금돼지식당","오일제","능동미나리 신용산점","계월","안암","할매집","광화문국밥","큰손분식당","고른햇살","이공김밥 안암본점","원할머니보쌈족발 본점","옥천옥","유자유김치떡볶이 본점","동우설렁탕 본점","비양지식당","삼성통닭 본점","나그네파전","어머니대성집","호반","서령 본점","무교동 북어국집","충무집","애성회관","꿉당 성수점","깡통만두","영춘옥","철철복집","진주회관","부촌육회","은주정","계림","하동관 명동본점","양미옥 남대문점","옥동식 합정","청진옥","산촌 인사동","큰기와집","을지면옥","연해장","사랑방칼국수","묵정","발우공양"],
-
-
-  groupMeal: ["신솔돈","육전식당 신설동본점","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","용두동 쭈꾸미 본점","소문난성수감자탕","로코스비비큐 경리단길본점","달맞이광장바베큐 본점","마복림할머니집","바토스","금돼지식당","할매집","우육미","원할머니보쌈족발 본점","삼성통닭 본점","나그네파전","다로베 서울숲점","꿉당 성수점","홍연","은주정","계림"],
-  drinks: ["신솔돈","육전식당 신설동본점","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","용두동 쭈꾸미 본점","루루피피글루글루","로코스비비큐 경리단길본점","바토스","원조순희네빈대떡","금돼지식당","할매집","원할머니보쌈족발 본점","삼성통닭 본점","나그네파전","호반","세스크 멘슬","충무집","꿉당 성수점","부촌육회"],
-  light: ["재벌국수","오모 브런치 바","원조순희네빈대떡","큰손분식당","고른햇살","이공김밥 안암본점","킹수제만두","트라타 고대본점","프로마치 안암점"],
-  world: ["바토스","맷돌","호라파","나마스테 동묘점","트라타 고대본점"],
-  west: ["오모 브런치 바","루루피피글루글루","뇨끼룸","로코스비비큐 경리단길본점","쌤쌤쌤 용산점","프로마치 안암점","세스크 멘슬","다로베 서울숲점"],
-  cn: ["킹수제만두","홍연"],
-  jp: ["진작다이닝 성수점","백소정 안암본점","오레노 라멘 본점","교다이야","회현식당","헤키"],
-  offal: ["동신곱창 신설동본점","호반","부촌육회","능동미나리 신용산점"],
-  pork: ["할매집","원할머니보쌈족발 본점"],
-  chicken: ["계월","삼성통닭 본점","계림","달맞이광장바베큐 본점"],
-  rice: ["비비밀","진작다이닝 성수점","오일제","회현식당","부촌육회","능동미나리 신용산점","킹수제만두"],
-  stew: ["오팔식당 신설역점","비양지식당","은주정","계림"],
-  soup: ["안목 성수","소문난성수감자탕","오일제","능동미나리 신용산점","계월","안암","할매집","광화문국밥","옥천옥","동우설렁탕 본점","어머니대성집","무교동 북어국집","애성회관","영춘옥","철철복집"],
-  dessert: ["아후아","하우스오브 비닐","포어 플랜","더 스팟 패뷸러스","낙원역","힐즈앤유로파","결","피어커피 스타필드애비뉴 그랑서울점","태극당"],
-  tea: [], cafeBar: ["갗bar","힐즈앤유로파"],
-  temple: [], veg: ["고사리 익스프레스 신당","나마스테 동묘점"], reserve: [], course: ["맷돌"],
-  coffee: ["태극당","심세정 신당","갗bar","오모 브런치 바","SOJI BREAD&COFFEE","힐즈앤유로파"],
-  // Curated specialty brewing, not every cafe selling a filter coffee.
-  drip: ["엔드롱","헤베커피","로우키 성수점","폰트 용산점","언페이지"],
-  bbq: ["꿉당 성수점","은주정","신솔돈","육전식당 신설동본점","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","달맞이광장바베큐 본점","금돼지식당","우육미"],
-  noodles: ["서령 본점","깡통만두","오레노 라멘 본점","교다이야","진주회관","재벌국수","육전제면소","필동면옥","우래옥","명동교자 본점","삼청동수제비","고사리 익스프레스 신당","정면","큰손분식당"],
-  street: ["유자유김치떡볶이 본점","나그네파전","마복림할머니집","원조순희네빈대떡","큰손분식당","고른햇살","이공김밥 안암본점"],
-  seafood: ["무교동 북어국집","충무집","철철복집","회현식당","나정순할매쭈꾸미","용두동 쭈꾸미 본점","진작다이닝 성수점"],
-  classics: ["호반","서령 본점","무교동 북어국집","충무집","애성회관","꿉당 성수점","깡통만두","영춘옥","철철복집","진주회관","부촌육회","은주정","계림","유자유김치떡볶이 본점","동우설렁탕 본점","비양지식당","삼성통닭 본점","나그네파전","어머니대성집","신솔돈","육전식당 신설동본점","비비밀","나정순할매쭈꾸미","오팔식당 신설역점","용두동 쭈꾸미 본점","소문난성수감자탕","필동면옥","우래옥","마복림할머니집","명동교자 본점","원조순희네빈대떡","삼청동수제비","금돼지식당","할매집","광화문국밥","원할머니보쌈족발 본점","이공김밥 안암본점","옥천옥"],
-  // Require a single main available to one diner, without a two-portion minimum.
-  solo: ["큰손분식당","서령 본점","무교동 북어국집","애성회관","영춘옥","오레노 라멘 본점","교다이야","진주회관","부촌육회","헤키","동우설렁탕 본점","백소정 안암본점","트라타 고대본점","프로마치 안암점","어머니대성집","킹수제만두","비비밀","재벌국수","육전제면소","안목 성수","소문난성수감자탕","필동면옥","명동교자 본점","고사리 익스프레스 신당","오일제","계월","정면","안암","광화문국밥","고른햇살","이공김밥 안암본점","나마스테 동묘점","옥천옥"],
-  // Regular service by 09:00 or food orders after 22:00. Not live availability.
-
-  late: ["꿉당 성수점","영춘옥","유자유김치떡볶이 본점","삼성통닭 본점","어머니대성집","미옥숯불구이","소문난성수감자탕","달맞이광장바베큐 본점","금돼지식당"],
-
+  "kr": ["신솔돈","재벌국수","육전식당 신설동본점","비비밀","육전제면소","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","용두동 쭈꾸미 본점","안목 성수","소문난성수감자탕","달맞이광장바베큐 본점","필동면옥","우래옥","마복림할머니집","명동교자 본점","원조순희네빈대떡","삼청동수제비","금돼지식당","오일제","능동미나리 신용산점","계월","안암","할매집","광화문국밥","큰손분식당","고른햇살","이공김밥 안암본점","원할머니보쌈족발 본점","옥천옥","유자유김치떡볶이 본점","나그네파전","어머니대성집","호반","서령 본점","무교동 북어국집","충무집","애성회관","꿉당 성수점","깡통만두","영춘옥","철철복집","진주회관","부촌육회","은주정","하동관 명동본점","양미옥 남대문점","옥동식 합정","청진옥","산촌 인사동","큰기와집","을지면옥","연해장","사랑방칼국수","묵정","발우공양","정면","우육미","만리지화 본점"],
+  "groupMeal": ["신솔돈","육전식당 신설동본점","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","용두동 쭈꾸미 본점","소문난성수감자탕","로코스비비큐 경리단길본점","달맞이광장바베큐 본점","마복림할머니집","바토스","금돼지식당","할매집","우육미","원할머니보쌈족발 본점","나그네파전","다로베 서울숲점","꿉당 성수점","홍연","은주정","우래옥","원조순희네빈대떡","능동미나리 신용산점","유자유김치떡볶이 본점","호반","세스크 멘슬","충무집","철철복집","부촌육회","비스트로고트 홍대점"],
+  "drinks": ["신솔돈","육전식당 신설동본점","나정순할매쭈꾸미","동신곱창 신설동본점","미옥숯불구이","용두동 쭈꾸미 본점","루루피피글루글루","로코스비비큐 경리단길본점","바토스","원조순희네빈대떡","금돼지식당","할매집","원할머니보쌈족발 본점","나그네파전","호반","세스크 멘슬","충무집","꿉당 성수점","부촌육회","오팔식당 신설역점","소문난성수감자탕","달맞이광장바베큐 본점","우래옥","능동미나리 신용산점","우육미","유자유김치떡볶이 본점","어머니대성집","홍연","철철복집","회현식당","은주정","레에스티우","시칠리 한남","티엔미미 홍대점","비스트로고트 홍대점"],
+  "light": ["재벌국수","오모 브런치 바","원조순희네빈대떡","큰손분식당","고른햇살","이공김밥 안암본점","킹수제만두","진작다이닝 성수점"],
+  "world": ["바토스","맷돌","호라파","나마스테 동묘점","고사리 익스프레스 신당"],
+  "west": ["오모 브런치 바","루루피피글루글루","뇨끼룸","로코스비비큐 경리단길본점","쌤쌤쌤 용산점","세스크 멘슬","다로베 서울숲점"],
+  "cn": ["킹수제만두","홍연"],
+  "jp": ["진작다이닝 성수점","오레노 라멘 본점","교다이야","회현식당","헤키"],
+  "offal": ["동신곱창 신설동본점","호반","부촌육회","능동미나리 신용산점"],
+  "pork": ["할매집","원할머니보쌈족발 본점"],
+  "chicken": ["계월","달맞이광장바베큐 본점"],
+  "rice": ["비비밀","진작다이닝 성수점","오일제","회현식당","부촌육회","능동미나리 신용산점","킹수제만두"],
+  "stew": ["오팔식당 신설역점","은주정"],
+  "soup": ["안목 성수","소문난성수감자탕","오일제","능동미나리 신용산점","계월","안암","할매집","광화문국밥","옥천옥","어머니대성집","무교동 북어국집","애성회관","영춘옥","철철복집"],
+  "dessert": ["아후아","하우스오브 비닐","포어 플랜","더 스팟 패뷸러스","낙원역","힐즈앤유로파","결","피어커피 스타필드애비뉴 그랑서울점","태극당"],
+  "tea": [],
+  "cafeBar": ["갗bar","힐즈앤유로파"],
+  "temple": [],
+  "veg": ["고사리 익스프레스 신당","나마스테 동묘점"],
+  "reserve": [],
+  "course": ["맷돌","홍연"],
+  "coffee": ["태극당","심세정 신당","갗bar","오모 브런치 바","SOJI BREAD&COFFEE","힐즈앤유로파"],
+  "drip": ["엔드롱","헤베커피","로우키 성수점","폰트 용산점","언페이지"],
+  "bbq": ["꿉당 성수점","은주정","신솔돈","육전식당 신설동본점","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","달맞이광장바베큐 본점","금돼지식당","우육미"],
+  "noodles": ["서령 본점","깡통만두","오레노 라멘 본점","교다이야","진주회관","재벌국수","육전제면소","필동면옥","우래옥","명동교자 본점","삼청동수제비","고사리 익스프레스 신당","정면","큰손분식당"],
+  "street": ["유자유김치떡볶이 본점","나그네파전","마복림할머니집","원조순희네빈대떡","큰손분식당","고른햇살","이공김밥 안암본점"],
+  "seafood": ["무교동 북어국집","충무집","철철복집","회현식당","나정순할매쭈꾸미","용두동 쭈꾸미 본점","진작다이닝 성수점"],
+  "classics": ["호반","서령 본점","무교동 북어국집","충무집","애성회관","꿉당 성수점","깡통만두","영춘옥","철철복집","진주회관","부촌육회","은주정","유자유김치떡볶이 본점","나그네파전","어머니대성집","신솔돈","육전식당 신설동본점","비비밀","나정순할매쭈꾸미","오팔식당 신설역점","용두동 쭈꾸미 본점","소문난성수감자탕","필동면옥","우래옥","마복림할머니집","명동교자 본점","원조순희네빈대떡","삼청동수제비","금돼지식당","할매집","광화문국밥","원할머니보쌈족발 본점","이공김밥 안암본점","옥천옥","재벌국수","육전제면소","동신곱창 신설동본점","능동미나리 신용산점","연해장","사랑방칼국수"],
+  "solo": ["큰손분식당","서령 본점","무교동 북어국집","애성회관","영춘옥","오레노 라멘 본점","교다이야","진주회관","부촌육회","헤키","어머니대성집","킹수제만두","비비밀","재벌국수","육전제면소","안목 성수","소문난성수감자탕","필동면옥","명동교자 본점","고사리 익스프레스 신당","오일제","계월","정면","안암","광화문국밥","고른햇살","이공김밥 안암본점","나마스테 동묘점","옥천옥"],
+  "late": ["꿉당 성수점","영춘옥","유자유김치떡볶이 본점","어머니대성집","미옥숯불구이","소문난성수감자탕","달맞이광장바베큐 본점","금돼지식당"]
 };
 
 const localDishes = {
-  sundaeSoup:["호반"],
-  sundaePlate:["호반","재벌국수"],
-  yukhoe:["부촌육회","능동미나리 신용산점"],
-  gejang:["큰기와집"],
-  gopchang:["동신곱창 신설동본점","연해장"],
-  daechang:["양미옥 남대문점"],
-  seonji:["어머니대성집","청진옥"],
-  meongge:["충무집"],
-  jjukkumi:["나정순할매쭈꾸미","용두동 쭈꾸미 본점"],
-  bok:["철철복집"],
-  bugeo:["무교동 북어국집"],
-  oxtail:["영춘옥"]
+  "sundaeSoup": ["호반"],
+  "sundaePlate": ["호반","재벌국수"],
+  "yukhoe": ["부촌육회","능동미나리 신용산점"],
+  "gejang": ["큰기와집"],
+  "gopchang": ["동신곱창 신설동본점","연해장"],
+  "daechang": ["양미옥 남대문점"],
+  "seonji": ["어머니대성집","청진옥"],
+  "meongge": ["충무집"],
+  "jjukkumi": ["나정순할매쭈꾸미","용두동 쭈꾸미 본점","삼청동수제비"],
+  "bok": ["철철복집"],
+  "bugeo": ["무교동 북어국집"],
+  "oxtail": ["영춘옥"]
+};
+const localMenus = {
+  "sundaeSoup": ["국밥"],
+  "sundaePlate": ["순대"],
+  "yukhoe": ["육회","비빔밥"],
+  "gejang": ["간장게장"],
+  "gopchang": ["곱창·대창","찌개·전골"],
+  "daechang": ["곱창·대창","고기구이"],
+  "seonji": ["해장국"],
+  "meongge": ["멍게밥"],
+  "jjukkumi": ["주꾸미볶음"],
+  "bok": ["복지리·복매운탕"],
+  "bugeo": ["해장국"],
+  "oxtail": ["곰탕·설렁탕"]
 };
 const guideLabels = {
   localEats:["Local Delicacies","로컬 별미","ご当地グルメ","地道韩国味","道地韓國味","Spécialités locales","Especialidades locales","Lokale Spezialitäten","Kuliner khas lokal","Đặc sản địa phương","อาหารท้องถิ่น"],
@@ -208,123 +220,253 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
   "짬뽕":["Jjamppong","짬뽕","チャンポン","辣海鲜面","辣海鮮麵","Jjamppong","Jjamppong","Jjamppong","Jjamppong","Jjamppong","Jjamppong"],
   "멘보샤":["Shrimp toast","멘보샤","海老トースト","虾多士","蝦多士","Toast aux crevettes","Tostada de camarones","Garnelen-Toast","Roti panggang udang","Bánh mì tôm","ขนมปังหน้ากุ้ง"],
   "두반가지새우":["Eggplant & shrimp in chili bean sauce","두반가지새우","ナスと海老の豆板醤炒め","豆瓣茄子虾","豆瓣茄子蝦","Aubergines et crevettes à la sauce chili aux haricots","Berenjena y camarones en salsa de frijoles con chile","Auberginen und Garnelen in Chili-Bohnen-Sauce","Terong dan udang dalam saus kacang cabai","Cà tím và tôm sốt đậu tương ớt","มะเขือม่วงและกุ้งในซอสพริกถั่วเหลือง"]});
-const foodGroups=[["밥·한 상",["비빔밥","덮밥","오므라이스","정식·반상","브런치","파에야","커리"]],["국물·전골",["국밥","곰탕·설렁탕","해장국","감자탕","미역국","찌개·전골","복지리·복매운탕"]],["면·파스타",["파스타","뇨끼","라멘","우동","쌀국수","냉면","막국수","콩국수","고기국수","칼국수·수제비","비건 누들"]],["고기·해산물",["고기구이","바비큐","스테이크","돈카츠","닭요리·백숙","족발·보쌈","수육","곱창·대창","육회","순대","생선 요리","간장게장","주꾸미볶음","햄·샤퀴테리"]],["분식·피자·타코",["김밥","떡볶이·라볶이","전·빈대떡","피자","타코·토르티야","후토마키"]],["만두·중화요리",["만두·딤섬","탕수육","짬뽕","멘보샤","두반가지새우"]]];
-const mainMenus={"비빔밥":["비비밀","능동미나리 신용산점","부촌육회"],
-  "덮밥":["진작다이닝 성수점","킹수제만두","만리지화 본점"],
-  "오므라이스":["을지다락"],
-  "정식·반상":["오일제","회현식당","산촌 인사동","발우공양"],
-  "브런치":["오모 브런치 바"],
-  "파에야":["레에스티우"],
-  "커리":["호라파","나마스테 동묘점","카레시 합정본점"],
-  "국밥":["안목 성수","안암","광화문국밥","호반"],
-  "곰탕·설렁탕":["능동미나리 신용산점","계월","옥천옥","애성회관","영춘옥","하동관 명동본점","옥동식 합정"],
-  "해장국":["어머니대성집","무교동 북어국집","청진옥"],
-  "감자탕":["소문난성수감자탕","할매집"],
-  "미역국":["오일제"],
-  "찌개·전골":["오팔식당 신설역점","은주정","연해장"],
-  "복지리·복매운탕":["철철복집"],
-  "파스타":["오모 브런치 바","루루피피글루글루","뇨끼룸","진작다이닝 성수점","쌤쌤쌤 용산점","다로베 서울숲점","바위 파스타바 본점","바위파스타바 하우스 오브 신세계 강남점","아트와떵","이태리재","낭가","을지다락","시칠리 한남","비스트로고트 홍대점"],
-  "뇨끼":["뇨끼룸","비스트로고트 홍대점"],
-  "라멘":["오레노 라멘 본점","사루카메"],
-  "우동":["교다이야","우동 카덴 합정"],
-  "쌀국수":["정면","큰손분식당"],
-  "냉면":["필동면옥","우래옥","서령 본점","을지면옥"],
-  "막국수":["육전제면소"],
-  "콩국수":["진주회관"],
-  "고기국수":["재벌국수"],
-  "칼국수·수제비":["명동교자 본점","삼청동수제비","깡통만두","사랑방칼국수"],
-  "비건 누들":["고사리 익스프레스 신당"],
-  "고기구이":["신솔돈","육전식당 신설동본점","미옥숯불구이","우래옥","금돼지식당","꿉당 성수점","은주정","양미옥 남대문점"],
-  "바비큐":["로코스비비큐 경리단길본점","달맞이광장바베큐 본점"],
-  "스테이크":["우육미","두가헌 레스토랑"],
-  "돈카츠":["헤키","이츠야"],
-  "닭요리·백숙":["달맞이광장바베큐 본점","계월","사랑방칼국수","묵정"],
-  "족발·보쌈":["할매집","원할머니보쌈족발 본점"],
-  "수육":["안목 성수","옥천옥","어머니대성집"],
-  "곱창·대창":["동신곱창 신설동본점","양미옥 남대문점","연해장"],
-  "육회":["능동미나리 신용산점","부촌육회"],
-  "순대":["재벌국수","호반"],
-  "생선 요리":["충무집","회현식당","만리지화 본점","사피드서울"],
-  "간장게장":["큰기와집"],
-  "주꾸미볶음":["나정순할매쭈꾸미","용두동 쭈꾸미 본점"],
-  "햄·샤퀴테리":["세스크 멘슬","랑빠스81"],
-  "김밥":["큰손분식당","고른햇살","이공김밥 안암본점"],
-  "떡볶이·라볶이":["마복림할머니집","고른햇살","유자유김치떡볶이 본점"],
-  "전·빈대떡":["육전제면소","원조순희네빈대떡","삼청동수제비","나그네파전","묵정"],
-  "피자":["다로베 서울숲점","대장장이 화덕피자집"],
-  "타코·토르티야":["바토스","맷돌","살사리까"],
-  "후토마키":["진작다이닝 성수점"],
-  "만두·딤섬":["필동면옥","명동교자 본점","킹수제만두","깡통만두","홍연","티엔미미 홍대점"],
-  "탕수육":["진가 연남","홍연"],
-  "짬뽕":["우육미","홍연"],
-  "멘보샤":["진진"],
-  "두반가지새우":["진가 연남"]};
-const soloOnly={"재벌국수":["고기국수"],
-  "육전제면소":["막국수"],
-  "안목 성수":["국밥"],
-  "필동면옥":["냉면"],
-  "명동교자 본점":["칼국수·수제비"],
-  "옥천옥":["곰탕·설렁탕"],
-  "어머니대성집":["해장국"],
-  "부촌육회":["비빔밥","육회"],
-  "사랑방칼국수":["칼국수·수제비"]};
-const mildMenus={"신솔돈":["고기구이"],
-  "육전식당 신설동본점":["고기구이"],
-  "육전제면소":["막국수","전·빈대떡"],
-  "미옥숯불구이":["고기구이"],
-  "안목 성수":["국밥"],
-  "뇨끼룸":["뇨끼"],
-  "달맞이광장바베큐 본점":["고기구이","닭요리·백숙","바비큐"],
-  "우래옥":["냉면"],
-  "명동교자 본점":["칼국수·수제비"],
-  "금돼지식당":["고기구이"],
-  "오일제":["미역국","정식·반상"],
-  "능동미나리 신용산점":["곰탕·설렁탕"],
-  "계월":["곰탕·설렁탕","닭요리·백숙"],
-  "광화문국밥":["국밥"],
-  "우육미":["스테이크"],
-  "큰손분식당":["김밥"],
-  "고른햇살":["김밥"],
-  "이공김밥 안암본점":["김밥"],
-  "원할머니보쌈족발 본점":["족발·보쌈"],
-  "옥천옥":["곰탕·설렁탕"],
-  "다로베 서울숲점":["파스타","피자"],
-  "서령 본점":["냉면"],
-  "무교동 북어국집":["해장국"],
-  "애성회관":["곰탕·설렁탕"],
-  "꿉당 성수점":["고기구이"],
-  "영춘옥":["곰탕·설렁탕"],
-  "철철복집":["복지리·복매운탕"],
-  "오레노 라멘 본점":["라멘"],
-  "교다이야":["우동"],
-  "헤키":["돈카츠"],
-  "사루카메":["라멘"],
-  "이츠야":["돈카츠"],
-  "우동 카덴 합정":["우동"],
-  "하동관 명동본점":["곰탕·설렁탕"],
-  "옥동식 합정":["곰탕·설렁탕"],
-  "만리지화 본점":["덮밥","생선 요리"],
-  "대장장이 화덕피자집":["피자"],
-  "사랑방칼국수":["닭요리·백숙"]};
-const mildHints={"복지리":["Clear pufferfish soup","복지리","フグの澄ましスープ","清汤河豚","清湯河豚","Soupe claire de poisson-globe","sopa clara de pez globo","Klare Kugelfischsuppe","Sup ikan buntal bening","Súp cá nóc trong veo","ซุปปลาปักเป้าใส"],"토리빠이탄":["Tori paitan","토리빠이탄","鶏白湯","鸡白汤拉面","雞白湯拉麵","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan"],"백곰탕":["White chicken soup","백곰탕","白い鶏コムタン","清汤鸡肉汤饭","清湯雞肉湯飯","Soupe blanche au poulet","Sopa blanca de pollo","Weiße Hühnersuppe","Sup ayam putih","Súp gà trắng","ซุปไก่ขาว"],"기본 돼지국밥":["Plain pork soup with rice","기본 돼지국밥","基本のテジクッパ","原味猪肉汤饭","原味豬肉湯飯","Soupe de porc nature avec du riz","Sopa de cerdo simple con arroz","Einfache Schweinefleischsuppe mit Reis","Sup babi polos dengan nasi","Canh thịt lợn đơn giản với cơm","ซุปหมูธรรมดาทานกับข้าว"],"칼국수 · 마늘김치는 매워요":["Kalguksu · The garlic kimchi is spicy","칼국수 · 마늘김치는 매워요","カルグクス（にんにくキムチは辛め）","刀切面，蒜味泡菜较辣","刀切麵，蒜味泡菜較辣","Kalguksu · Le kimchi à l'ail est épicé","Kalguksu · El kimchi de ajo es picante","Kalguksu · Das Knoblauch-Kimchi ist scharf","Kalguksu · Kimchi bawang putihnya pedas","Kalguksu · Kimchi tỏi có vị cay","Kalguksu · กิมจิกระเทียมมีรสเผ็ด"],"참치김밥":["Tuna gimbap","참치김밥","ツナキンパ","金枪鱼紫菜包饭","鮪魚紫菜包飯","Gimbap au thon","gimbap de atún","Thunfisch-Gimbap","Tuna gimbap","gimbap cá ngừ","กิมบับปลาทูน่า"],"통계란 김밥":["Egg gimbap","통계란 김밥","卵キンパ","鸡蛋紫菜包饭","雞蛋紫菜包飯","Gimbap aux œufs","Gimbap de huevo","Eier-Gimbap","Gimbap telur","Gimbap trứng","ไข่กิมบับ"],"가케우동":["Kake udon","가케우동","かけうどん","清汤乌冬面","清湯烏龍麵","Kake udon","Kake udon","Kake Udon","Kake udon","Kake udon","คาเคะอุด้ง"],"바지락 라멘":["Clam ramen","바지락 라멘","あさりラーメン","蛤蜊拉面","蛤蜊拉麵","ramen aux palourdes","ramen de almejas","Muschel-Ramen","Ramen kerang","Mì ramen nghêu","ราเมนหอยลาย"],"소금 바베큐":["Salt-grilled chicken","소금 바베큐","鶏の塩焼き","盐烤鸡肉","鹽烤雞肉","Poulet grillé au sel","Pollo a la parrilla con sal","Salzgegrilltes Hähnchen","Ayam panggang garam","Gà nướng muối","ไก่ย่างเกลือ"],"백숙백반 · 주문 인원 확인":["Baeksuk · Ask about minimum portions","백숙백반 · 주문 인원 확인","鶏の水炊き定食（注文人数を確認）","白煮鸡套餐，请确认起订人数","白煮雞套餐，請確認起訂人數","Baeksuk · Renseignez-vous sur les portions minimales","Baeksuk · Preguntar sobre las porciones mínimas","Baeksuk · Fragen Sie nach Mindestportionen","Baeksuk · Tanyakan tentang porsi minimum","Baeksuk · Hỏi về khẩu phần tối thiểu","แบคซุก · สอบถามเกี่ยวกับปริมาณขั้นต่ำ"]};
-const mildExamples={"신솔돈":"뼈삼겹살","육전식당 신설동본점":"통목살","육전제면소":"들기름막국수","미옥숯불구이":"숙성 옥목살","안목 성수":"기본 돼지국밥","뇨끼룸":"트러플 크림 뇨끼","달맞이광장바베큐 본점":"소금 바베큐","우래옥":"평양냉면","명동교자 본점":"칼국수 · 마늘김치는 매워요","금돼지식당":"본삼겹","오일제":"들깨 미역국","능동미나리 신용산점":"미나리 곰탕","계월":"백곰탕","광화문국밥":"돼지국밥","우육미":"티본스테이크","큰손분식당":"통계란 김밥","고른햇살":"참치김밥","이공김밥 안암본점":"참치폭탄김밥","원할머니보쌈족발 본점":"보쌈 · 매운 무김치는 따로","옥천옥":"설렁탕","다로베 서울숲점":"마르게리타 피자","서령 본점":"순면","무교동 북어국집":"북어해장국","애성회관":"한우곰탕","꿉당 성수점":"코쿠미 목살","영춘옥":"꼬리곰탕","철철복집":"복지리","오레노 라멘 본점":"토리빠이탄","교다이야":"가케우동","헤키":"히레카츠","사루카메":"바지락 라멘","이츠야":"안심 돈카츠","우동 카덴 합정":"자루우동","하동관 명동본점":"곰탕","옥동식 합정":"돼지곰탕","만리지화 본점":"장어덮밥","대장장이 화덕피자집":"마르게리타 엑스트라 피자","사랑방칼국수":"백숙백반 · 주문 인원 확인"};
-const spicyMenus={"우육미":["짬뽕"],"나정순할매쭈꾸미":["주꾸미볶음"],
-  "오팔식당 신설역점":["찌개·전골"],
-  "용두동 쭈꾸미 본점":["주꾸미볶음"],
-  "마복림할머니집":["떡볶이·라볶이"],
-  "고사리 익스프레스 신당":["비건","누들"],
-  "계월":["닭요리·백숙","곰탕·설렁탕"],
-  "정면":["쌀국수"],
-  "고른햇살":["떡볶이·라볶이"],
-  "킹수제만두":["덮밥"],
-  "유자유김치떡볶이 본점":["떡볶이·라볶이"],
-  "철철복집":["복지리·복매운탕"],
-  "오레노 라멘 본점":["라멘"],
-  "은주정":["찌개·전골"],
-  "을지다락":["파스타"],
-  "카레시 합정본점":["커리"],
-  "진가 연남":["두반가지새우"]};
-const extraTags={kr:["우육미","만리지화 본점","정면"],world:["고사리 익스프레스 신당"],course:["홍연"]};
+guideLabels["멍게밥"]=guideLabels.meongge;
+const foodGroups=[
+  ["밥·한 상",["비빔밥","덮밥","멍게밥","오므라이스","정식·반상","브런치","파에야","커리"]],
+  ["국물·전골",["국밥","곰탕·설렁탕","해장국","감자탕","미역국","찌개·전골","복지리·복매운탕"]],
+  ["면·파스타",["파스타","뇨끼","라멘","우동","쌀국수","냉면","막국수","콩국수","고기국수","칼국수·수제비","비건 누들"]],
+  ["고기·해산물",["고기구이","바비큐","스테이크","돈카츠","닭요리·백숙","족발·보쌈","수육","곱창·대창","육회","순대","생선 요리","간장게장","주꾸미볶음","햄·샤퀴테리"]],
+  ["분식·피자·타코",["김밥","떡볶이·라볶이","전·빈대떡","피자","타코·토르티야","후토마키"]],
+  ["만두·중화요리",["만두·딤섬","탕수육","짬뽕","멘보샤","두반가지새우"]]
+];
+const mainMenus={
+  "비빔밥": ["비비밀","능동미나리 신용산점","부촌육회"],
+  "덮밥": ["진작다이닝 성수점","킹수제만두","만리지화 본점"],
+  "오므라이스": ["을지다락"],
+  "정식·반상": ["오일제","회현식당","산촌 인사동","발우공양","만리지화 본점"],
+  "브런치": ["오모 브런치 바"],
+  "파에야": ["레에스티우"],
+  "커리": ["호라파","나마스테 동묘점","카레시 합정본점"],
+  "국밥": ["안목 성수","안암","광화문국밥","호반"],
+  "곰탕·설렁탕": ["능동미나리 신용산점","계월","옥천옥","애성회관","영춘옥","하동관 명동본점","옥동식 합정"],
+  "해장국": ["어머니대성집","무교동 북어국집","청진옥"],
+  "감자탕": ["소문난성수감자탕","할매집"],
+  "미역국": ["오일제"],
+  "찌개·전골": ["오팔식당 신설역점","은주정","연해장","동신곱창 신설동본점","진주회관"],
+  "복지리·복매운탕": ["철철복집"],
+  "파스타": ["오모 브런치 바","루루피피글루글루","뇨끼룸","진작다이닝 성수점","쌤쌤쌤 용산점","다로베 서울숲점","바위 파스타바 본점","바위파스타바 하우스 오브 신세계 강남점","아트와떵","이태리재","낭가","을지다락","시칠리 한남","비스트로고트 홍대점","대장장이 화덕피자집"],
+  "뇨끼": ["뇨끼룸","비스트로고트 홍대점"],
+  "라멘": ["오레노 라멘 본점","사루카메"],
+  "우동": ["교다이야","우동 카덴 합정"],
+  "쌀국수": ["정면","큰손분식당"],
+  "냉면": ["필동면옥","우래옥","서령 본점","을지면옥"],
+  "막국수": ["육전제면소"],
+  "콩국수": ["진주회관"],
+  "고기국수": ["재벌국수"],
+  "칼국수·수제비": ["명동교자 본점","삼청동수제비","깡통만두","사랑방칼국수"],
+  "비건 누들": ["고사리 익스프레스 신당"],
+  "고기구이": ["신솔돈","육전식당 신설동본점","미옥숯불구이","우래옥","금돼지식당","꿉당 성수점","은주정","양미옥 남대문점","오팔식당 신설역점"],
+  "바비큐": ["로코스비비큐 경리단길본점","달맞이광장바베큐 본점"],
+  "스테이크": ["우육미","두가헌 레스토랑","오모 브런치 바","쌤쌤쌤 용산점"],
+  "돈카츠": ["헤키","이츠야","진작다이닝 성수점"],
+  "닭요리·백숙": ["달맞이광장바베큐 본점","계월","사랑방칼국수","묵정"],
+  "족발·보쌈": ["할매집","원할머니보쌈족발 본점"],
+  "수육": ["안목 성수","옥천옥","어머니대성집","재벌국수","필동면옥","을지면옥"],
+  "곱창·대창": ["동신곱창 신설동본점","양미옥 남대문점","연해장"],
+  "육회": ["능동미나리 신용산점","부촌육회"],
+  "순대": ["재벌국수","호반"],
+  "생선 요리": ["충무집","회현식당","만리지화 본점","사피드서울"],
+  "간장게장": ["큰기와집"],
+  "주꾸미볶음": ["나정순할매쭈꾸미","용두동 쭈꾸미 본점","삼청동수제비"],
+  "햄·샤퀴테리": ["세스크 멘슬","랑빠스81"],
+  "김밥": ["큰손분식당","고른햇살","이공김밥 안암본점"],
+  "떡볶이·라볶이": ["마복림할머니집","고른햇살","유자유김치떡볶이 본점"],
+  "전·빈대떡": ["육전제면소","원조순희네빈대떡","삼청동수제비","나그네파전","묵정"],
+  "피자": ["다로베 서울숲점","대장장이 화덕피자집"],
+  "타코·토르티야": ["바토스","맷돌","살사리까"],
+  "후토마키": ["진작다이닝 성수점"],
+  "만두·딤섬": ["필동면옥","명동교자 본점","킹수제만두","깡통만두","홍연","티엔미미 홍대점"],
+  "탕수육": ["진가 연남","홍연"],
+  "짬뽕": ["우육미","홍연"],
+  "멘보샤": ["진진"],
+  "두반가지새우": ["진가 연남"],
+  "멍게밥": ["충무집"]
+};
+const soloOnly={
+  "재벌국수": ["고기국수"],
+  "육전제면소": ["막국수"],
+  "안목 성수": ["국밥"],
+  "필동면옥": ["냉면"],
+  "명동교자 본점": ["칼국수·수제비"],
+  "옥천옥": ["곰탕·설렁탕"],
+  "어머니대성집": ["해장국"],
+  "부촌육회": ["비빔밥","육회"],
+  "사랑방칼국수": ["칼국수·수제비"],
+  "을지면옥": ["냉면"],
+  "진주회관": ["콩국수"]
+};
+const lightOnly={
+  "재벌국수": ["고기국수"],
+  "킹수제만두": ["만두·딤섬"],
+  "오모 브런치 바": ["브런치"],
+  "진작다이닝 성수점": ["후토마키"]
+};
+const menuService={
+  "회현식당":{"정식·반상":["lunch"]},
+  "은주정":{"고기구이":["dinner"]},
+  "홍연":{"만두·딤섬":["lunch"]}
+};
+// Store examples by restaurant and menu so list hints cannot suggest
+// another dish. Omit unknown spice levels and rotating courses.
+const mildMenus={
+  "신솔돈": {"고기구이":"뼈삼겹살"},
+  "육전식당 신설동본점": {"고기구이":"통목살"},
+  "육전제면소": {"막국수":"들기름막국수","전·빈대떡":"육전"},
+  "미옥숯불구이": {"고기구이":"숙성 옥목살"},
+  "안목 성수": {"국밥":"기본 돼지국밥","수육":"수육"},
+  "뇨끼룸": {"뇨끼":"트러플 크림 뇨끼"},
+  "달맞이광장바베큐 본점": {"닭요리·백숙":"소금 바베큐","바비큐":"소금 바베큐"},
+  "우래옥": {"냉면":"평양냉면","고기구이":"불고기"},
+  "명동교자 본점": {"칼국수·수제비":"칼국수 · 마늘김치는 매워요","만두·딤섬":"만두"},
+  "금돼지식당": {"고기구이":"본삼겹"},
+  "오일제": {"미역국":"들깨 미역국","정식·반상":"들깨 미역국"},
+  "능동미나리 신용산점": {"곰탕·설렁탕":"미나리 곰탕","육회":"미나리 육회","비빔밥":"미나리 육회비빔밥"},
+  "계월": {"곰탕·설렁탕":"백곰탕","닭요리·백숙":"백곰탕"},
+  "광화문국밥": {"국밥":"돼지국밥"},
+  "우육미": {"스테이크":"티본스테이크"},
+  "큰손분식당": {"김밥":"통계란 김밥"},
+  "고른햇살": {"김밥":"참치김밥"},
+  "이공김밥 안암본점": {"김밥":"참치폭탄김밥"},
+  "원할머니보쌈족발 본점": {"족발·보쌈":"보쌈 · 매운 무김치는 따로"},
+  "옥천옥": {"곰탕·설렁탕":"설렁탕","수육":"수육"},
+  "다로베 서울숲점": {"파스타":"포르치니 파스타","피자":"마르게리타 피자"},
+  "서령 본점": {"냉면":"순면"},
+  "무교동 북어국집": {"해장국":"북어해장국"},
+  "애성회관": {"곰탕·설렁탕":"한우곰탕"},
+  "꿉당 성수점": {"고기구이":"코쿠미 목살"},
+  "영춘옥": {"곰탕·설렁탕":"꼬리곰탕"},
+  "철철복집": {"복지리·복매운탕":"복지리"},
+  "오레노 라멘 본점": {"라멘":"토리빠이탄"},
+  "교다이야": {"우동":"가케우동"},
+  "헤키": {"돈카츠":"히레카츠"},
+  "사루카메": {"라멘":"바지락 라멘"},
+  "이츠야": {"돈카츠":"안심 돈카츠"},
+  "우동 카덴 합정": {"우동":"자루우동"},
+  "하동관 명동본점": {"곰탕·설렁탕":"곰탕"},
+  "옥동식 합정": {"곰탕·설렁탕":"돼지곰탕"},
+  "만리지화 본점": {"덮밥":"장어덮밥","생선 요리":"장어덮밥","정식·반상":"장어덮밥"},
+  "대장장이 화덕피자집": {"피자":"마르게리타 엑스트라 피자","파스타":"크림 파스타"},
+  "사랑방칼국수": {"닭요리·백숙":"백숙백반 · 주문 인원 확인"},
+  "재벌국수": {"고기국수":"고기국수","수육":"돔베고기","순대":"막창순대"},
+  "오모 브런치 바": {"브런치":"프렌치 토스트"},
+  "비비밀": {"비빔밥":"나물비빔밥 · 고추장은 따로 요청하세요"},
+  "오팔식당 신설역점": {"고기구이":"삼겹살"},
+  "진작다이닝 성수점": {"후토마키":"후토마키 · 와사비는 따로 요청하세요","덮밥":"연어덮밥","돈카츠":"돈카츠","파스타":"관자 버터 파스타"},
+  "로코스비비큐 경리단길본점": {"바비큐":"훈연 바비큐 · 소스는 따로 요청하세요"},
+  "필동면옥": {"냉면":"평양냉면 · 고춧가루는 빼 달라고 하세요","수육":"제육","만두·딤섬":"평양식 만두"},
+  "원조순희네빈대떡": {"전·빈대떡":"녹두빈대떡"},
+  "삼청동수제비": {"칼국수·수제비":"수제비","전·빈대떡":"감자전"},
+  "쌤쌤쌤 용산점": {"파스타":"잠봉뵈르 파스타"},
+  "정면": {"쌀국수":"백면"},
+  "킹수제만두": {"만두·딤섬":"군만두"},
+  "나그네파전": {"전·빈대떡":"해물파전"},
+  "어머니대성집": {"해장국":"선지해장국","수육":"수육"},
+  "호반": {"순대":"모둠순대","국밥":"순대국"},
+  "세스크 멘슬": {"햄·샤퀴테리":"수제 햄"},
+  "깡통만두": {"칼국수·수제비":"사골칼국수"},
+  "홍연": {"탕수육":"탕수육","만두·딤섬":"새우 딤섬"},
+  "회현식당": {"정식·반상":"점심 생선정식","생선 요리":"제철 생선 · 와사비는 따로 요청하세요"},
+  "진주회관": {"콩국수":"콩국수"},
+  "부촌육회": {"육회":"참기름 육회","비빔밥":"육회비빔밥 · 고추장은 따로 요청하세요"},
+  "청진옥": {"해장국":"선지해장국"},
+  "큰기와집": {"간장게장":"간장게장"},
+  "을지면옥": {"냉면":"평양냉면 · 고춧가루는 빼 달라고 하세요","수육":"수육"},
+  "두가헌 레스토랑": {"스테이크":"안심 스테이크"},
+  "을지다락": {"오므라이스":"다락 오므라이스"},
+  "카레시 합정본점": {"커리":"수프카레 · 가장 순한 단계로 주문하세요"},
+  "진진": {"멘보샤":"멘보샤"},
+  "티엔미미 홍대점": {"만두·딤섬":"새우 딤섬"},
+  "비스트로고트 홍대점": {"뇨끼":"수제 트러플 뇨끼"},
+  "랑빠스81": {"햄·샤퀴테리":"샤퀴테리"},
+  "진가 연남": {"탕수육":"유자탕수육"},
+  "은주정": {"고기구이":"저녁 삼겹살 · 매운 김치찌개가 함께 나와요"}
+};
+const spicyMenus={
+  "우육미": {"짬뽕":"짬뽕"},
+  "나정순할매쭈꾸미": {"주꾸미볶음":"주꾸미볶음"},
+  "오팔식당 신설역점": {"찌개·전골":"부대찌개"},
+  "용두동 쭈꾸미 본점": {"주꾸미볶음":"주꾸미볶음"},
+  "마복림할머니집": {"떡볶이·라볶이":"떡볶이·라볶이"},
+  "고사리 익스프레스 신당": {"비건 누들":"라유 비빔면"},
+  "계월": {"곰탕·설렁탕":"홍곰탕","닭요리·백숙":"홍곰탕"},
+  "정면": {"쌀국수":"홍면"},
+  "고른햇살": {"떡볶이·라볶이":"치즈라볶이"},
+  "킹수제만두": {"덮밥":"마파두부덮밥"},
+  "유자유김치떡볶이 본점": {"떡볶이·라볶이":"김치떡볶이"},
+  "철철복집": {"복지리·복매운탕":"복매운탕"},
+  "오레노 라멘 본점": {"라멘":"카라빠이탄"},
+  "은주정": {"찌개·전골":"김치찌개"},
+  "을지다락": {"파스타":"매콤 크림 파스타"},
+  "카레시 합정본점": {"커리":"수프카레 · 매운 단계로 주문하세요"},
+  "진가 연남": {"두반가지새우":"두반가지새우"},
+  "동신곱창 신설동본점": {"찌개·전골":"곱창전골","곱창·대창":"야채곱창"},
+  "진작다이닝 성수점": {"덮밥":"대창덮밥"},
+  "소문난성수감자탕": {"감자탕":"감자탕"},
+  "삼청동수제비": {"주꾸미볶음":"주꾸미볶음"},
+  "할매집": {"감자탕":"감자탕"},
+  "이공김밥 안암본점": {"김밥":"제육김밥"},
+  "홍연": {"짬뽕":"짬뽕"},
+  "진주회관": {"찌개·전골":"김치찌개"},
+  "티엔미미 홍대점": {"만두·딤섬":"마라딤섬"}
+};
+const dishHints={
+  "복지리": ["Clear pufferfish soup","복지리","フグの澄ましスープ","清汤河豚","清湯河豚","Soupe claire de poisson-globe","sopa clara de pez globo","Klare Kugelfischsuppe","Sup ikan buntal bening","Súp cá nóc trong veo","ซุปปลาปักเป้าใส"],
+  "토리빠이탄": ["Tori paitan","토리빠이탄","鶏白湯","鸡白汤拉面","雞白湯拉麵","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan"],
+  "백곰탕": ["White chicken soup","백곰탕","白い鶏コムタン","清汤鸡肉汤饭","清湯雞肉湯飯","Soupe blanche au poulet","Sopa blanca de pollo","Weiße Hühnersuppe","Sup ayam putih","Súp gà trắng","ซุปไก่ขาว"],
+  "기본 돼지국밥": ["Plain pork soup with rice","기본 돼지국밥","基本のテジクッパ","原味猪肉汤饭","原味豬肉湯飯","Soupe de porc nature avec du riz","Sopa de cerdo simple con arroz","Einfache Schweinefleischsuppe mit Reis","Sup babi polos dengan nasi","Canh thịt lợn đơn giản với cơm","ซุปหมูธรรมดาทานกับข้าว"],
+  "칼국수 · 마늘김치는 매워요": ["Kalguksu · The garlic kimchi is spicy","칼국수 · 마늘김치는 매워요","カルグクス（にんにくキムチは辛め）","刀切面，蒜味泡菜较辣","刀切麵，蒜味泡菜較辣","Kalguksu · Le kimchi à l'ail est épicé","Kalguksu · El kimchi de ajo es picante","Kalguksu · Das Knoblauch-Kimchi ist scharf","Kalguksu · Kimchi bawang putihnya pedas","Kalguksu · Kimchi tỏi có vị cay","Kalguksu · กิมจิกระเทียมมีรสเผ็ด"],
+  "참치김밥": ["Tuna gimbap","참치김밥","ツナキンパ","金枪鱼紫菜包饭","鮪魚紫菜包飯","Gimbap au thon","gimbap de atún","Thunfisch-Gimbap","Tuna gimbap","gimbap cá ngừ","กิมบับปลาทูน่า"],
+  "통계란 김밥": ["Egg gimbap","통계란 김밥","卵キンパ","鸡蛋紫菜包饭","雞蛋紫菜包飯","Gimbap aux œufs","Gimbap de huevo","Eier-Gimbap","Gimbap telur","Gimbap trứng","ไข่กิมบับ"],
+  "가케우동": ["Kake udon","가케우동","かけうどん","清汤乌冬面","清湯烏龍麵","Kake udon","Kake udon","Kake Udon","Kake udon","Kake udon","คาเคะอุด้ง"],
+  "바지락 라멘": ["Clam ramen","바지락 라멘","あさりラーメン","蛤蜊拉面","蛤蜊拉麵","ramen aux palourdes","ramen de almejas","Muschel-Ramen","Ramen kerang","Mì ramen nghêu","ราเมนหอยลาย"],
+  "소금 바베큐": ["Salt-grilled chicken","소금 바베큐","鶏の塩焼き","盐烤鸡肉","鹽烤雞肉","Poulet grillé au sel","Pollo a la parrilla con sal","Salzgegrilltes Hähnchen","Ayam panggang garam","Gà nướng muối","ไก่ย่างเกลือ"],
+  "백숙백반 · 주문 인원 확인": ["Baeksuk · Ask about minimum portions","백숙백반 · 주문 인원 확인","鶏の水炊き定食（注文人数を確認）","白煮鸡套餐，请确认起订人数","白煮雞套餐，請確認起訂人數","Baeksuk · Renseignez-vous sur les portions minimales","Baeksuk · Preguntar sobre las porciones mínimas","Baeksuk · Fragen Sie nach Mindestportionen","Baeksuk · Tanyakan tentang porsi minimum","Baeksuk · Hỏi về khẩu phần tối thiểu","แบคซุก · สอบถามเกี่ยวกับปริมาณขั้นต่ำ"],
+  "나물비빔밥 · 고추장은 따로 요청하세요": ["Vegetable bibimbap · Ask for chili paste on the side","나물비빔밥 · 고추장은 따로 요청하세요","ナムルビビンバ（コチュジャンは別添えで）","蔬菜拌饭，请将辣酱另放","蔬菜拌飯，請將辣醬另放","Bibimbap aux légumes · Demandez le gochujang à part","Bibimbap de verduras · Pide el gochujang aparte","Gemüse-Bibimbap · Gochujang separat bestellen","Bibimbap sayur · Minta gochujang terpisah","Cơm trộn rau · Xin để riêng tương ớt","ข้าวยำผัก · ขอโคชูจังแยก"],
+  "육회비빔밥 · 고추장은 따로 요청하세요": ["Raw beef bibimbap · Ask for chili paste on the side","육회비빔밥 · 고추장은 따로 요청하세요","ユッケビビンバ（コチュジャンは別添えで）","生牛肉拌饭，请将辣酱另放","生牛肉拌飯，請將辣醬另放","Bibimbap au bœuf cru · Demandez le gochujang à part","Bibimbap de ternera cruda · Pide el gochujang aparte","Bibimbap mit rohem Rindfleisch · Gochujang separat bestellen","Bibimbap daging sapi mentah · Minta gochujang terpisah","Cơm trộn thịt bò sống · Xin để riêng tương ớt","ข้าวยำเนื้อดิบ · ขอโคชูจังแยก"],
+  "후토마키 · 와사비는 따로 요청하세요": ["Futomaki · Ask for wasabi on the side","후토마키 · 와사비는 따로 요청하세요","太巻き（わさびは別添えで）","粗卷寿司，请将芥末另放","粗卷壽司，請將山葵另放","Futomaki · Demandez le wasabi à part","Futomaki · Pide el wasabi aparte","Futomaki · Wasabi separat bestellen","Futomaki · Minta wasabi terpisah","Futomaki · Xin để riêng wasabi","Futomaki · ขอวาซาบิแยก"],
+  "제철 생선 · 와사비는 따로 요청하세요": ["Seasonal fish · Ask for wasabi on the side","제철 생선 · 와사비는 따로 요청하세요","旬の魚（わさびは別添えで）","时令鱼，请将芥末另放","時令魚，請將山葵另放","Plats de poisson · Demandez le wasabi à part","Platos de pescado · Pide el wasabi aparte","Fischgerichte · Wasabi separat bestellen","Hidangan ikan · Minta wasabi terpisah","Các món cá · Xin để riêng wasabi","อาหารประเภทปลา · ขอวาซาบิแยก"],
+  "훈연 바비큐 · 소스는 따로 요청하세요": ["Smoked BBQ · Ask for sauce on the side","훈연 바비큐 · 소스는 따로 요청하세요","燻製バーベキュー（ソースは別添えで）","烟熏烤肉，请将酱汁另放","煙燻烤肉，請將醬汁另放","Barbecue fumé · Sauce à part","Barbacoa ahumada · Salsa aparte","Geräuchertes BBQ · Sauce separat","BBQ asap · Minta saus terpisah","Thịt nướng hun khói · Xin để riêng sốt","บาร์บีคิวรมควัน · ขอแยกซอส"],
+  "평양냉면 · 고춧가루는 빼 달라고 하세요": ["Pyongyang cold noodles · Ask for no chili flakes","평양냉면 · 고춧가루는 빼 달라고 하세요","平壌冷麺（粉唐辛子抜きで）","平壤冷面，请不要加辣椒粉","平壤冷麵，請不要加辣椒粉","Naengmyeon · Demandez sans piment","Naengmyeon · Pide sin chile","Naengmyeon · Ohne Chiliflocken bestellen","Naengmyeon · Minta tanpa bubuk cabai","Mì lạnh · Xin không rắc ớt bột","บะหมี่เย็น · ขอไม่ใส่พริกป่น"],
+  "보쌈 · 매운 무김치는 따로": ["Bossam · Skip the spicy radish kimchi","보쌈 · 매운 무김치는 따로","ポッサム（辛い大根キムチは別に）","包肉，辣萝卜泡菜另放","包肉，辣蘿蔔泡菜另放","Bossam · Évitez le kimchi de radis piquant","Bossam · Evita el kimchi de rábano picante","Bossam · Scharfes Rettich-Kimchi weglassen","Bossam · Hindari kimchi lobak pedas","Bossam · Bỏ phần kim chi củ cải cay","โพซัม · เลี่ยงกิมจิหัวไชเท้ารสเผ็ด"],
+  "수프카레 · 가장 순한 단계로 주문하세요": ["Soup curry · Choose the mildest level","수프카레 · 가장 순한 단계로 주문하세요","スープカレー（一番辛くないものを選択）","汤咖喱，选最低辣度","湯咖哩，選最低辣度","Soupe au curry · Demandez la version la plus douce","Sopa de curry · Elige el nivel más suave","Currysuppe · Mildeste Stufe wählen","Sup kari · Pilih level paling ringan","Súp cà ri · Chọn mức ít cay nhất","ซุปแกงกะหรี่ · เลือกเผ็ดน้อยที่สุด"],
+  "수프카레 · 매운 단계로 주문하세요": ["Soup curry · Choose a hot level","수프카레 · 매운 단계로 주문하세요","スープカレー（辛口を選択）","汤咖喱，选高辣度","湯咖哩，選高辣度","Soupe au curry · Version épicée","Sopa de curry picante","Currysuppe · Scharf bestellen","Sup kari · Pilih level pedas","Súp cà ri · Chọn mức cay","ซุปแกงกะหรี่ · เลือกระดับเผ็ด"],
+  "복매운탕": ["Spicy pufferfish stew","복매운탕","フグの辛い鍋","辣河豚汤","辣河豚湯","Soupe épicée de poisson-globe","Sopa picante de pez globo","Scharfe Kugelfischsuppe","Sup ikan buntal pedas","Canh cá nóc cay","ซุปปลาปักเป้ารสเผ็ด"],
+  "백면": ["Baengmyeon · White broth","백면","白麺（白いスープ）","白面（白汤）","白麵（白湯）","Baengmyeon · Bouillon blanc","Baengmyeon · Caldo blanco","Baengmyeon · Helle Brühe","Baengmyeon · Kuah putih","Baengmyeon · Nước dùng trắng","แพงมยอน · น้ำซุปขาว"],
+  "홍면": ["Hongmyeon · Spicy red broth","홍면","紅麺（辛口）","红面（辣汤）","紅麵（辣湯）","Hongmyeon · Bouillon épicé","Hongmyeon · Caldo picante","Hongmyeon · Scharfe Brühe","Hongmyeon · Kuah pedas","Hongmyeon · Nước dùng cay","ฮงมยอน · น้ำซุปเผ็ด"],
+  "홍곰탕": ["Spicy chicken gomtang","홍곰탕","辛口鶏コムタン","辣鸡汤饭","辣雞湯飯","Gomtang de poulet épicé","Gomtang de pollo picante","Scharfes Hühner-Gomtang","Gomtang ayam pedas","Canh gà cay","ซุปไก่รสเผ็ด"],
+  "카라빠이탄": ["Spicy chicken paitan","카라빠이탄","辛い鶏白湯ラーメン","辣鸡白汤拉面","辣雞白湯拉麵","Paitan épicé au poulet","Paitan de pollo picante","Scharfes Hähnchen-Paitan","Paitan ayam pedas","Ramen gà cay","ราเมนน้ำซุปไก่รสเผ็ด"],
+  "매콤 크림 파스타": ["Spicy cream pasta","매콤 크림 파스타","辛いクリームパスタ","辣奶油意面","辣奶油義大利麵","Pâtes à la crème épicée","Pasta con crema picante","Pasta mit scharfer Sahnesauce","Pasta krim pedas","Mì Ý sốt kem cay","พาสต้าครีมเผ็ด"],
+  "마라딤섬": ["Mala dim sum","마라딤섬","麻辣点心","麻辣点心","麻辣點心","Dim sum mala","Dim sum mala","Mala-Dim-Sum","Dimsum mala","Dim sum mala","ติ่มซำหม่าล่า"],
+  "새우 딤섬": ["Shrimp dim sum","새우 딤섬","エビ点心","鲜虾点心","鮮蝦點心","Dim sum aux crevettes","Dim sum de gambas","Garnelen-Dim-Sum","Dimsum udang","Dim sum tôm","ติ่มซำกุ้ง"],
+  "마파두부덮밥": ["Mapo tofu rice bowl","마파두부덮밥","麻婆豆腐丼","麻婆豆腐盖饭","麻婆豆腐蓋飯","Riz au tofu mapo","Arroz con tofu mapo","Mapo-Tofu mit Reis","Nasi tahu mapo","Cơm đậu phụ Ma Bà","ข้าวหน้าเต้าหู้มาโป"],
+  "군만두": ["Pan-fried dumplings","군만두","焼き餃子","煎饺","煎餃","Raviolis grillés","Empanadillas a la plancha","Gebratene Teigtaschen","Pangsit goreng","Há cảo áp chảo","เกี๊ยวทอด"],
+  "김치찌개": ["Kimchi stew","김치찌개","キムチチゲ","泡菜锅","泡菜鍋","Ragoût de kimchi","Guiso de kimchi","Kimchi-Eintopf","Sup kimchi","Canh kim chi","แกงกิมจิ"],
+  "부대찌개": ["Budae jjigae","부대찌개","プデチゲ","部队锅","部隊鍋","Budae jjigae","Budae jjigae","Budae Jjigae","Budae jjigae","Lẩu quân đội","บูแดจีแก"],
+  "선지해장국": ["Ox blood soup","선지해장국","牛の血入りスープ","牛血醒酒汤","牛血醒酒湯","soupe au sang de bœuf","sopa de sangre de buey","Ochsenblutsuppe","Sup darah sapi","Súp tiết bò","ซุปเลือดวัว"],
+  "순대국": ["Blood sausage soup","순대국","スンデクッ","血肠汤","血腸湯","soupe de boudin noir","sopa de morcilla","Blutwurstsuppe","Sup sosis darah","súp xúc xích huyết","ซุปไส้กรอกเลือด"],
+  "꼬리곰탕": ["Oxtail soup","꼬리곰탕","牛テールスープ","牛尾汤","牛尾湯","Potage à la queue de bœuf","sopa de rabo de buey","Ochsenschwanzsuppe","SOP buntut","Súp đuôi bò","ซุปหางวัว"],
+  "북어해장국": ["Dried pollock soup","북어해장국","干しスケトウダラのスープ","干明太鱼汤","乾明太魚湯","soupe de lieu noir séché","Sopa de abadejo seco","Getrocknete Seelachssuppe","Sup ikan pollock kering","Súp cá minh thái khô","ซุปปลาพอลล็อคแห้ง"],
+  "라유 비빔면": ["Mixed noodles with chili oil","라유 비빔면","ラー油入り混ぜ麺","辣油拌面","辣油拌麵","Nouilles à l’huile pimentée","Fideos con aceite de chile","Nudeln mit Chiliöl","Mi minyak cabai","Mì trộn dầu ớt","บะหมี่คลุกน้ำมันพริก"],
+  "참치폭탄김밥": ["Extra tuna gimbap","참치폭탄김밥","ツナたっぷりキンパ","加量金枪鱼紫菜包饭","加量鮪魚紫菜包飯","Gimbap au thon","gimbap de atún","Thunfisch-Gimbap","Tuna gimbap","gimbap cá ngừ","กิมบับปลาทูน่า"],
+  "제육김밥": ["Spicy pork gimbap","제육김밥","豚肉のピリ辛キンパ","辣猪肉紫菜包饭","辣豬肉紫菜包飯","Gimbap au porc épicé","Gimbap de cerdo picante","Gimbap mit scharfem Schweinefleisch","Gimbap babi pedas","Gimbap thịt heo cay","คิมบับหมูเผ็ด"],
+  "연어덮밥": ["Salmon rice bowl","연어덮밥","サーモン丼","三文鱼盖饭","鮭魚丼","Riz au saumon","Arroz con salmón","Reis mit Lachs","Nasi salmon","Cơm cá hồi","ข้าวหน้าแซลมอน"],
+  "장어덮밥": ["Grilled eel rice bowl","장어덮밥","うな丼","鳗鱼饭","鰻魚飯","Riz à l’anguille","Arroz con anguila","Reis mit Aal","Nasi belut","Cơm lươn","ข้าวหน้าปลาไหล"],
+  "대창덮밥": ["Beef intestine rice bowl","대창덮밥","牛ホルモン丼","牛大肠盖饭","牛大腸蓋飯","Riz aux intestins de bœuf","Arroz con intestino de res","Reis mit Rinderdarm","Nasi usus sapi","Cơm lòng bò","ข้าวหน้าไส้วัว"],
+  "평양냉면": ["Pyongyang cold noodles","평양냉면","平壌冷麺","平壤冷面","平壤冷麵","Nouilles froides de Pyongyang","Fideos fríos de Pionyang","Kalte Nudeln nach Pjöngjanger Art","Mi dingin Pyongyang","Mì lạnh Bình Nhưỡng","บะหมี่เย็นเปียงยาง"],
+  "들기름막국수": ["Buckwheat noodles with perilla oil","들기름막국수","えごま油のマッククス","紫苏油荞麦面","紫蘇油蕎麥麵","Nouilles à l’huile de périlla","Fideos con aceite de perilla","Nudeln mit Perillaöl","Mi minyak perila","Mì dầu tía tô","บะหมี่น้ำมันงาขี้ม้อน"],
+  "사골칼국수": ["Hand-cut noodles in bone broth","사골칼국수","牛骨カルグクス","牛骨汤刀切面","牛骨湯刀切麵","Kalguksu au bouillon d’os","Kalguksu en caldo de huesos","Kalguksu in Knochenbrühe","Kalguksu kuah tulang","Mì nước hầm xương","คัลกุกซูน้ำซุปกระดูก"],
+  "미나리 육회비빔밥": ["Water dropwort & raw beef bibimbap","미나리 육회비빔밥","セリとユッケのビビンバ","水芹生牛肉拌饭","水芹生牛肉拌飯","Bibimbap au bœuf cru et minari","Bibimbap de ternera cruda y minari","Bibimbap mit rohem Rindfleisch und Minari","Bibimbap sapi mentah dan minari","Cơm trộn bò sống và rau cần","ข้าวยำเนื้อดิบและผักมินาริ"],
+  "프렌치 토스트": ["French toast","프렌치 토스트","フレンチトースト","法式吐司","法式吐司","Pain perdu","Tostada francesa","French Toast","Roti panggang Prancis","Bánh mì nướng kiểu Pháp","เฟรนช์โทสต์"],
+  "포르치니 파스타": ["Porcini pasta","포르치니 파스타","ポルチーニパスタ","牛肝菌意面","牛肝菌義大利麵","Pâtes aux cèpes","Pasta con boletus","Steinpilzpasta","Pasta porcini","Mì Ý nấm porcini","พาสต้าเห็ดพอร์ชินี"],
+  "마르게리타 피자": ["Margherita pizza","마르게리타 피자","マルゲリータ","玛格丽特披萨","瑪格麗特披薩","Pizza Margherita","Pizza margarita","Pizza Margherita","Pizza margherita","Pizza Margherita","พิซซ่ามาร์เกริตา"],
+  "마르게리타 엑스트라 피자": ["Margherita Extra","마르게리타 엑스트라 피자","マルゲリータ・エクストラ","特制玛格丽特披萨","特製瑪格麗特披薩","Pizza Margherita Extra","Pizza margarita extra","Pizza Margherita Extra","Pizza margherita ekstra","Pizza Margherita Extra","พิซซ่ามาร์เกริตาเอ็กซ์ตรา"],
+  "수제비": ["Hand-torn noodle soup","수제비","すいとん","面片汤","麵片湯","Soupe de pâtes déchirées à la main","Sopa de masa cortada a mano","Suppe mit gezupftem Teig","Sup adonan sobek","Canh bột mì xé tay","ซุปแป้งฉีก"],
+  "감자전": ["Potato pancake","감자전","じゃがいもチヂミ","土豆饼","馬鈴薯煎餅","Galette de pommes de terre","Tortita de patata","Kartoffelpuffer","Panekuk kentang","Bánh khoai tây","แพนเค้กมันฝรั่ง"],
+  "해물파전": ["Seafood scallion pancake","해물파전","海鮮ネギチヂミ","海鲜葱饼","海鮮蔥餅","Galette aux fruits de mer","Tortita de mariscos","Meeresfrüchte-Pfannkuchen","Panekuk boga bahari","Bánh hành hải sản","แพนเค้กต้นหอมทะเล"],
+  "육전": ["Pan-fried beef in egg batter","육전","牛肉のチヂミ","煎牛肉片","煎牛肉片","Bœuf poêlé à l’œuf","Ternera rebozada en huevo","Rindfleisch im Eimantel","Daging sapi berbalut telur","Thịt bò tẩm trứng áp chảo","เนื้อวัวชุบไข่ทอด"],
+  "유자탕수육": ["Yuzu sweet and sour pork","유자탕수육","ゆず酢豚","柚子糖醋肉","柚子糖醋肉","Porc aigre-doux au yuzu","Cerdo agridulce con yuzu","Süßsaures Schweinefleisch mit Yuzu","Babi asam manis yuzu","Thịt heo chua ngọt vị yuzu","หมูเปรี้ยวหวานยูซุ"],
+  "저녁 삼겹살 · 매운 김치찌개가 함께 나와요": ["Dinner pork belly · Comes with spicy kimchi stew","저녁 삼겹살 · 매운 김치찌개가 함께 나와요","夕食のサムギョプサル（辛いキムチチゲ付き）","晚餐烤五花肉，配辣泡菜锅","晚餐烤五花肉，附辣泡菜鍋","Soir · Poitrine de porc avec ragoût de kimchi épicé","Cena · Panceta con guiso picante de kimchi","Abends · Schweinebauch mit scharfem Kimchi-Eintopf","Malam · Samgyeopsal dengan sup kimchi pedas","Bữa tối · Ba chỉ kèm canh kim chi cay","มื้อเย็น · หมูสามชั้นเสิร์ฟพร้อมแกงกิมจิเผ็ด"]
+};
 const mealKeys=["breakfast","lunch","dinner","late"];
 function mealAvailable(p,key){
   const h=p.hours;
@@ -399,52 +541,83 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     if(key==="mild")return !!mildMenus[p.name];
     if(key==="hot")return !!spicyMenus[p.name];
     if(key==="course"&&p.guideTags?.includes("courseOnly"))return true;
-    return extraTags[key]?.includes(p.name)||p.guideTags?.includes(key)||guideFilterTags[key]?.includes(p.name);
+    return p.guideTags?.includes(key)||guideFilterTags[key]?.includes(p.name);
   };
   const back=document.createElement("button");
   back.id="foodBack";back.hidden=true;
   nav.before(back);
   let listing=false,filterY=0,listY=0;
   let active = fresh(), draft;
+  // All dish-level conditions must be true of one order. A mild side
+  // can't qualify a spicy main, or a platter qualify a solo diner.
+  const menusByPlace=new Map();
+  for(const [menu,names] of Object.entries(mainMenus)){
+    for(const name of names){
+      if(!menusByPlace.has(name))menusByPlace.set(name,[]);
+      menusByPlace.get(name).push(menu);
+    }
+  }
+  function dishQuery(tags,day){
+    const local=tags.filter(k=>dishKeys.includes(k));
+    const month=Number(day.slice(5,7));
+    return {
+      local:local.length?local:tags.includes("allLocal")?dishKeys:[],
+      choices:tags.filter(k=>menus.includes(k)),
+      meal:tags.find(k=>mealKeys.includes(k)),
+      solo:tags.includes("solo"), light:tags.includes("light"),
+      flavor:tags.includes("mild")?mildMenus:tags.includes("hot")?spicyMenus:null,
+      winter:month<3||month>11
+    };
+  }
+  function matchingMenus({name},q){
+    const allowed=(table,k)=>!table[name]||table[name].includes(k);
+    return (menusByPlace.get(name)||[]).filter(k=>{
+      if(q.choices.length&&!q.choices.includes(k))return false;
+      if(q.local.length&&!q.local.some(d=>localDishes[d].includes(name)&&localMenus[d].includes(k)))return false;
+      if(q.flavor&&!q.flavor[name]?.[k])return false;
+      if(q.solo&&!allowed(soloOnly,k))return false;
+      if(q.light&&!allowed(lightOnly,k))return false;
+      if(name==="진주회관"&&k==="콩국수"&&q.winter)return false;
+      const meals=menuService[name]?.[k];
+      return !q.meal||!meals||meals.includes(q.meal);
+    });
+  }
+  function dishDescription(p,q){
+    const picked=matchingMenus(p,q);
+    if(q.flavor){
+      const dishes=picked.map(k=>{
+        const dish=q.flavor[p.name][k];
+        return lang===1?dish:dishHints[dish]?.[lang]||label(k);
+      });
+      return [...new Set(dishes)].join(" · ");
+    }
+    if(q.choices.length||q.local.length||q.solo||q.light||menuService[p.name]&&q.meal||p.name==="진주회관"&&q.winter){
+      return picked.map(label).join(" · ");
+    }
+    return localizedDesc(p);
+  }
   function results({mode,tags}){
-    // Jinju Hoegwan's kongguksu is seasonal. Keep the restaurant in general results.
     const awards=tags.filter(k=>awardKeys.includes(k));
     tags=tags.filter(k=>!awardKeys.includes(k));
-    const selectedDishes=tags.filter(k=>dishKeys.includes(k));
-    const localNames=(tags.includes("allLocal")||selectedDishes.length)?new Set((selectedDishes.length?selectedDishes:dishKeys).flatMap(k=>localDishes[k])):null;
-    const seasonal = mode==="food";
-    const month = seasonal ? (new Date(Date.now()+9*3600000).getUTCMonth()+1) : 0;
-    const styles = tags.filter(key=>cuisines.includes(key));
-    const choices = tags.filter(key=>menus.includes(key));
-    const required = tags.filter(key=>needs.includes(key));
+    const styles=tags.filter(k=>cuisines.includes(k));
+    const required=tags.filter(k=>needs.includes(k));
     const day=seoulDay();
+    const q=dishQuery(tags,day);
     return places.filter(p=>{
-      if(localNames && !localNames.has(p.name)) return false;
       if(awards.length && !awards.some(k=>k==="manager"?hasHotelPick(p):(k==="michelin"?bibNames:ribbonPlaces).has(p.name))) return false;
-      if(mode==="all") return true;
-      if(mode==="picks") return hasHotelPick(p) || bibNames.has(p.name) || ribbonPlaces.has(p.name);
-      if(mode==="manager") return hasHotelPick(p);
-      if(specialService(p,day)?.active) return false;
-      if(mode==="coffee") return (p.category==="cafe" || tagged(p,"coffee")) &&
-        tags.every(key=>tagged(p,key));
-      if(p.category!==mode) return false;
-      if(mode!=="food") return true;
-      const winter = seasonal && p.name==="진주회관" && (month<3 || month>11);
-      const matches = key=>tagged(p,key) && !(winter && ["solo","mild"].includes(key));
-      if(styles.length && !styles.some(matches)) return false;
-      
-
-      if(!required.every(matches))return false;
-      if((selectedDishes.length||tags.includes("allLocal")) && tags.includes("solo") && !(selectedDishes.length?selectedDishes:dishKeys).some(k=>localDishes[k].includes(p.name)&&k!=="sundaePlate"))return false;
-      if(localNames && tags.includes("mild") && !(selectedDishes.length?selectedDishes:dishKeys).some(k=>["bok","bugeo","oxtail"].includes(k)&&localDishes[k].includes(p.name)))return false;
-      if(localNames && tags.includes("hot") && !(selectedDishes.length?selectedDishes:dishKeys).some(k=>["bok","jjukkumi"].includes(k)&&localDishes[k].includes(p.name)))return false;
-      if(!choices.length)return true;
-      return choices.some(k=>mainMenus[k].includes(p.name)
-        && !(winter && k==="콩국수")
-        && (!tags.includes("solo")||!soloOnly[p.name]||soloOnly[p.name].includes(k))
-        && (!tags.includes("mild")||mildMenus[p.name]?.includes(k))
-        && (!tags.includes("hot")||spicyMenus[p.name]?.includes(k))
-        && (!tags.includes("light")||k!=="덮밥"));
+      if(mode==="all"&&!q.local.length)return true;
+      if(mode==="picks")return hasHotelPick(p)||bibNames.has(p.name)||ribbonPlaces.has(p.name);
+      if(mode==="manager")return hasHotelPick(p);
+      if(specialService(p,day)?.active)return false;
+      if(mode==="coffee")return (p.category==="cafe"||tagged(p,"coffee"))&&tags.every(key=>tagged(p,key));
+      if(mode!=="food"&&mode!=="all")return p.category===mode;
+      if(p.category!=="food")return false;
+      if(styles.length&&!styles.some(k=>tagged(p,k)))return false;
+      if(!required.every(k=>tagged(p,k)))return false;
+      if(!q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.meal)return true;
+      // Uncatalogued restaurants remain discoverable by opening hours.
+      if(!menusByPlace.has(p.name))return !q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light;
+      return matchingMenus(p,q).length>0;
     });
   }
   // Only zoom out when all matches lie outside the usable map area.
@@ -518,14 +691,11 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     const info=document.createElement("p");
     info.textContent=[draft.tags.map(label).join(" · "),label("near"),draft.tags.some(k=>mealKeys.includes(k))?label("regular"):""].filter(Boolean).join(" — ");
     body.append(info);
+    const query=dishQuery(draft.tags,seoulDay());
     rows.forEach((p,i)=>{
       const b=document.createElement("button"),n=document.createElement("b"),title=document.createElement("span"),desc=document.createElement("small"),dist=document.createElement("small");
       b.className="result-place";b.type="button";n.textContent=i+1;title.textContent=primaryName(p);
-      const picked=menus.filter(k=>draft.tags.includes(k)&&mainMenus[k].includes(p.name)&&(!draft.tags.includes("solo")||!soloOnly[p.name]||soloOnly[p.name].includes(k))&&(!draft.tags.includes("hot")||spicyMenus[p.name]?.includes(k))&&(!draft.tags.includes("mild")||mildMenus[p.name]?.includes(k)));
-      if(draft.tags.includes("mild")){
-        const hint=lang===1?(p.name==="다로베 서울숲점"&&picked.includes("파스타")?"포르치니 파스타":p.name==="육전제면소"&&picked.includes("전·빈대떡")?"육전":mildExamples[p.name]):mildHints[mildExamples[p.name]]?.[lang];
-        desc.textContent=hint||(picked.length?picked:mildMenus[p.name]).map(label).join(" · ");
-      }else desc.textContent=picked.length?picked.map(label).join(" · "):localizedDesc(p);
+      desc.textContent=dishDescription(p,query);
       const km=distance(p);
       dist.textContent=[km<1?Math.round(km*1000)+" m":km.toFixed(1)+" km",lang!==1?p.name:""].filter(Boolean).join(" · ");
       title.append(desc,dist);b.append(n,title);

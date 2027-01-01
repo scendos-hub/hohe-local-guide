@@ -1,0 +1,101 @@
+// Run with node --test tests/guide-filters.test.cjs
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const read = file=>fs.readFileSync(path.join(__dirname,"..",file),"utf8");
+const places = [...JSON.parse(read("places.json")).places,...JSON.parse(read("seoul-49.json"))];
+const food = places.filter(p=>p.category==="food");
+const source = read("guide-filters.js");
+const html = read("index.html");
+const fragment = (start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
+const awards = fragment("const bibYears","const michelinHistory")+fragment("const ribbonPlaces","const ribbonLabels");
+function fixture(day="2027-01-02",locale="ko"){
+  const document={head:{append(){}},getElementById(){return {before(){}}},createElement(){return {}}};
+  const clock=class extends Date{static now(){return Date.parse(day+"T03:00Z")}};
+  const expose="return {results,dishDescription,dishQuery,matchingMenus,tagged,menus,needs,cuisines,dishKeys,awardKeys,foodGroups,guideLabels,mainMenus,localDishes,localMenus,dishHints,mildMenus,spicyMenus,lightOnly,soloOnly,menuService};";
+  const instrumented=source.replace("  nav.setAttribute(",expose+"\n  nav.setAttribute(");
+  const api=vm.runInNewContext(read("special-service.js")+"\n"+awards+"\n"+instrumented+
+    "\ninitGuideFilters({places,locale,hasHotelPick:p=>p.hotelPick===true,localizedDesc:p=>p.desc})",{places,locale,document,Date:clock});
+  const find=(...tags)=>api.results({mode:"food",tags});
+  const has=(name,...tags)=>find(...tags).some(p=>p.name===name);
+  const desc=(name,...tags)=>api.dishDescription(find(...tags).find(p=>p.name===name),api.dishQuery(tags,day));
+  return {...api,find,has,desc};
+}
+test("Every food venue and every dish reference resolves",()=>{
+  const a=fixture();
+  assert.deepEqual(new Set(a.foodGroups.flatMap(([,keys])=>keys)),new Set(a.menus));
+  for(const [hint,translations] of Object.entries(a.dishHints)){
+    assert.equal(translations.length,11,hint);
+    assert.ok(translations.every(Boolean),hint);
+  }
+  for(const p of food){
+    assert.equal(a.cuisines.filter(k=>a.tagged(p,k)).length,1,p.name);
+    assert.ok(a.menus.some(k=>a.mainMenus[k].includes(p.name)),p.name);
+  }
+  for(const [k,names] of Object.entries(a.mainMenus)){
+    assert.equal(a.guideLabels[k].length,11,k);
+    for(const name of names)assert.ok(food.some(p=>p.name===name),name);
+  }
+  for(const table of [a.mildMenus,a.spicyMenus,a.soloOnly,a.lightOnly,a.menuService]){
+    for(const [name,v] of Object.entries(table)){
+      for(const k of Array.isArray(v)?v:Object.keys(v))assert.ok(a.mainMenus[k]?.includes(name),name+" "+k);
+    }
+  }
+  for(const k of a.dishKeys)for(const name of a.localDishes[k]){
+    assert.ok(a.localMenus[k].some(m=>a.mainMenus[m].includes(name)),name+" "+k);
+  }
+});
+test("Dinner, cuisine union and dish-specific spice level",()=>{
+  const {find,has,desc}=fixture("2027-01-01");
+  const styles=["kr","cn","jp"], combo=["dinner",...styles,"mild"];
+  const merged=new Set(styles.flatMap(k=>find("dinner",k,"mild")));
+  assert.deepEqual(new Set(find(...combo)),merged);
+  for(const n of ["재벌국수","정면","킹수제만두","진진","진작다이닝 성수점","부촌육회"])assert.ok(has(n,...combo),n);
+  for(const n of ["나정순할매쭈꾸미","용두동 쭈꾸미 본점","마복림할머니집","이츠야","옥천옥"])assert.ok(!has(n,...combo),n);
+  assert.equal(desc("정면",...combo),"백면");
+  assert.equal(desc("정면","hot"),"홍면");
+  assert.equal(desc("킹수제만두","mild"),"군만두");
+  assert.ok(!has("킹수제만두","mild","덮밥"));
+  assert.ok(!has("킹수제만두","light","hot"));
+  assert.ok(has("고사리 익스프레스 신당","hot","비건 누들"));
+  assert.ok(has("큰기와집","gejang","mild"));
+  assert.ok(!has("삼청동수제비","jjukkumi","mild"));
+  assert.ok(has("삼청동수제비","jjukkumi","hot"));
+  assert.ok(!has("능동미나리 신용산점","yukhoe","곰탕·설렁탕"));
+  assert.ok(!has("어머니대성집","solo","수육"));
+  assert.ok(!has("재벌국수","solo","sundaePlate"));
+  assert.ok(!has("사랑방칼국수","solo","mild"));
+});
+test("Service and menu restrictions",()=>{
+  const {has}=fixture();
+  assert.ok(!has("사랑방칼국수","solo","mild"));
+  assert.ok(has("사랑방칼국수","solo","칼국수·수제비"));
+  assert.ok(!has("진주회관","콩국수"));
+  assert.ok(has("진주회관","찌개·전골"));
+  assert.ok(fixture("2027-06-01").has("진주회관","콩국수","solo","mild"));
+  assert.ok(!fixture("2027-01-11").has("마복림할머니집","lunch"));
+  assert.ok(has("회현식당","lunch","정식·반상"));
+  assert.ok(!has("회현식당","dinner","정식·반상"));
+  assert.ok(has("은주정","dinner","고기구이"));
+  assert.ok(!has("은주정","lunch","고기구이"));
+  assert.ok(!has("신솔돈","late"));
+  assert.ok(has("진가 연남","late"));
+});
+test("All singles and pairs return unique rows with matching dishes",()=>{
+  const a=fixture();
+  const keys=[...a.menus,...a.needs,...a.cuisines,...a.dishKeys,...a.awardKeys,"allLocal"];
+  for(const [i,k] of keys.entries())for(const j of [null,...keys.slice(i+1)]){
+    const tags=j?[k,j]:[k], rows=a.find(...tags);
+    assert.equal(rows.length,new Set(rows).size);
+    const q=a.dishQuery(tags,"2027-01-02");
+    for(const p of rows)assert.ok(a.matchingMenus(p,q).length,p.name+" "+tags);
+  }
+  for(const locale of ["en","ko","ja","zhHans","zhHant","fr","es","de","id","vi","th"]){
+    const t=fixture("2027-01-02",locale);
+    for(const k of keys)for(const p of t.find(k)){
+      assert.ok(t.dishDescription(p,t.dishQuery([k],"2027-01-02")),p.name+" "+locale+" "+k);
+    }
+  }
+});

@@ -10067,6 +10067,7 @@
         },
         "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/MabongnimHalmeonijip/KOP8wjib6",
         "checkedDate": "2026-11-16",
+        "monthlyClosed": {"weekday":"mon","weeks":[2,4]},
         "specialHoursNotes": {
           "ko": "매월 둘째·넷째 월요일 휴무로 안내됩니다. 방문 전 확인하세요.",
           "en": "Listed as closed on the 2nd and 4th Mondays of each month. Please confirm before visiting.",
@@ -12250,6 +12251,7 @@
         },
         "sourceUrl": "https://naver.me/FTXweO2j",
         "checkedDate": "2026-12-18",
+        "closedDates": ["2026-12-25", "2027-01-01"],
         "specialHoursNotes": {
           "ko": "2026년 12월 25일과 2027년 1월 1일은 휴무입니다.",
           "en": "Closed on Dec 25, 2026 and Jan 1, 2027.",
