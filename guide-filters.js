@@ -112,6 +112,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   style.textContent=`
 #filterBody .guide-awards>div{gap:10px}
 #filterBody .guide-awards button{display:grid;place-items:center;position:relative;width:76px;height:48px;padding:0;border-radius:16px;background:#fff;color:var(--ink);--accent:#1656a3;--tint:#edf5ff}
+#filterBody .guide-awards button[data-key="manager"]{--accent:#ac6a00;--tint:#fff7df}
 #filterBody .guide-awards button[data-key="michelin"]{color:#c90000;--accent:#bc1414;--tint:#fff2ef}
 #filterBody .guide-awards button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #filterBody .guide-awards button[aria-pressed=true]:after{content:"";position:absolute;right:8px;top:7px;width:4px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -131,16 +132,16 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
 `;
   document.head.append(style);
   const lang = ["en","ko","ja","zhHans","zhHant"].indexOf(locale);
-  const label = key => guideLabels[key][lang] || guideLabels[key][0];
+  const label = key => key==="manager"?hotelPickLabel:guideLabels[key][lang] || guideLabels[key][0];
   const byId = id => document.getElementById(id);
   const nav = byId("quickFilters"), summary = byId("filterSummary");
   const dialog = byId("filterDialog"), body = byId("filterBody");
   const more = byId("filterBtn"), apply = byId("filterApply");
-  const categories = ["all","food","coffee","picks","manager","bakery","bar","shop","spot","experience","transport","hotel"];
+  const categories = ["all","food","coffee","picks","bakery","bar","shop","spot","experience","transport","hotel"];
   const menus = ["bbq","noodles","soup","street","seafood","stew","rice","chicken","pork","offal"];
   const cuisines = ["kr","cn","jp","west","world"];
   const needs = ["classics","solo","breakfast","late","light","drinks","groupMeal","hot","mild","temple","veg","reserve","course","advance","conditional","courseOnly","alcohol","beverage"];
-  const awardKeys=["michelin","blueRibbon"];
+  const awardKeys=["michelin","blueRibbon","manager"];
   const supportsAwards=mode=>["all","food","coffee","bakery","bar","picks","manager"].includes(mode);
   const fresh = (mode="all") => ({mode, tags:[]});
   const tagged = (p,key) => p.guideTags?.includes(key) || guideFilterTags[key]?.includes(p.name);
@@ -165,7 +166,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
     const required = tags.filter(key=>needs.includes(key));
     const day=seoulDay();
     return places.filter(p=>{
-      if(awards.length && !awards.some(k=>(k==="michelin"?bibNames:ribbonPlaces).has(p.name))) return false;
+      if(awards.length && !awards.some(k=>k==="manager"?hasHotelPick(p):(k==="michelin"?bibNames:ribbonPlaces).has(p.name))) return false;
       if(mode==="all") return true;
       if(mode==="picks") return hasHotelPick(p) || bibNames.has(p.name) || ribbonPlaces.has(p.name);
       if(mode==="manager") return hasHotelPick(p);
@@ -292,6 +293,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       section.querySelectorAll("button").forEach((btn,i)=>{
         btn.title=label(btn.dataset.key);
         btn.setAttribute("aria-label",btn.title);
+        if(btn.dataset.key==="manager"){btn.textContent="";return;}
         const svg=byId(i?"ribbonButton":"bibButton").querySelector("svg").outerHTML;
         btn.innerHTML=svg.replaceAll("blue-","filter-blue-");
       });
