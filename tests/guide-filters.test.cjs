@@ -14,7 +14,7 @@ const awards = fragment("const bibYears","const michelinHistory")+fragment("cons
 function fixture(day="2027-01-02",locale="ko"){
   const document={head:{append(){}},getElementById(){return {before(){}}},createElement(){return {}}};
   const clock=class extends Date{static now(){return Date.parse(day+"T03:00Z")}};
-  const expose="return {results,dishDescription,dishQuery,matchingMenus,tagged,menus,needs,cuisines,dishKeys,awardKeys,foodGroups,guideLabels,mainMenus,localDishes,localMenus,dishHints,mildMenus,spicyMenus,lightOnly,soloOnly,menuService};";
+  const expose="return {results,dishDescription,dishQuery,matchingMenus,tagged,menus,needs,cuisines,dishKeys,awardKeys,foodGroups,guideLabels,mainMenus,localDishes,localMenus,dishHints,vegetarianMenus,mealAvailable,mildMenus,spicyMenus,lightOnly,soloOnly,menuService};";
   const instrumented=source.replace("  nav.setAttribute(",expose+"\n  nav.setAttribute(");
   const api=vm.runInNewContext(read("special-service.js")+"\n"+awards+"\n"+instrumented+
     "\ninitGuideFilters({places,locale,hasHotelPick:p=>p.hotelPick===true,localizedDesc:p=>p.desc})",{places,locale,document,Date:clock});
@@ -38,7 +38,7 @@ test("Every food venue and every dish reference resolves",()=>{
     assert.equal(a.guideLabels[k].length,11,k);
     for(const name of names)assert.ok(food.some(p=>p.name===name),name);
   }
-  for(const table of [a.mildMenus,a.spicyMenus,a.soloOnly,a.lightOnly,a.menuService]){
+  for(const table of [a.mildMenus,a.spicyMenus,a.vegetarianMenus,a.soloOnly,a.lightOnly,a.menuService]){
     for(const [name,v] of Object.entries(table)){
       for(const k of Array.isArray(v)?v:Object.keys(v))assert.ok(a.mainMenus[k]?.includes(name),name+" "+k);
     }
@@ -121,4 +121,40 @@ test("Scheduled closures exclude only affected dates from dining results",()=>{
     assert.ok(!fixture("2027-01-"+closed).has(name),name);
     assert.ok(fixture("2027-01-"+reopens).has(name),name);
   }
+});
+
+test("All order examples resolve in each of the eleven languages",()=>{
+  const a=fixture();
+  for(const table of [a.vegetarianMenus,a.mildMenus,a.spicyMenus]){
+    for(const [name,orders] of Object.entries(table)){
+      for(const [k,dish] of Object.entries(orders)){
+        const labels=dish===k?a.guideLabels[k]:a.dishHints[dish];
+        assert.equal(labels?.length,11,name+" "+dish);
+        assert.ok(labels.every(s=>s.trim().length>0),dish);
+      }
+    }
+  }
+  for(const [i,locale] of ["en","ko","ja","zhHans","zhHant","fr","es","de","id","vi","th"].entries()){
+    const t=fixture("2027-01-02",locale);
+    assert.equal(t.desc("나마스테 동묘점","veg","커리"),t.dishHints["팔락파니르 · 시금치와 치즈가 들어간 커리"][i]);
+    assert.equal(t.desc("고사리 익스프레스 신당","veg","hot"),t.dishHints["라유 비빔면"][i]);
+    assert.equal(t.desc("부촌육회","solo","yukhoe"),t.dishHints["육회비빔밥"][i]);
+    assert.ok(!t.has("부촌육회","solo","육회"));
+    assert.ok(t.has("부촌육회","육회"));
+    assert.ok(t.has("부촌육회","solo","비빔밥","mild"));
+    assert.equal(t.desc("헤키","solo","정식·반상","mild"),t.dishHints["히레카츠정식"][i]);
+    assert.equal(t.desc("옥동식 합정","mild"),t.dishHints["돼지곰탕"][i]);
+  }
+});
+test("A dated exception affects only that date, including shortened service",()=>{
+  assert.ok(!fixture("2026-12-25").has("무교동 북어국집","dinner"));
+  assert.ok(fixture("2026-12-25").has("무교동 북어국집","lunch"));
+  assert.ok(fixture("2026-12-24").has("무교동 북어국집","dinner"));
+  assert.ok(!fixture("2026-12-30").has("안암","dinner"));
+  assert.ok(fixture("2027-01-02").has("안목 성수","dinner"));
+  const {mealAvailable}=fixture();
+  const p={hours:{weekly:{sat:["11:00–23:30"]},lastOrder:"23:00",
+    dateOverrides:{"2027-01-02":{verifiedField:"lastOrder",lastOrder:"21:30"}}}};
+  assert.ok(!mealAvailable(p,"late","2027-01-02"));
+  assert.ok(mealAvailable(p,"late","2027-01-03"));
 });

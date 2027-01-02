@@ -87,14 +87,14 @@ const guideLabels = {
   occasion:["What kind of meal?","어떤 식사를 원하세요?","どんな食事にしますか？","想怎么吃？","想怎麼吃？","Quel genre de repas ?","¿Qué tipo de comida?","Welche Art von Mahlzeit?","Makanan jenis apa?","Món ăn gì vậy?","อาหารประเภทไหน?"],
   hot:["Spicy options","매운 메뉴","辛い料理あり","有辣菜","有辣菜","Épicé","Picante","Scharf","Pedas","Cay","เผ็ด"],
   mild:["Non-spicy options","맵지 않은 메뉴","辛くない料理あり","有不辣的菜","有不辣的菜","Plats non épicés","Sin picante","Nicht scharf","Tidak pedas","Không cay","ไม่เผ็ด"],
-  groupMeal:["Group dining","여럿이 함께","グループで","多人聚餐","多人聚餐","Repas de groupe","Cenas en grupo","Essen in der Gruppe","Makan bersama kelompok","Ăn uống theo nhóm","การรับประทานอาหารร่วมกันเป็นกลุ่ม"],
+  groupMeal:["Group dining","여럿이 함께","グループで","多人聚餐","多人聚餐","Repas de groupe","Comidas en grupo","Essen in der Gruppe","Makan bersama kelompok","Ăn uống theo nhóm","การรับประทานอาหารร่วมกันเป็นกลุ่ม"],
   drinks:["With alcohol","술과 함께","お酒と一緒に","小酌配餐","小酌配餐","Avec alcool","Con alcohol","Mit Alkohol","Dengan alkohol","Dùng kèm rượu bia","ทานคู่กับเครื่องดื่มแอลกอฮอล์"],
   light:["Light bite","가벼운 한 끼","軽めの食事","简餐","輕食","Repas léger","Comida ligera","Leichte Mahlzeit","Makanan ringan","Bữa nhẹ","ทานเบาๆ"],
   world:["Other cuisines","기타 세계음식","その他の各国料理","其他各国料理","其他各國料理","Autres cuisines","Otras cocinas","Andere Küchen","Masakan lainnya","Các nền ẩm thực khác","อาหารประเภทอื่นๆ"],
   west:["Western","양식","洋食","西餐","西餐","Occidental","Occidental","Western","Barat","Phương Tây","ทางทิศตะวันตก"],
   cn:["Chinese","중식","中華料理","中餐","中式","Chinois","Chino","chinesisch","Cina","Trung Quốc","ชาวจีน"],
   jp:["Japanese","일식","日本料理","日料","日式","japonais","japonés","japanisch","Jepang","Tiếng Nhật","ญี่ปุ่น"],
-  offal:["Raw beef, sundae & offal","육회·순대·내장","ユッケ・スンデ・ホルモン","生拌牛肉、血肠和内脏","生拌牛肉、血腸和內臟","Bœuf cru, sundae et abats","Carne cruda, helado y vísceras","Rohes Rindfleisch, Eisbecher und Innereien","Daging sapi mentah, es krim sundae & jeroan","Thịt bò sống, kem sundae và nội tạng","เนื้อวัวดิบ ไอศกรีมซันเด และเครื่องใน"],
+  offal:["Raw beef, blood sausage & offal","육회·순대·내장","ユッケ・スンデ・ホルモン","生拌牛肉、血肠和内脏","生拌牛肉、血腸和內臟","Bœuf cru, boudin coréen et abats","Ternera cruda, morcilla y vísceras","Rohes Rindfleisch, Blutwurst und Innereien","Daging sapi mentah, sosis darah & jeroan","Thịt bò sống, dồi và nội tạng","เนื้อวัวดิบ ไส้กรอกเลือด และเครื่องใน"],
   pork:["Jokbal & bossam","족발·보쌈","豚足・ポッサム","猪蹄和包肉","豬腳和包肉","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam"],
   chicken:["Chicken","치킨·닭요리","鶏料理","鸡肉料理","雞肉料理","Poulet","Pollo","Huhn","Ayam","Thịt gà","ไก่"],
   rice:["Rice & set meals","밥·정식","ご飯・定食","米饭和套餐","米飯和套餐","Riz et plats cuisinés","Arroz y menús del día","Reis und Menüs","Nasi & makanan set","Cơm và các suất ăn kèm","ข้าวและอาหารชุด"],
@@ -175,7 +175,7 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
   "덮밥":["Rice bowls","덮밥","丼物","盖饭","蓋飯","bols de riz","cuencos de arroz","Reisschüsseln","Mangkuk nasi","Cơm tô","ชามข้าว"],
   "오므라이스":["Omurice","오므라이스","オムライス","蛋包饭","蛋包飯","Omurice","Omurice","Omurice","Omurice","Cơm trứng Omurice","ข้าวโอมูริซ"],
   "정식·반상":["Set meals","정식·반상","定食","定食","定食","Repas avec accompagnements","Menús del día","Menüs","Paket makanan","Bữa ăn trọn gói","ชุดอาหาร"],
-  "브런치":["Brunch","브런치","ブランチ","早午餐","早午餐","Brunch","Desalmuerzo","Brunch","Sarapan siang","Bữa ăn sáng muộn","บรันช์"],
+  "브런치":["Brunch","브런치","ブランチ","早午餐","早午餐","Brunch","Brunch","Brunch","Sarapan siang","Bữa ăn sáng muộn","บรันช์"],
   "파에야":["Paella","파에야","パエリア","西班牙烩饭","西班牙燉飯","Paella","Paella","Paella","Paella","Paella","ปาเอลล่า"],
   "커리":["Curry","커리","カレー","咖喱","咖哩","Curry","Curry","Curry","Kari","Cà ri","แกง"],
   "국밥":["Gukbap","국밥","クッパ","汤饭","湯飯","Gukbap","Gukbap","Gukbap","Gukbap","Gukbap","Gukbap"],
@@ -205,7 +205,7 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
   "족발·보쌈":["Jokbal & bossam","족발·보쌈","豚足・ポッサム","猪蹄与包肉","豬腳與包肉","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam"],
   "수육":["Boiled meat","수육","ゆで肉","白切肉","白切肉","viande bouillie","Carne hervida","Gekochtes Fleisch","Daging rebus","Thịt luộc","เนื้อต้ม"],
   "곱창·대창":["Grilled or stewed intestines","곱창·대창","コプチャン・テチャン","小肠与大肠","小腸與大腸","Intestins grillés ou mijotés","Intestinos a la parrilla o guisados","Gegrillte oder geschmorte Innereien","Usus panggang atau rebus","Lòng nướng hoặc lòng hầm","ไส้ย่างหรือไส้ตุ๋น"],
-  "육회":["Yukhoe","육회","ユッケ","生拌牛肉","生拌牛肉","Yukhoe","Yukhoe","Yukhoe","Yukhoe","Yukhoe","Yukhoe"],
+  "육회":["Yukhoe platter","육회 단품","ユッケ単品","单点生拌牛肉","單點生拌牛肉","Tartare de bœuf à la carte","Ternera cruda a la carta","Rindertatar à la carte","Yukhoe à la carte","Bò sống trộn gọi riêng","ยุกฮเวแบบจานเดี่ยว"],
   "순대":["Blood sausage","순대","スンデ","米肠","米腸","boudin noir","Morcilla","Blutwurst","Sosis darah","xúc xích huyết","ไส้กรอกเลือด"],
   "생선 요리":["Fish dishes","생선 요리","魚料理","鱼类料理","魚類料理","Plats de poisson","Platos de pescado","Fischgerichte","Hidangan ikan","Các món cá","อาหารประเภทปลา"],
   "간장게장":["Soy-marinated crab","간장게장","カンジャンケジャン","酱油蟹","醬油蟹","Crabe cru mariné au soja","Cangrejo crudo en salsa de soja","Rohe Krabbe in Sojasauce","Kepiting mentah dalam kecap asin","Cua sống ngâm tương","ปูดองซีอิ๊ว"],
@@ -235,7 +235,7 @@ const mainMenus={
   "비빔밥": ["비비밀","능동미나리 신용산점","부촌육회"],
   "덮밥": ["진작다이닝 성수점","킹수제만두","만리지화 본점"],
   "오므라이스": ["을지다락"],
-  "정식·반상": ["오일제","회현식당","산촌 인사동","발우공양","만리지화 본점"],
+  "정식·반상": ["오일제","회현식당","산촌 인사동","발우공양","만리지화 본점","헤키"],
   "브런치": ["오모 브런치 바"],
   "파에야": ["레에스티우"],
   "커리": ["호라파","나마스테 동묘점","카레시 합정본점"],
@@ -294,7 +294,7 @@ const soloOnly={
   "명동교자 본점": ["칼국수·수제비"],
   "옥천옥": ["곰탕·설렁탕"],
   "어머니대성집": ["해장국"],
-  "부촌육회": ["비빔밥","육회"],
+  "부촌육회": ["비빔밥"],
   "사랑방칼국수": ["칼국수·수제비"],
   "을지면옥": ["냉면"],
   "진주회관": ["콩국수"]
@@ -342,7 +342,7 @@ const mildMenus={
   "철철복집": {"복지리·복매운탕":"복지리"},
   "오레노 라멘 본점": {"라멘":"토리빠이탄"},
   "교다이야": {"우동":"가케우동"},
-  "헤키": {"돈카츠":"히레카츠"},
+  "헤키": {"돈카츠":"히레카츠정식","정식·반상":"히레카츠정식"},
   "사루카메": {"라멘":"바지락 라멘"},
   "이츠야": {"돈카츠":"안심 돈카츠"},
   "우동 카덴 합정": {"우동":"자루우동"},
@@ -413,7 +413,61 @@ const spicyMenus={
   "진주회관": {"찌개·전골":"김치찌개"},
   "티엔미미 홍대점": {"만두·딤섬":"마라딤섬"}
 };
+// Keep vegetarian suggestions tied to orders, even at mixed-menu restaurants.
+const vegetarianMenus={
+  "나마스테 동묘점":{"커리":"팔락파니르 · 시금치와 치즈가 들어간 커리"},
+  "고사리 익스프레스 신당":{"비건 누들":"고사리 클래식 온면"},
+  "산촌 인사동":{"정식·반상":"사찰음식 정식"},
+  "발우공양":{"정식·반상":"사찰음식 코스"}
+};
 const dishHints={
+  "팔락파니르 · 시금치와 치즈가 들어간 커리": ["Palak paneer · Spinach and cheese curry","팔락파니르 · 시금치와 치즈가 들어간 커리","パラクパニール（ほうれん草とチーズのカレー）","菠菜奶酪咖喱（含乳制品）","菠菜起司咖哩（含乳製品）","Palak paneer · Curry aux épinards et au fromage","Palak paneer · Curry de espinacas y queso","Palak Paneer · Curry mit Spinat und Käse","Palak paneer · Kari bayam dan keju","Palak paneer · Cà ri rau bina và phô mai","ปาลักปานีร์ · แกงผักโขมใส่ชีส"],
+  "육회비빔밥": ["Raw beef bibimbap","육회비빔밥","ユッケビビンバ","生牛肉拌饭","生牛肉拌飯","Bibimbap au bœuf cru","Bibimbap de ternera cruda","Bibimbap mit rohem Rindfleisch","Bibimbap dengan daging sapi mentah","Cơm trộn thịt bò sống","ข้าวยำเนื้อดิบ"],
+  "히레카츠정식": ["Pork tenderloin cutlet set","히레카츠정식","ヒレカツ定食","炸猪里脊定食","炸豬菲力定食","Menu de filet de porc pané","Menú de solomillo de cerdo empanado","Paniertes Schweinefilet mit Beilagen","Paket katsu has dalam babi","Suất thăn heo chiên xù","ชุดทงคัตสึสันในหมู"],
+  "사찰음식 정식": ["Temple cuisine set meal","사찰음식 정식","精進料理の定食","寺院素食套餐","寺院素食套餐","Menu de cuisine des temples","Menú de cocina de templo","Buddhistisches Tempelmenü","Paket masakan kuil Buddha","Suất cơm chay nhà chùa","ชุดอาหารวัดพุทธ"],
+  "사찰음식 코스": ["Temple cuisine tasting menu","사찰음식 코스","精進料理のコース","寺院素食料理套餐","寺院素食料理套餐","Menu dégustation de cuisine des temples","Menú degustación de cocina de templo","Mehrgängiges Tempelmenü","Menu degustasi masakan kuil Buddha","Thực đơn nhiều món chay nhà chùa","คอร์สอาหารวัดพุทธ"],
+  "고사리 클래식 온면": ["Gosari Classic hot noodles","고사리 클래식 온면","コサリ・クラシック温麺","经典蕨菜热汤面","經典蕨菜熱湯麵","Nouilles chaudes Gosari Classic","Fideos calientes Gosari Classic","Warme Gosari-Classic-Nudeln","Mi kuah hangat Gosari Classic","Mì nóng Gosari Classic","บะหมี่ร้อนโกซารีคลาสสิก"],
+  "뼈삼겹살": ["Bone-in pork belly","뼈삼겹살","骨付きサムギョプサル","带骨五花肉","帶骨五花肉","Poitrine de porc avec os","Panceta con hueso","Schweinebauch mit Knochen","Samcan babi bertulang","Ba chỉ heo có xương","หมูสามชั้นติดกระดูก"],
+  "통목살": ["Thick-cut pork collar","통목살","厚切り豚肩ロース","厚切猪颈肉","厚切豬梅花肉","Échine de porc épaisse","Cuello de cerdo de corte grueso","Dick geschnittener Schweinenacken","Daging leher babi potong tebal","Nạc vai heo cắt dày","สันคอหมูหั่นหนา"],
+  "숙성 옥목살": ["Aged pork collar (Ok Moksal)","숙성 옥목살","熟成豚肩ロース","熟成猪颈肉","熟成豬梅花肉","Échine de porc maturée","Cuello de cerdo madurado","Gereifter Schweinenacken","Daging leher babi yang dilayukan","Nạc vai heo ủ chín","สันคอหมูบ่ม"],
+  "트러플 크림 뇨끼": ["Truffle cream gnocchi","트러플 크림 뇨끼","トリュフクリームニョッキ","松露奶油意式团子","松露奶油義式麵疙瘩","Gnocchis à la crème de truffe","Ñoquis con crema de trufa","Gnocchi in Trüffelrahm","Gnocchi krim truffle","Gnocchi sốt kem nấm truffle","ญ็อกกีครีมทรัฟเฟิล"],
+  "불고기": ["Bulgogi","불고기","プルコギ","韩式烤牛肉","韓式烤牛肉","Bulgogi de bœuf","Bulgogi de ternera","Rindfleisch-Bulgogi","Bulgogi sapi","Bulgogi bò","พุลโกกิเนื้อ"],
+  "만두": ["Mandu dumplings","만두","マンドゥ","韩式饺子","韓式餃子","Raviolis coréens","Empanadillas coreanas","Koreanische Teigtaschen","Pangsit Korea","Bánh xếp Hàn Quốc","เกี๊ยวเกาหลี"],
+  "본삼겹": ["Bone-in pork belly (Bon Samgyeop)","본삼겹","骨付きサムギョプサル","带骨五花肉","帶骨五花肉","Poitrine de porc avec os","Panceta con hueso","Schweinebauch mit Knochen","Samcan babi bertulang","Ba chỉ heo có xương","หมูสามชั้นติดกระดูก"],
+  "들깨 미역국": ["Seaweed soup with perilla seeds","들깨 미역국","エゴマ入りわかめスープ","紫苏籽海带汤","紫蘇籽海帶湯","Soupe d’algues aux graines de périlla","Sopa de algas con semillas de perilla","Algensuppe mit Perillasamen","Sup rumput laut dengan biji perila","Canh rong biển hạt tía tô","ซุปสาหร่ายใส่เมล็ดงาขี้ม้อน"],
+  "미나리 곰탕": ["Beef soup with water dropwort","미나리 곰탕","セリ入り牛肉スープ","水芹牛肉汤","水芹牛肉湯","Soupe de bœuf au minari","Sopa de ternera con minari","Rindfleischsuppe mit Minari","Sup sapi dengan minari","Canh bò rau cần","ซุปเนื้อใส่ผักมินาริ"],
+  "미나리 육회": ["Raw beef with water dropwort","미나리 육회","セリのユッケ","水芹拌生牛肉","水芹拌生牛肉","Tartare de bœuf au minari","Ternera cruda con minari","Rindertatar mit Minari","Daging sapi mentah dengan minari","Thịt bò sống trộn rau cần","เนื้อดิบคลุกผักมินาริ"],
+  "돼지국밥": ["Pork soup with rice","돼지국밥","豚肉クッパ","猪肉汤饭","豬肉湯飯","Soupe de porc au riz","Sopa de cerdo con arroz","Schweinefleischsuppe mit Reis","Sup babi dengan nasi","Canh thịt heo ăn với cơm","ซุปหมูกับข้าว"],
+  "티본스테이크": ["T-bone steak","티본스테이크","Tボーンステーキ","丁骨牛排","丁骨牛排","Steak T-bone","Chuletón T-bone","T-Bone-Steak","Steik T-bone","Bít tết chữ T","สเต๊กทีโบน"],
+  "설렁탕": ["Seolleongtang · Beef bone soup","설렁탕","ソルロンタン","雪浓汤","雪濃湯","Seolleongtang · Bouillon d’os de bœuf","Seolleongtang · Sopa de huesos de res","Seolleongtang · Rinderknochenbrühe","Seolleongtang · Sup tulang sapi","Seolleongtang · Canh xương bò","ซอลลองทัง · ซุปกระดูกวัว"],
+  "순면": ["Buckwheat noodles (Sunmyeon)","순면","純そば冷麺","纯荞麦冷面","純蕎麥冷麵","Nouilles froides de sarrasin","Fideos fríos de trigo sarraceno","Kalte Buchweizennudeln","Mi soba dingin","Mì kiều mạch lạnh","บะหมี่บักวีตเย็น"],
+  "한우곰탕": ["Hanwoo beef soup","한우곰탕","韓牛コムタン","韩牛牛肉汤","韓牛牛肉湯","Soupe de bœuf Hanwoo","Sopa de ternera Hanwoo","Hanwoo-Rindfleischsuppe","Sup sapi Hanwoo","Canh bò Hanwoo","ซุปเนื้อฮันอู"],
+  "코쿠미 목살": ["Kokumi pork collar","코쿠미 목살","コクミ豚肩ロース","Kokumi 猪颈肉","Kokumi 豬梅花肉","Échine de porc Kokumi","Cuello de cerdo Kokumi","Kokumi-Schweinenacken","Daging leher babi Kokumi","Nạc vai heo Kokumi","สันคอหมูโคคูมิ"],
+  "자루우동": ["Cold udon with dipping sauce","자루우동","ざるうどん","冷乌冬蘸面","冷烏龍沾麵","Udon froids avec sauce à part","Udon frío con salsa aparte","Kalte Udon mit Dip","Udon dingin dengan saus celup","Udon lạnh chấm sốt","อุด้งเย็นจิ้มซอส"],
+  "곰탕": ["Beef gomtang","곰탕","牛肉コムタン","牛肉汤","牛肉湯","Soupe de bœuf","Sopa de ternera","Rindfleischsuppe","Sup sapi","Canh bò","ซุปเนื้อวัว"],
+  "돼지곰탕": ["Pork gomtang","돼지곰탕","豚肉コムタン","猪肉清汤","豬肉清湯","Bouillon de porc","Caldo de cerdo","Schweinefleischbrühe","Sup bening babi","Canh thịt heo","ซุปหมูน้ำใส"],
+  "크림 파스타": ["Cream pasta","크림 파스타","クリームパスタ","奶油意面","奶油義大利麵","Pâtes à la crème","Pasta con crema","Pasta mit Sahnesauce","Pasta krim","Mì Ý sốt kem","พาสต้าครีม"],
+  "돔베고기": ["Jeju-style boiled pork","돔베고기","済州式ゆで豚","济州白切猪肉","濟州白切豬肉","Porc bouilli façon Jeju","Cerdo cocido al estilo de Jeju","Gekochtes Schweinefleisch nach Jeju-Art","Babi rebus khas Jeju","Thịt heo luộc kiểu Jeju","หมูต้มแบบเชจู"],
+  "막창순대": ["Makchang sundae · Stuffed pork intestine","막창순대","マクチャンスンデ（豚の腸詰め）","韩式猪肠血肠","韓式豬腸血腸","Boudin coréen de porc","Morcilla coreana de cerdo","Koreanische Blutwurst im Schweinedarm","Sundae usus babi","Dồi heo kiểu Hàn","ไส้กรอกเลือดหมูเกาหลี"],
+  "삼겹살": ["Pork belly","삼겹살","サムギョプサル","五花肉","五花肉","Poitrine de porc","Panceta de cerdo","Schweinebauch","Samcan babi","Ba chỉ heo","หมูสามชั้น"],
+  "관자 버터 파스타": ["Scallop and butter pasta","관자 버터 파스타","ホタテのバターパスタ","黄油扇贝意面","奶油干貝義大利麵","Pâtes aux noix de Saint-Jacques et au beurre","Pasta con vieiras y mantequilla","Pasta mit Jakobsmuscheln und Butter","Pasta mentega dengan kerang simping","Mì Ý sò điệp sốt bơ","พาสต้าหอยเชลล์ผัดเนย"],
+  "제육": ["Sliced boiled pork","제육","ゆで豚の薄切り","白切猪肉","白切豬肉","Tranches de porc bouilli","Cerdo cocido en lonchas","Gekochtes Schweinefleisch in Scheiben","Irisan babi rebus","Thịt heo luộc thái lát","หมูต้มหั่นชิ้น"],
+  "평양식 만두": ["Pyongyang-style dumplings","평양식 만두","平壌式マンドゥ","平壤式饺子","平壤式餃子","Raviolis de Pyongyang","Empanadillas de Pionyang","Teigtaschen nach Pjöngjanger Art","Pangsit khas Pyongyang","Bánh xếp kiểu Bình Nhưỡng","เกี๊ยวแบบเปียงยาง"],
+  "녹두빈대떡": ["Mung bean pancake","녹두빈대떡","緑豆チヂミ","绿豆煎饼","綠豆煎餅","Galette de haricot mungo","Tortita de judía mungo","Mungbohnenpfannkuchen","Panekuk kacang hijau","Bánh đậu xanh áp chảo","แพนเค้กถั่วเขียว"],
+  "잠봉뵈르 파스타": ["Ham and butter pasta","잠봉뵈르 파스타","ハムとバターのパスタ","黄油火腿意面","奶油火腿義大利麵","Pâtes jambon-beurre","Pasta con jamón y mantequilla","Pasta mit Schinken und Butter","Pasta ham dan mentega","Mì Ý giăm bông và bơ","พาสต้าแฮมเนย"],
+  "모둠순대": ["Assorted Korean blood sausage","모둠순대","スンデ盛り合わせ","韩式血肠拼盘","韓式血腸拼盤","Assortiment de boudins coréens","Surtido de morcillas coreanas","Koreanische Blutwurstplatte","Aneka sosis darah Korea","Dồi Hàn Quốc thập cẩm","ไส้กรอกเลือดเกาหลีรวม"],
+  "수제 햄": ["House-made ham","수제 햄","自家製ハム","自制火腿","自製火腿","Jambon maison","Jamón casero","Hausgemachter Schinken","Ham buatan sendiri","Giăm bông nhà làm","แฮมทำเอง"],
+  "점심 생선정식": ["Lunch fish set","점심 생선정식","ランチの魚定食","午餐鱼定食","午餐魚定食","Menu de poisson du midi","Menú de pescado de mediodía","Fisch-Mittagsmenü","Paket makan siang ikan","Suất cá buổi trưa","ชุดปลามื้อกลางวัน"],
+  "참기름 육회": ["Raw beef with sesame oil","참기름 육회","ごま油のユッケ","香油拌生牛肉","麻油拌生牛肉","Tartare de bœuf à l’huile de sésame","Ternera cruda con aceite de sésamo","Rindertatar mit Sesamöl","Daging sapi mentah dengan minyak wijen","Thịt bò sống trộn dầu mè","เนื้อวัวดิบคลุกน้ำมันงา"],
+  "안심 스테이크": ["Tenderloin steak","안심 스테이크","ヒレステーキ","菲力牛排","菲力牛排","Filet de bœuf","Solomillo de ternera","Filetsteak","Steik tenderloin","Bít tết thăn nội","สเต๊กเนื้อสันใน"],
+  "다락 오므라이스": ["Darak omelet rice","다락 오므라이스","タラクオムライス","Darak 蛋包饭","Darak 蛋包飯","Riz à l’omelette Darak","Arroz con tortilla Darak","Darak-Omelettreis","Nasi omelet Darak","Cơm trứng cuộn Darak","ข้าวห่อไข่ดารัก"],
+  "수제 트러플 뇨끼": ["House-made truffle gnocchi","수제 트러플 뇨끼","自家製トリュフニョッキ","手工松露意式团子","手工松露義式麵疙瘩","Gnocchis maison à la truffe","Ñoquis caseros con trufa","Hausgemachte Trüffelgnocchi","Gnocchi truffle buatan sendiri","Gnocchi nấm truffle nhà làm","ญ็อกกีทรัฟเฟิลทำเอง"],
+  "샤퀴테리": ["Charcuterie","샤퀴테리","シャルキュトリー","法式熟肉拼盘","法式冷肉盤","Charcuterie","Charcutería","Charcuterie","Aneka daging olahan","Thịt nguội kiểu Pháp","โคลด์คัต"],
+  "치즈라볶이": ["Spicy rice cakes with ramen and cheese","치즈라볶이","チーズラポッキ","芝士辣炒年糕拉面","起司辣炒年糕拉麵","Rappokki au fromage","Rapokki con queso","Rabokki mit Käse","Rabokki keju","Bánh gạo cay với mì và phô mai","ราบกกีชีส"],
+  "김치떡볶이": ["Kimchi tteokbokki","김치떡볶이","キムチトッポッキ","泡菜炒年糕","泡菜炒年糕","Tteokbokki au kimchi","Tteokbokki con kimchi","Tteokbokki mit Kimchi","Tteokbokki kimchi","Bánh gạo xào kim chi","ต๊อกบกกีกิมจิ"],
+  "곱창전골": ["Intestine hot pot","곱창전골","ホルモン鍋","肥肠火锅","肥腸鍋","Potée aux intestins","Cazuela de intestinos","Darm-Eintopf","Sup usus dalam panci panas","Lẩu lòng","หม้อไฟไส้"],
+  "야채곱창": ["Stir-fried pork intestines and vegetables","야채곱창","豚ホルモンと野菜の炒め物","蔬菜炒猪肠","蔬菜炒豬腸","Intestins de porc sautés aux légumes","Intestinos de cerdo con verduras salteadas","Gebratener Schweinedarm mit Gemüse","Tumis usus babi dan sayuran","Lòng heo xào rau","ไส้หมูผัดผัก"],
+  "안심 돈카츠": ["Pork tenderloin cutlet","안심 돈카츠","ヒレカツ","炸猪里脊","炸豬菲力","Filet de porc pané","Solomillo de cerdo empanado","Paniertes Schweinefilet","Katsu has dalam babi","Thăn heo chiên xù","ทงคัตสึสันในหมู"],
   "복지리": ["Clear pufferfish soup","복지리","フグの澄ましスープ","清汤河豚","清湯河豚","Soupe claire de poisson-globe","sopa clara de pez globo","Klare Kugelfischsuppe","Sup ikan buntal bening","Súp cá nóc trong veo","ซุปปลาปักเป้าใส"],
   "토리빠이탄": ["Tori paitan","토리빠이탄","鶏白湯","鸡白汤拉面","雞白湯拉麵","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan","Tori paitan"],
   "백곰탕": ["White chicken soup","백곰탕","白い鶏コムタン","清汤鸡肉汤饭","清湯雞肉湯飯","Soupe blanche au poulet","Sopa blanca de pollo","Weiße Hühnersuppe","Sup ayam putih","Súp gà trắng","ซุปไก่ขาว"],
@@ -472,15 +526,22 @@ const dishHints={
   "저녁 삼겹살 · 매운 김치찌개가 함께 나와요": ["Dinner pork belly · Comes with spicy kimchi stew","저녁 삼겹살 · 매운 김치찌개가 함께 나와요","夕食のサムギョプサル（辛いキムチチゲ付き）","晚餐烤五花肉，配辣泡菜锅","晚餐烤五花肉，附辣泡菜鍋","Soir · Poitrine de porc avec ragoût de kimchi épicé","Cena · Panceta con guiso picante de kimchi","Abends · Schweinebauch mit scharfem Kimchi-Eintopf","Malam · Samgyeopsal dengan sup kimchi pedas","Bữa tối · Ba chỉ kèm canh kim chi cay","มื้อเย็น · หมูสามชั้นเสิร์ฟพร้อมแกงกิมจิเผ็ด"]
 };
 const mealKeys=["breakfast","lunch","dinner","late"];
-function mealAvailable(p,key){
+function mealAvailable(p,key,date=seoulDay()){
   const h=p.hours;
   const at=[540,720,1080,1320][mealKeys.indexOf(key)];
   const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
-  if(!h?.weekly)return guideFilterTags[key]?.includes(p.name);
-  return Object.entries(h.weekly).some(([day,slots])=>{
+  // Explicit holiday service takes precedence over a normal week.
+  // A last-order-only observation must not overwrite the regular schedule.
+  const override=h?.dateOverrides?.[date];
+  const dated=Array.isArray(override?.slots)&&override.verifiedField!=="lastOrder";
+  const orderOnly=override?.verifiedField==="lastOrder"&&override.lastOrder;
+  if(!dated&&!h?.weekly)return guideFilterTags[key]?.includes(p.name);
+  const periods=dated?[[date,override.slots]]:Object.entries(h.weekly);
+  return periods.some(([day,slots])=>{
     if(!Array.isArray(slots))return false;
     const spans=slots.flatMap(v=>v.split(/\s*\/\s*/));
-    const orders=(h.lastOrderByDay?.[day]||h.lastOrder||"").split(/\s*\/\s*/).filter(Boolean);
+    const order=dated?override.lastOrder:orderOnly||(h.lastOrderByDay?.[day]??h.lastOrder);
+    const orders=(order||"").split(/\s*\/\s*/).filter(Boolean);
     return spans.some((span,j)=>{
       const [start,stop]=span.split(/[–-]/).map(minutes);
       const end=stop<start?stop+1440:stop;
@@ -541,8 +602,9 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   const supportsAwards=mode=>["all","food","coffee","bakery","bar","picks","manager"].includes(mode);
   const fresh = (mode="all") => ({mode, tags:[]});
 
-  const tagged=(p,key)=>{
-    if(mealKeys.includes(key))return mealAvailable(p,key);
+  const tagged=(p,key,day)=>{
+    if(mealKeys.includes(key))return mealAvailable(p,key,day);
+    if(key==="veg")return !!vegetarianMenus[p.name];
     if(key==="mild")return !!mildMenus[p.name];
     if(key==="hot")return !!spicyMenus[p.name];
     if(key==="course"&&p.guideTags?.includes("courseOnly"))return true;
@@ -569,7 +631,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       local:local.length?local:tags.includes("allLocal")?dishKeys:[],
       choices:tags.filter(k=>menus.includes(k)),
       meal:tags.find(k=>mealKeys.includes(k)),
-      solo:tags.includes("solo"), group:tags.includes("groupMeal"), light:tags.includes("light"),
+      veg:tags.includes("veg"), solo:tags.includes("solo"), group:tags.includes("groupMeal"), light:tags.includes("light"),
       flavor:tags.includes("mild")?mildMenus:tags.includes("hot")?spicyMenus:null,
       winter:month<3||month>11
     };
@@ -580,6 +642,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       if(q.choices.length&&!q.choices.includes(k))return false;
       if(q.local.length&&!q.local.some(d=>localDishes[d].includes(name)&&localMenus[d].includes(k)))return false;
       if(q.flavor&&!q.flavor[name]?.[k])return false;
+      if(q.veg&&!vegetarianMenus[name]?.[k])return false;
       if(q.group&&k==="감자국")return false;
       if(q.solo&&!allowed(soloOnly,k))return false;
       if(q.light&&!allowed(lightOnly,k))return false;
@@ -590,13 +653,15 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   }
   function dishDescription(p,q){
     const picked=matchingMenus(p,q);
-    if(q.flavor){
+    if(q.flavor||q.veg){
       const dishes=picked.map(k=>{
-        const dish=q.flavor[p.name][k];
+        const dish=(q.flavor||vegetarianMenus)[p.name][k];
         return lang===1?dish:dishHints[dish]?.[lang]||label(k);
       });
       return [...new Set(dishes)].join(" · ");
     }
+    if(p.name==="부촌육회"&&(q.solo||picked.length===1&&picked[0]==="비빔밥"))return dishHints["육회비빔밥"][lang];
+    if(p.name==="헤키"&&(q.solo||q.choices.length))return dishHints["히레카츠정식"][lang];
     if(q.choices.length||q.local.length||q.solo||q.light||menuService[p.name]&&q.meal||p.name==="진주회관"&&q.winter){
       return picked.map(label).join(" · ");
     }
@@ -619,10 +684,10 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       if(mode!=="food"&&mode!=="all")return p.category===mode;
       if(p.category!=="food")return false;
       if(styles.length&&!styles.some(k=>tagged(p,k)))return false;
-      if(!required.every(k=>tagged(p,k)))return false;
-      if(!q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.meal&&!q.group)return true;
+      if(!required.every(k=>tagged(p,k,day)))return false;
+      if(!q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.meal&&!q.group&&!q.veg)return true;
       // Uncatalogued restaurants remain discoverable by opening hours.
-      if(!menusByPlace.has(p.name))return !q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light;
+      if(!menusByPlace.has(p.name))return !q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.veg;
       return matchingMenus(p,q).length>0;
     });
   }
