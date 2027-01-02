@@ -24,7 +24,8 @@ const guideFilterTags = {
   "reserve": [],
   "course": ["맷돌","홍연"],
   "coffee": ["태극당","심세정 신당","갗bar","오모 브런치 바","SOJI BREAD&COFFEE","힐즈앤유로파"],
-  "drip": ["엔드롱","헤베커피","로우키 성수점","폰트 용산점","언페이지"],
+  // Branches explicitly offering specialty coffee, hand drip or filter coffee.
+  "drip": ["피어커피 광희문","피어커피","프릳츠 장충점","프릳츠 원서점","로우키 헤이그라운드점","테라로사 청계광장점","피어커피 스타필드애비뉴 그랑서울점","하우스오브 비닐","결","엔드롱","헤베커피","로우키 성수점","폰트 용산점","언페이지"],
   "bbq": ["꿉당 성수점","은주정","신솔돈","육전식당 신설동본점","동신곱창 신설동본점","미옥숯불구이","오팔식당 신설역점","달맞이광장바베큐 본점","금돼지식당","우육미"],
   "noodles": ["서령 본점","깡통만두","오레노 라멘 본점","교다이야","진주회관","재벌국수","육전제면소","필동면옥","우래옥","명동교자 본점","삼청동수제비","고사리 익스프레스 신당","정면","큰손분식당"],
   "street": ["유자유김치떡볶이 본점","나그네파전","마복림할머니집","원조순희네빈대떡","큰손분식당","고른햇살","이공김밥 안암본점"],
@@ -73,7 +74,7 @@ const guideLabels = {
   gopchang:["Gopchang (intestines)","곱창","コプチャン","韩式肥肠","韓式肥腸","Gopchang (intestins)","Gopchang (intestinos)","Gopchang (Darm)","Gopchang (usus)","Gopchang (ruột)","กอปชาง (ลำไส้)"],
   daechang:["Grilled tripe & large intestine","특양·대창","ミノ・大腸焼き","烤牛肚和牛大肠","烤牛肚和牛大腸","Tripes et gros intestins grillés","Tripas y intestino grueso a la parrilla","Gegrillte Kutteln und Dickdarm","Babat dan usus besar panggang","Lòng bò và ruột già nướng","เครื่องในย่างและไส้ใหญ่"],
   seonji:["Ox blood soup","선지해장국","牛の血入りスープ","牛血醒酒汤","牛血醒酒湯","soupe au sang de bœuf","sopa de sangre de buey","Ochsenblutsuppe","Sup darah sapi","Súp tiết bò","ซุปเลือดวัว"],
-  meongge:["Sea squirt rice","멍게밥","ホヤご飯","海鞘饭","海鞘飯","riz aux ascidies","Arroz con ascidias","Seescheidenreis","Nasi ascidian","Cơm hải sâm","ข้าวจากเพรียงทะเล"],
+  meongge:["Sea squirt rice","멍게밥","ホヤご飯","海鞘饭","海鞘飯","Riz aux ascidies","Arroz con ascidias","Seescheidenreis","Nasi askidia (멍게밥)","Cơm hải tiêu (멍게밥)","ข้าวเพรียงหัวหอม (멍게밥)"],
   jjukkumi:["Spicy webfoot octopus","주꾸미볶음","イイダコ炒め","辣炒小章鱼","辣炒小章魚","Petits poulpes épicés","Pulpitos picantes","Scharfer Baby-Oktopus","Gurita kecil pedas","Bạch tuộc nhỏ xào cay","ปลาหมึกสายผัดเผ็ด"],
   bok:["Pufferfish soup","복어탕","ふぐ鍋","河豚汤","河豚湯","soupe de poisson-globe","Sopa de pez globo","Kugelfischsuppe","Sup ikan buntal","Súp cá nóc","ซุปปลาปักเป้า"],
   bugeo:["Dried pollock soup","북어해장국","干しスケトウダラのスープ","干明太鱼汤","乾明太魚湯","soupe de lieu noir séché","Sopa de abadejo seco","Getrocknete Seelachssuppe","Sup ikan pollock kering","Súp cá minh thái khô","ซุปปลาพอลล็อคแห้ง"],
@@ -85,10 +86,10 @@ const guideLabels = {
   features:["Highlights","식당 특징","お店の特徴","餐厅特色","餐廳特色","Points forts","Reflejos","Highlights","Highlight","Điểm nổi bật","จุดเด่น"],
   occasion:["What kind of meal?","어떤 식사를 원하세요?","どんな食事にしますか？","想怎么吃？","想怎麼吃？","Quel genre de repas ?","¿Qué tipo de comida?","Welche Art von Mahlzeit?","Makanan jenis apa?","Món ăn gì vậy?","อาหารประเภทไหน?"],
   hot:["Spicy options","매운 메뉴","辛い料理あり","有辣菜","有辣菜","Épicé","Picante","Scharf","Pedas","Cay","เผ็ด"],
-  mild:["Mild options","맵지 않은 메뉴","辛くない料理あり","有不辣的菜","有不辣的菜","Peu épicé","Poco picante","Mild","Tidak terlalu pedas","Ít cay","เผ็ดน้อย"],
+  mild:["Non-spicy options","맵지 않은 메뉴","辛くない料理あり","有不辣的菜","有不辣的菜","Plats non épicés","Sin picante","Nicht scharf","Tidak pedas","Không cay","ไม่เผ็ด"],
   groupMeal:["Group dining","여럿이 함께","グループで","多人聚餐","多人聚餐","Repas de groupe","Cenas en grupo","Essen in der Gruppe","Makan bersama kelompok","Ăn uống theo nhóm","การรับประทานอาหารร่วมกันเป็นกลุ่ม"],
-  drinks:["With drinks","술과 함께","お酒と一緒に","小酌配餐","小酌配餐","Avec des boissons","Con bebidas","Mit Getränken","Dengan minuman","Kèm đồ uống","พร้อมเครื่องดื่ม"],
-  light:["Light bite","가벼운 한 끼","軽めの食事","简餐","輕食","bouchée légère","Picadura ligera","Leichter Biss","Gigitan ringan","Đồ ăn nhẹ","ทานเบาๆ"],
+  drinks:["With alcohol","술과 함께","お酒と一緒に","小酌配餐","小酌配餐","Avec alcool","Con alcohol","Mit Alkohol","Dengan alkohol","Dùng kèm rượu bia","ทานคู่กับเครื่องดื่มแอลกอฮอล์"],
+  light:["Light bite","가벼운 한 끼","軽めの食事","简餐","輕食","Repas léger","Comida ligera","Leichte Mahlzeit","Makanan ringan","Bữa nhẹ","ทานเบาๆ"],
   world:["Other cuisines","기타 세계음식","その他の各国料理","其他各国料理","其他各國料理","Autres cuisines","Otras cocinas","Andere Küchen","Masakan lainnya","Các nền ẩm thực khác","อาหารประเภทอื่นๆ"],
   west:["Western","양식","洋食","西餐","西餐","Occidental","Occidental","Western","Barat","Phương Tây","ทางทิศตะวันตก"],
   cn:["Chinese","중식","中華料理","中餐","中式","Chinois","Chino","chinesisch","Cina","Trung Quốc","ชาวจีน"],
@@ -114,12 +115,12 @@ const guideLabels = {
   alcohol:["Alcohol conditions","주류 주문 조건","酒類の注文条件","酒类要求","酒類要求","Conditions pour l’alcool","Condiciones sobre alcohol","Alkoholregeln","Ketentuan alkohol","Quy định về đồ uống có cồn","เงื่อนไขเครื่องดื่มแอลกอฮอล์"],
   beverage:["Drink conditions","음료 주문 조건","ドリンク注文条件","饮品要求","飲品要求","Conditions sur les boissons","Condiciones de bebidas","Getränkeregeln","Ketentuan minuman","Quy định về đồ uống","เงื่อนไขเครื่องดื่ม"],
   reserve:["Booking advised","예약 권장","予約推奨","建议预约","建議預約","Réservation conseillée","Se recomienda reservar","Reservierung empfohlen","Disarankan reservasi","Nên đặt trước","แนะนำให้จอง"],
-  course:["Set courses","코스 요리","コース料理","套餐料理","套餐料理","Menus fixes","Menús cerrados","Feste Menüs","Menu paket","Thực đơn theo suất","อาหารแบบคอร์ส"],
+  course:["Set courses","코스 요리","コース料理","套餐料理","套餐料理","Menus dégustation","Menús cerrados","Feste Menüs","Menu paket","Thực đơn theo suất","อาหารแบบคอร์ส"],
   picks:["Picks","엄선","厳選","精选","精選","Sélection","Selección","Tipps","Pilihan","Gợi ý","แนะนำ"],
   filter:["Filter","필터","絞り込み","筛选","篩選","Filtres","Filtros","Filter","Filter","Bộ lọc","ตัวกรอง"],
   category:["Category","카테고리","カテゴリー","类别","類別","Catégorie","Categoría","Kategorie","Kategori","Loại","หมวดหมู่"],
   bakery:["Bakery","빵집","ベーカリー","面包店","麵包店","Boulangerie","Panadería","Bäckerei","Toko roti","Tiệm bánh","เบเกอรี่"],
-  bar:["Bar","바","バー","酒吧","酒吧","Bar","Bar","Bar","Batang","Thanh","บาร์"],
+  bar:["Bar","바","バー","酒吧","酒吧","Bar","Bar","Bar","Bar","Quán bar","บาร์"],
   shop:["Shopping","쇼핑","買い物","购物","購物","Achats","Compras","Einkaufen","Belanja","Mua sắm","ช้อปปิ้ง"],
   spot:["Explore","관광·산책","観光・散策","景点与散步","景點與散步","Explorer","Explorar","Erkunden","Mengeksplorasi","Khám phá","สำรวจ"],
   experience:["Experiences","체험","体験","体验","體驗","Expériences","Experiencias","Erfahrungen","Pengalaman","Trải nghiệm","ประสบการณ์"],
@@ -173,14 +174,15 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
   "비빔밥":["Bibimbap","비빔밥","ビビンバ","韩式拌饭","韓式拌飯","Bibimbap","Bibimbap","Bibimbap","Bibimbap","Bibimbap","Bibimbap"],
   "덮밥":["Rice bowls","덮밥","丼物","盖饭","蓋飯","bols de riz","cuencos de arroz","Reisschüsseln","Mangkuk nasi","Cơm tô","ชามข้าว"],
   "오므라이스":["Omurice","오므라이스","オムライス","蛋包饭","蛋包飯","Omurice","Omurice","Omurice","Omurice","Cơm trứng Omurice","ข้าวโอมูริซ"],
-  "정식·반상":["Set meals","정식·반상","定食","定食","定食","Menus fixes","Menús del día","Menüs","Paket makanan","Bữa ăn trọn gói","ชุดอาหาร"],
+  "정식·반상":["Set meals","정식·반상","定食","定食","定食","Repas avec accompagnements","Menús del día","Menüs","Paket makanan","Bữa ăn trọn gói","ชุดอาหาร"],
   "브런치":["Brunch","브런치","ブランチ","早午餐","早午餐","Brunch","Desalmuerzo","Brunch","Sarapan siang","Bữa ăn sáng muộn","บรันช์"],
   "파에야":["Paella","파에야","パエリア","西班牙烩饭","西班牙燉飯","Paella","Paella","Paella","Paella","Paella","ปาเอลล่า"],
   "커리":["Curry","커리","カレー","咖喱","咖哩","Curry","Curry","Curry","Kari","Cà ri","แกง"],
   "국밥":["Gukbap","국밥","クッパ","汤饭","湯飯","Gukbap","Gukbap","Gukbap","Gukbap","Gukbap","Gukbap"],
   "곰탕·설렁탕":["Gomtang & seolleongtang","곰탕·설렁탕","コムタン・ソルロンタン","牛骨汤与雪浓汤","牛骨湯與雪濃湯","Gomtang & seolleongtang","Gomtang & seolleongtang","Gomtang & seolleongtang","Gomtang & seolleongtang","Gomtang & seolleongtang","Gomtang & seolleongtang"],
   "해장국":["Haejangguk","해장국","ヘジャンクク","醒酒汤","醒酒湯","Haejangguk","Haejangguk","Haejangguk","Haejangguk","Haejangguk","Haejangguk"],
-  "감자탕":["Pork backbone stew","감자탕","カムジャタン","猪骨汤","豬骨湯","Ragoût de colonne vertébrale de porc","Estofado de espinazo de cerdo","Schweinerückeneintopf","Sup tulang punggung babi","món hầm xương sống lợn","สตูว์กระดูกสันหลังหมู"],
+  "감자국":["Pork bone soup for one (감자국)","감자국 (1인용)","一人前の豚骨スープ（감자국）","单人猪骨汤（감자국）","單人豬骨湯（감자국）","Soupe de porc individuelle (감자국)","Sopa de huesos de cerdo individual (감자국)","Schweineknochensuppe für eine Person (감자국)","Sup tulang babi satu porsi (감자국)","Canh xương heo một người (감자국)","ซุปกระดูกหมูสำหรับหนึ่งคน (감자국)"],
+  "감자탕":["Gamjatang · pork backbone stew","감자탕","カムジャタン","猪骨汤","豬骨湯","Gamjatang · ragoût de porc","Gamjatang · guiso de espinazo de cerdo","Gamjatang · Schweineknocheneintopf","Gamjatang · sup tulang babi","Gamjatang · canh xương heo","คัมจาทัง · ซุปกระดูกหมู"],
   "미역국":["Seaweed soup","미역국","わかめスープ","海带汤","海帶湯","soupe aux algues","sopa de algas","Seetangsuppe","Sup rumput laut","Súp rong biển","ซุปสาหร่าย"],
   "찌개·전골":["Stews & hot pots","찌개·전골","チゲ・鍋","炖汤与火锅","燉湯與鍋物","Ragoûts et fondues","Guisos y ollas calientes","Eintöpfe & Feuertöpfe","Semur & hot pot","Món hầm và lẩu","สตูและหม้อไฟ"],
   "복지리·복매운탕":["Pufferfish soup","복지리·복매운탕","フグ鍋","河豚汤","河豚湯","soupe de poisson-globe","Sopa de pez globo","Kugelfischsuppe","Sup ikan buntal","Súp cá nóc","ซุปปลาปักเป้า"],
@@ -199,7 +201,7 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
   "바비큐":["BBQ","바비큐","バーベキュー","烧烤","燒烤","barbecue","Barbacoa","BBQ","BBQ","BBQ","บาร์บีคิว"],
   "스테이크":["Steak","스테이크","ステーキ","牛排","牛排","Steak","Bife","Steak","Steak","Bít tết","สเต็ก"],
   "돈카츠":["Tonkatsu","돈카츠","とんかつ","炸猪排","炸豬排","Tonkatsu","Tonkatsu","Tonkatsu","Tonkatsu","Tonkatsu","Tonkatsu"],
-  "닭요리·백숙":["Chicken & baeksuk","닭요리·백숙","鶏料理・ペクスク","鸡肉与白煮鸡","雞肉與白煮雞","Poulet et baeksuk","Pollo y baeksuk","Hühnchen & Baeksuk","Ayam & baeksuk","Gà và bánh mì Baeksuk","ไก่และแบ็กซุก"],
+  "닭요리·백숙":["Chicken & baeksuk","닭요리·백숙","鶏料理・ペクスク","鸡肉与白煮鸡","雞肉與白煮雞","Poulet et baeksuk","Pollo y baeksuk","Hühnchen & Baeksuk","Ayam & baeksuk","Món gà và gà luộc kiểu Hàn (baeksuk)","ไก่และแบ็กซุก"],
   "족발·보쌈":["Jokbal & bossam","족발·보쌈","豚足・ポッサム","猪蹄与包肉","豬腳與包肉","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam","Jokbal & bossam"],
   "수육":["Boiled meat","수육","ゆで肉","白切肉","白切肉","viande bouillie","Carne hervida","Gekochtes Fleisch","Daging rebus","Thịt luộc","เนื้อต้ม"],
   "곱창·대창":["Grilled or stewed intestines","곱창·대창","コプチャン・テチャン","小肠与大肠","小腸與大腸","Intestins grillés ou mijotés","Intestinos a la parrilla o guisados","Gegrillte oder geschmorte Innereien","Usus panggang atau rebus","Lòng nướng hoặc lòng hầm","ไส้ย่างหรือไส้ตุ๋น"],
@@ -223,7 +225,7 @@ Object.assign(guideLabels,{"occasion":["Dining plans","식사 상황","食事シ
 guideLabels["멍게밥"]=guideLabels.meongge;
 const foodGroups=[
   ["밥·한 상",["비빔밥","덮밥","멍게밥","오므라이스","정식·반상","브런치","파에야","커리"]],
-  ["국물·전골",["국밥","곰탕·설렁탕","해장국","감자탕","미역국","찌개·전골","복지리·복매운탕"]],
+  ["국물·전골",["국밥","곰탕·설렁탕","해장국","감자국","감자탕","미역국","찌개·전골","복지리·복매운탕"]],
   ["면·파스타",["파스타","뇨끼","라멘","우동","쌀국수","냉면","막국수","콩국수","고기국수","칼국수·수제비","비건 누들"]],
   ["고기·해산물",["고기구이","바비큐","스테이크","돈카츠","닭요리·백숙","족발·보쌈","수육","곱창·대창","육회","순대","생선 요리","간장게장","주꾸미볶음","햄·샤퀴테리"]],
   ["분식·피자·타코",["김밥","떡볶이·라볶이","전·빈대떡","피자","타코·토르티야","후토마키"]],
@@ -240,6 +242,7 @@ const mainMenus={
   "국밥": ["안목 성수","안암","광화문국밥","호반"],
   "곰탕·설렁탕": ["능동미나리 신용산점","계월","옥천옥","애성회관","영춘옥","하동관 명동본점","옥동식 합정"],
   "해장국": ["어머니대성집","무교동 북어국집","청진옥"],
+  "감자국": ["소문난성수감자탕"],
   "감자탕": ["소문난성수감자탕","할매집"],
   "미역국": ["오일제"],
   "찌개·전골": ["오팔식당 신설역점","은주정","연해장","동신곱창 신설동본점","진주회관"],
@@ -283,6 +286,7 @@ const mainMenus={
   "멍게밥": ["충무집"]
 };
 const soloOnly={
+  "소문난성수감자탕": ["감자국"],
   "재벌국수": ["고기국수"],
   "육전제면소": ["막국수"],
   "안목 성수": ["국밥"],
@@ -474,6 +478,7 @@ function mealAvailable(p,key){
   const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
   if(!h?.weekly)return guideFilterTags[key]?.includes(p.name);
   return Object.entries(h.weekly).some(([day,slots])=>{
+    if(!Array.isArray(slots))return false;
     const spans=slots.flatMap(v=>v.split(/\s*\/\s*/));
     const orders=(h.lastOrderByDay?.[day]||h.lastOrder||"").split(/\s*\/\s*/).filter(Boolean);
     return spans.some((span,j)=>{
@@ -564,7 +569,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       local:local.length?local:tags.includes("allLocal")?dishKeys:[],
       choices:tags.filter(k=>menus.includes(k)),
       meal:tags.find(k=>mealKeys.includes(k)),
-      solo:tags.includes("solo"), light:tags.includes("light"),
+      solo:tags.includes("solo"), group:tags.includes("groupMeal"), light:tags.includes("light"),
       flavor:tags.includes("mild")?mildMenus:tags.includes("hot")?spicyMenus:null,
       winter:month<3||month>11
     };
@@ -575,6 +580,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       if(q.choices.length&&!q.choices.includes(k))return false;
       if(q.local.length&&!q.local.some(d=>localDishes[d].includes(name)&&localMenus[d].includes(k)))return false;
       if(q.flavor&&!q.flavor[name]?.[k])return false;
+      if(q.group&&k==="감자국")return false;
       if(q.solo&&!allowed(soloOnly,k))return false;
       if(q.light&&!allowed(lightOnly,k))return false;
       if(name==="진주회관"&&k==="콩국수"&&q.winter)return false;
@@ -614,7 +620,7 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
       if(p.category!=="food")return false;
       if(styles.length&&!styles.some(k=>tagged(p,k)))return false;
       if(!required.every(k=>tagged(p,k)))return false;
-      if(!q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.meal)return true;
+      if(!q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light&&!q.meal&&!q.group)return true;
       // Uncatalogued restaurants remain discoverable by opening hours.
       if(!menusByPlace.has(p.name))return !q.local.length&&!q.choices.length&&!q.flavor&&!q.solo&&!q.light;
       return matchingMenus(p,q).length>0;
@@ -806,7 +812,16 @@ function initGuideFilters({map, places, markers, locale, hasHotelPick, hotelPick
   });
   function refreshResults(){
     commit(active,true);
-    if(dialog.open)listing?showList(true):updateDraft();
+    if(!dialog.open)return;
+    if(listing){
+      listY=body.scrollTop;
+      showList(true);
+    }else if(draft.mode==="coffee"){
+      const scroll=body.scrollTop, key=document.activeElement?.dataset.key;
+      renderOptions();
+      if(key)body.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
+      body.scrollTop=scroll;
+    }else updateDraft();
   }
   onSeoulDayChange(refreshResults);
   nav.hidden=false;

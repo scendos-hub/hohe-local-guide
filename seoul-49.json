@@ -280,12 +280,13 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1763607050",
-      "checkedDate": "2026-12-25",
-      "verification": "preview",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
       "lastOrder": "14:30 / 20:00",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=JWjtDbGUUZVE",
       "closedDates": [
         "2027-01-01",
+        "2027-01-11",
         "2027-01-12",
         "2027-01-13"
       ],
@@ -1080,9 +1081,19 @@
           "11:00–21:00"
         ]
       },
-      "sourceUrl": "https://www.tabling.co.kr/place/6762812b66de5f0698ee0c1a",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/859857359",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrderByDay": {
+        "mon": "14:30 / 21:30",
+        "tue": "14:30 / 21:30",
+        "wed": "14:30 / 21:30",
+        "thu": "14:30 / 21:30",
+        "fri": "14:30 / 21:30",
+        "sat": "20:30",
+        "sun": "20:30"
+      },
+      "previousSourceUrl": "https://www.tabling.co.kr/place/6762812b66de5f0698ee0c1a"
     },
     "guideTags": [
       "soup",
@@ -1166,28 +1177,30 @@
       "timeZone": "Asia/Seoul",
       "weekly": {
         "mon": [
-          "08:30–17:00"
+          "08:30–19:00"
         ],
         "tue": [
-          "08:30–20:30"
+          "08:30–19:00"
         ],
         "wed": [
-          "08:30–20:30"
+          "08:30–19:00"
         ],
         "thu": [
-          "08:30–20:30"
+          "08:30–19:00"
         ],
         "fri": [
-          "08:30–20:30"
+          "08:30–19:00"
         ],
         "sat": [
-          "12:00–18:30"
+          "12:00–19:00"
         ],
         "sun": []
       },
-      "sourceUrl": "https://www.tabling.co.kr/place/677cd33066de5f06988b1d4f",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/1383354652",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "18:00",
+      "previousSourceUrl": "https://www.tabling.co.kr/place/677cd33066de5f06988b1d4f"
     },
     "guideTags": [
       "drip"
@@ -1371,14 +1384,15 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1827892445",
-      "checkedDate": "2026-12-25",
-      "verification": "conflicting-sources",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=rqNsoUF47yAh",
       "closedDates": [
-        "2027-01-01",
         "2026-12-29",
+        "2027-01-01",
         "2027-01-05",
-        "2027-01-10"
+        "2027-01-10",
+        "2027-01-19"
       ],
       "dateOverrides": {
         "2026-12-25": {
@@ -1790,9 +1804,10 @@
           "11:30–22:00"
         ]
       },
-      "sourceUrl": "https://www.diningcode.com/profile.php?rid=JtndD0NkYklt",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/11715378",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=JtndD0NkYklt"
     },
     "guideTags": [
       "rice",
@@ -1895,12 +1910,21 @@
         ],
         "sun": [
           "12:00–15:00",
-          "18:00–21:00"
+          "17:30–21:00"
         ]
       },
-      "sourceUrl": "https://www.tabling.co.kr/place/677ccb1c66de5f06987ca4c2",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/37741900",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "previousSourceUrl": "https://www.tabling.co.kr/place/677ccb1c66de5f06987ca4c2",
+      "lastOrderByDay": {
+        "tue": "14:00 / 20:00",
+        "wed": "14:00 / 20:00",
+        "thu": "14:00 / 20:00",
+        "fri": "14:00 / 20:00",
+        "sat": "14:00 / 20:00",
+        "sun": "14:00 / 19:30"
+      }
     },
     "guideTags": [
       "west",
@@ -2012,8 +2036,8 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1603381706",
-      "checkedDate": "2026-12-25",
-      "verification": "preview",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=OeJHObUCIw5i",
       "closedDates": [
         "2026-12-31"
@@ -2201,10 +2225,7 @@
       "timeZone": "Asia/Seoul",
       "weekly": {
         "mon": [],
-        "tue": [
-          "11:30–15:00",
-          "17:00–21:30"
-        ],
+        "tue": [],
         "wed": [
           "11:30–15:00",
           "17:00–21:30"
@@ -2226,10 +2247,11 @@
           "16:30–21:30"
         ]
       },
-      "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90%EC%A7%91/KOP002495",
-      "checkedDate": "2026-12-21",
-      "verification": "preview",
-      "lastOrder": "20:40"
+      "sourceUrl": "https://map.naver.com/p/entry/place/19877723",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "20:40",
+      "previousSourceUrl": "https://stage-kr.visitseoul.net/restaurants/%EB%8C%80%EC%9E%A5%EC%9E%A5%EC%9D%B4%ED%99%94%EB%8D%95%ED%94%BC%EC%9E%90%EC%A7%91/KOP002495"
     },
     "guideTags": [
       "west",
@@ -2335,7 +2357,7 @@
         "sun": []
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1707416833",
-      "checkedDate": "2026-12-25",
+      "checkedDate": "2027-01-02",
       "verification": "naver-place",
       "lastOrder": "14:30 / 20:30",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=FMGj8hDNbC1r"
@@ -2540,10 +2562,11 @@
           "12:00–23:00"
         ]
       },
-      "sourceUrl": "https://www.diningcode.com/profile.php?rid=K5UyV9PaPkWu",
-      "checkedDate": "2026-12-21",
-      "verification": "preview",
-      "lastOrder": "22:00"
+      "sourceUrl": "https://map.naver.com/p/entry/place/1134917697",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "22:00",
+      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=K5UyV9PaPkWu"
     },
     "guideTags": [
       "west",
@@ -2840,8 +2863,8 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1444910504",
-      "checkedDate": "2026-12-25",
-      "verification": "preview",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
       "lastOrder": "20:00",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=TB3jaKAVeYqk",
       "dateOverrides": {
@@ -3386,9 +3409,17 @@
           "13:00–21:00"
         ]
       },
-      "sourceUrl": "https://www.tabling.co.kr/place/677ccb2866de5f06987cbc64",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/38658995",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrderByDay": {
+        "wed": "21:20",
+        "thu": "21:20",
+        "fri": "21:20",
+        "sat": "22:20",
+        "sun": "20:20"
+      },
+      "previousSourceUrl": "https://www.tabling.co.kr/place/677ccb2866de5f06987cbc64"
     },
     "guideTags": [
       "dessert",
@@ -3620,10 +3651,14 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1277076141",
-      "checkedDate": "2026-12-25",
+      "checkedDate": "2027-01-02",
       "verification": "naver-place",
       "lastOrder": "13:30 / 21:00",
-      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=HvetIXPCcwsk"
+      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=HvetIXPCcwsk",
+      "closedDates": [
+        "2027-01-02",
+        "2027-01-03"
+      ]
     },
     "guideTags": [
       "west",
@@ -3835,10 +3870,14 @@
         ],
         "sun": []
       },
-      "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/%EB%B0%9C%EC%9A%B0-%EA%B3%B5%EC%96%91/KOP030871",
-      "checkedDate": "2026-12-21",
-      "verification": "preview",
-      "lastOrder": "19:10"
+      "sourceUrl": "https://map.naver.com/p/entry/place/13458088",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "19:10",
+      "closedDates": [
+        "2027-01-02"
+      ],
+      "previousSourceUrl": "https://stage-kr.visitseoul.net/restaurants/%EB%B0%9C%EC%9A%B0-%EA%B3%B5%EC%96%91/KOP030871"
     },
     "guideTags": [
       "rice",
@@ -3929,7 +3968,9 @@
         "tue": [
           "12:00–22:00"
         ],
-        "wed": [],
+        "wed": [
+          "12:00–22:00"
+        ],
         "thu": [
           "12:00–22:00"
         ],
@@ -3943,9 +3984,24 @@
           "12:00–22:00"
         ]
       },
-      "sourceUrl": "https://www.tabling.co.kr/place/677cc73466de5f069874422a",
-      "checkedDate": "2026-12-21",
-      "verification": "preview"
+      "sourceUrl": "https://map.naver.com/p/entry/place/19866326",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "21:00",
+      "previousSourceUrl": "https://www.tabling.co.kr/place/677cc73466de5f069874422a",
+      "specialHoursNotes": {
+        "ko": "카페 좌석은 21:30까지 이용할 수 있어요.",
+        "en": "Café seating is available until 21:30.",
+        "ja": "カフェの席は21:30まで利用できます。",
+        "zhHans": "咖啡厅座位可使用至21:30。",
+        "zhHant": "咖啡廳座位可使用至21:30。",
+        "fr": "Places assises au café jusqu’à 21 h 30.",
+        "es": "Las mesas de la cafetería se pueden usar hasta las 21:30.",
+        "de": "Sitzplätze im Café bis 21:30 Uhr.",
+        "id": "Tempat duduk kafe tersedia hingga pukul 21.30.",
+        "vi": "Có thể ngồi tại quán đến 21:30.",
+        "th": "ใช้ที่นั่งของคาเฟ่ได้ถึง 21:30 น."
+      }
     },
     "guideTags": [
       "dessert"
@@ -4023,18 +4079,18 @@
           "17:00–21:00"
         ],
         "sat": [
-          "12:00–15:30",
+          "11:30–15:30",
           "17:00–21:00"
         ],
         "sun": [
-          "12:00–15:30",
+          "11:30–15:30",
           "17:00–21:00"
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1750900108",
-      "checkedDate": "2026-12-25",
+      "checkedDate": "2027-01-02",
       "verification": "naver-place",
-      "lastOrder": "20:20",
+      "lastOrder": "20:30",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=ZPVf48tiL6iU",
       "closedDates": [
         "2027-01-01"
@@ -4159,7 +4215,7 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/36202928",
-      "checkedDate": "2026-12-25",
+      "checkedDate": "2027-01-02",
       "verification": "naver-place",
       "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jin-jin",
       "lastOrderByDay": {
@@ -4273,10 +4329,11 @@
           "17:00–21:00"
         ]
       },
-      "sourceUrl": "https://www.diningcode.com/profile.php?rid=Nz9QLMri9Pfn",
-      "checkedDate": "2026-12-21",
-      "verification": "preview",
-      "lastOrder": "13:30 / 20:00"
+      "sourceUrl": "https://map.naver.com/p/entry/place/1477750254",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
+      "lastOrder": "13:30 / 20:00",
+      "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=Nz9QLMri9Pfn"
     },
     "guideTags": [
       "cn",
@@ -4385,7 +4442,7 @@
         ]
       },
       "sourceUrl": "https://naver.me/585agUSR",
-      "checkedDate": "2026-12-25",
+      "checkedDate": "2027-01-02",
       "verification": "naver-place",
       "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=CCvIsRI4ej4J",
       "closedDates": [
@@ -4740,8 +4797,8 @@
         ]
       },
       "sourceUrl": "https://map.naver.com/p/entry/place/1940095324",
-      "checkedDate": "2026-12-25",
-      "verification": "conflicting-sources",
+      "checkedDate": "2027-01-02",
+      "verification": "naver-place",
       "previousSourceUrl": "https://www.tabling.co.kr/place/677ccb0d66de5f06987c8b41",
       "dateOverrides": {
         "2026-12-25": {
@@ -4759,6 +4816,13 @@
         "fri": "00:30 (+1)",
         "sat": "00:30 (+1)",
         "sun": "23:30"
+      },
+      "monthlyClosed": {
+        "weekday": "mon",
+        "weeks": [
+          2,
+          4
+        ]
       }
     },
     "guideTags": [

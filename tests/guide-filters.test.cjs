@@ -99,3 +99,26 @@ test("All singles and pairs return unique rows with matching dishes",()=>{
     }
   }
 });
+
+test("Individual soup and shared stew remain distinct in every language",()=>{
+  for(const locale of ["ko","en","ja","zhHans","zhHant","fr","es","de","id","vi","th"]){
+    const a=fixture("2027-01-02",locale), name="소문난성수감자탕";
+    assert.ok(a.has(name,"solo","감자국"),locale);
+    assert.ok(!a.has(name,"solo","감자탕"),locale);
+    assert.ok(!a.has(name,"groupMeal","감자국"),locale);
+    assert.ok(a.has(name,"groupMeal","감자탕"),locale);
+    const coffee=a.results({mode:"coffee",tags:["drip"]});
+    for(const n of ["피어커피","피어커피 광희문","프릳츠 원서점","결"])
+      assert.ok(coffee.some(p=>p.name===n),n);
+  }
+});
+
+test("Scheduled closures exclude only affected dates from dining results",()=>{
+  for(const [name,closed,reopens] of [
+    ["진작다이닝 성수점","08","09"],["발우공양","02","04"],
+    ["시칠리 한남","03","06"],["진가 연남","11","18"]
+  ]){
+    assert.ok(!fixture("2027-01-"+closed).has(name),name);
+    assert.ok(fixture("2027-01-"+reopens).has(name),name);
+  }
+});

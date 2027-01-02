@@ -384,12 +384,19 @@
 .translated-guide .place-tip-label{white-space:nowrap;flex-shrink:0}
 .translated-guide #quickFilters button span {max-width:100%}
 </style>
+<style>
+.load-notice{font-size:13px;line-height:1.4;padding:6px 12px;background:#fff4d8;color:#4d3215;flex:none}
+#additionalStatus{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:64px;max-width:410px;z-index:10;border-radius:12px;box-shadow:0 1px 7px #0002}
+.load-notice:not([hidden]){display:flex;align-items:center;gap:10px;justify-content:space-between}
+.load-notice button,#filterStatus button{flex:none;max-width:45%;font:inherit;color:#fff;background:#603a24;padding:8px 12px;border:none;border-radius:10px;cursor:pointer}
+</style>
 </head>
 
 <body>
 <main class="app">
   <button type="button" class="about-button" id="aboutBtn" aria-label="About this guide" aria-controls="introOverlay" aria-haspopup="dialog" title="About this guide">ⓘ</button>
   <div id="map"></div>
+  <div id="additionalStatus" class="load-notice" role="status" hidden></div>
   <nav id="quickFilters" hidden>
     <button type="button" data-mode="all"></button>
     <button type="button" data-mode="food"></button>
@@ -408,6 +415,7 @@
   </dialog>
   <dialog id="filterDialog" aria-labelledby="filterTitle">
     <div class="filter-head"><h2 id="filterTitle"></h2><button type="button" id="filterClose" autofocus>×</button></div>
+    <div id="filterStatus" class="load-notice" role="status" hidden></div>
     <div id="filterBody"></div>
     <div class="filter-foot"><button type="button" id="filterReset"></button><button type="button" id="filterApply" aria-live="polite"></button></div>
   </dialog>
@@ -591,7 +599,7 @@
 </div>
 
 <script src="./special-service.js?v=languages6a"></script>
-<script src="./guide-filters.js?v=dishes11-0102a"></script>
+<script src="./guide-filters.js?v=solo-0102b"></script>
 <script src="./analytics.js?v=languages6b"></script>
 <script>
 let places = [];
@@ -622,7 +630,7 @@ async function loadPlaceCopy(){
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),attempt?8000:5000);
    try{
-     const response=await fetch("./i18n/"+locale+".json?v=6b",{cache:attempt?"reload":"default",signal:controller.signal});
+     const response=await fetch("./i18n/"+locale+".json?v=6c",{cache:attempt?"reload":"default",signal:controller.signal});
      if(response.ok){
        const copy=await response.json();
        if(copy && typeof copy.Hotel==="string")return copy;
@@ -1186,7 +1194,9 @@ function renderHours(place){
   // Some heritage sites use different visitor hours by calendar month.
   const currentMonth = new Intl.DateTimeFormat("en-US", {month:"numeric",timeZone}).format(now);
   const weeklySchedule = (hours.weeklyByMonth && hours.weeklyByMonth[currentMonth]) || hours.weekly;
-  const override = hours.dateOverrides?.[seoulDay(now.getTime())];
+  const monthly=hours.monthlySpecialHours;
+  const special=monthly?.weekday===todayKey && monthly.weeks?.includes(Math.ceil(dayOfMonth / 7)) ? monthly : null;
+  const override = hours.dateOverrides?.[seoulDay(now.getTime())] ?? special;
   const formatted = (key, today=false) => {
     const slots = today && override ? override.slots : weeklySchedule && weeklySchedule[key];
     if(slots == null) return hoursUi.unknown;
@@ -1231,7 +1241,7 @@ th:"ปิด",ko:"휴무",en:"Closed",ja:"休業",zhHans:"休息",zhHant:"公�
     day.textContent = hoursUi.days[index];
     const time = document.createElement("span");
     time.className = "time";
-    time.textContent = formatted(key);
+    time.textContent = formatted(key, key===todayKey && !!special);
     row.append(day,time);
     weeklyHoursRows.appendChild(row);
   });
@@ -1536,6 +1546,11 @@ th:"คู่มือมิชลินเลือกให้ร้านอ�
 // Only documented grades qualify. Seoul 2027 grades checked against each branch’s Naver Place listing (Home / Information), 2027-01-01.
 const ribbonEdition=2027;
 const ribbonPlaces = new Map([
+ ["산촌 인사동",[[2027,1]]],
+ ["대장장이 화덕피자집",[[2027,1]]],
+ ["을지면옥",[[2027,2]]],
+ ["피오니 홍대점",[[2027,1]]],
+ ["glt젤라또",[[2027,1]]],
  ["아이덴티티커피랩",[[2027,2],[2026,2],[2025,2]]],
  ["다로베 서울숲점",[[2027,2]]],
  ["베통 성수",[[2027,2]]],
@@ -1580,7 +1595,6 @@ const ribbonPlaces = new Map([
  ["진진",[[2027,2]]],
  ["어머니대성집",[[2027,1]]],
  ["애성회관",[[2027,1]]],
- ["붓처스컷 광화문점",[[2027,2]]],
  ["사랑방칼국수",[[2027,1]]],
  ["티엔미미 홍대점",[[2027,2]]]
 ].filter(([,records])=>records.some(([,count])=>[1,2,3].includes(count))));
@@ -1891,7 +1905,35 @@ function markerEl(place){
   return el;
 }
 
-async function loadSeoulAdditions(baseline){
+const additionText={
+  en:["Loading more places…","Some places are missing.","Retry"],
+  ko:["추가 장소를 불러오는 중입니다.","일부 장소가 표시되지 않았습니다.","다시 시도"],
+  ja:["追加のスポットを読み込み中…","一部のスポットを表示できません。","再試行"],
+  zhHans:["正在加载更多地点…","部分地点未能显示。","重试"],
+  zhHant:["正在載入更多地點…","部分地點未能顯示。","重試"],
+  fr:["Chargement des autres lieux…","Certains lieux sont absents.","Réessayer"],
+  es:["Cargando más lugares…","Faltan algunos lugares.","Reintentar"],
+  de:["Weitere Orte werden geladen…","Einige Orte fehlen.","Erneut versuchen"],
+  id:["Memuat tempat lainnya…","Beberapa tempat belum muncul.","Coba lagi"],
+  vi:["Đang tải thêm địa điểm…","Một số địa điểm chưa hiển thị.","Thử lại"],
+  th:["กำลังโหลดสถานที่เพิ่มเติม…","บางสถานที่ยังไม่แสดง","ลองอีกครั้ง"]
+};
+function showAdditionStatus(state,retry){
+  const copy=additionText[locale]||additionText.en;
+  for(const id of ["additionalStatus","filterStatus"]){
+    const el=document.getElementById(id);
+    el.hidden=!state;
+    el.replaceChildren();
+    if(!state)continue;
+    el.append(copy[state==="loading"?0:1]);
+    if(retry){
+      const btn=document.createElement("button");
+      btn.type="button";btn.textContent=copy[2];btn.onclick=retry;
+      el.append(btn);
+    }
+  }
+}
+async function loadSeoulAdditions(baseline,expected){
   for(let attempt=1;attempt<=2;attempt++){
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),attempt*15000);
@@ -1914,7 +1956,8 @@ async function loadSeoulAdditions(baseline){
         names.add(p.name.trim());
         return true;
       });
-      if(!valid.length) throw new Error("No valid Seoul additions");
+      if(!valid.length || valid.length!==rows.length || (expected && rows.length<expected))
+        throw new Error("Incomplete Seoul additions");
       return valid;
     }catch(error){
       if(attempt===2) throw error;
@@ -1942,7 +1985,6 @@ map.on("load", async ()=>{
       "진진": [12,-12],
 
       "나그네파전": [16, -14],
-      "트라타 고대본점": [-8, 0],
       "늘안암": [18, 14],
       "프로마치 안암점": [-23, 4],
       "젠틀몬스터 성수": [-21, 0],
@@ -1985,25 +2027,41 @@ map.on("load", async ()=>{
       const demoHotel=places.find(place=>place.category==="hotel");
       if(demoHotel)openPlace(demoHotel);
     }
-    let additions;
-    try{
-      additions=await loadSeoulAdditions(baseline);
-      await localizePlaces(additions);
-    }catch(error){
-      if(reviewOnly) throw error;
-      console.warn("Showing the base guide only",error);
-      return;
-    }
-    for(const place of additions){
+    let loading=false;
+    async function addRemaining(){
+      if(loading)return;
+      loading=true;
+      showAdditionStatus("loading");
       try{
-        addMarker(place);
-        places.push(place);
+        const additions=await loadSeoulAdditions(baseline,data.expectedAdditions);
+        await localizePlaces(additions);
+        const current=new Set(places.map(p=>p.name.trim()));
+        const added=new Set();
+        for(const p of additions){
+          if(current.has(p.name.trim()))continue;
+          try{
+            addMarker(p);
+            places.push(p);
+            added.add(p);
+          }catch(error){
+            console.warn("Could not add marker",p.name,error);
+          }
+        }
+        refreshServicePins(added);
+        refreshFilters();
+        if(additions.some(p=>!current.has(p.name.trim()) && !added.has(p)))
+          throw new Error("Missing place markers");
+        showAdditionStatus(null);
+        return additions;
       }catch(error){
-        console.warn("Could not add marker",place.name,error);
+        console.warn("Showing the available places only",error);
+        showAdditionStatus("error",addRemaining);
+        if(reviewOnly)throw error;
+      }finally{
+        loading=false;
       }
     }
-    refreshServicePins(new Set(additions));
-    refreshFilters();
+    const additions=await addRemaining();
     if (reviewOnly && places.length) {
       map.fitBounds(bounds,{
         padding:{top:85,right:44,bottom:90,left:44},

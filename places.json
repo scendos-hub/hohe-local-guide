@@ -1,5 +1,6 @@
 {
   "version": "3.0-google-place-links-preview",
+  "expectedAdditions": 45,
   "places": [
     {
       "name": "HOHE CITY",
@@ -361,7 +362,7 @@
           ]
         },
         "sourceUrl": "https://naver.me/GI3JjyCD",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.daangn.com/kr/local-profile/%EC%9E%AC%EB%B2%8C%EA%B5%AD%EC%88%98-xszdrbj52q29/",
         "lastOrder": "20:30"
@@ -487,30 +488,32 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "tue": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "wed": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "thu": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "fri": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "sat": [
-            "11:00–23:00"
+            "11:30–23:00"
           ],
           "sun": [
-            "11:00–23:00"
+            "11:30–23:00"
           ]
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=FltHxpzEE8i8",
-        "checkedDate": "2026-10-10",
-        "lastOrder": "21:50"
+        "sourceUrl": "https://naver.me/5ssTQsSO",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "21:50",
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=FltHxpzEE8i8",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -1593,29 +1596,32 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "tue": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "wed": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "thu": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "fri": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "sat": [
-            "11:00–22:00"
+            "10:00–22:00"
           ],
           "sun": [
-            "11:00–22:00"
+            "10:00–22:00"
           ]
         },
-        "sourceUrl": "https://gajaseoul.com/ko/store/seongsudong_daerimchanggo_gallery",
-        "checkedDate": "2026-10-26"
+        "sourceUrl": "https://naver.me/5z5YMxoV",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "21:30",
+        "previousSourceUrl": "https://gajaseoul.com/ko/store/seongsudong_daerimchanggo_gallery",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -1744,7 +1750,17 @@
           ]
         },
         "sourceUrl": "https://lowkeycoffee.com/store",
-        "checkedDate": "2026-10-26"
+        "checkedDate": "2026-10-26",
+        "dateOverrides": {
+          "2027-01-02": {
+            "slots": [
+              "10:00–20:00"
+            ],
+            "lastOrder": "19:40",
+            "sourceUrl": "https://naver.me/5N15kFIf",
+            "verifiedField": "lastOrder"
+          }
+        }
       },
       "photos": [
         {
@@ -1852,29 +1868,31 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "tue": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "wed": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "thu": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "fri": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "sat": [
-            "09:00–18:00"
+            "09:00–17:30"
           ],
           "sun": [
-            "09:00–18:00"
+            "09:00–17:30"
           ]
         },
-        "sourceUrl": "https://lowkeycoffee.com/store",
-        "checkedDate": "2026-10-26"
+        "sourceUrl": "https://naver.me/GHvqC1QV",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://lowkeycoffee.com/store",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -1986,7 +2004,17 @@
           ]
         },
         "sourceUrl": "https://m.fritz.co.kr/contact.html",
-        "checkedDate": "2026-10-26"
+        "checkedDate": "2026-10-26",
+        "dateOverrides": {
+          "2027-01-02": {
+            "slots": [
+              "09:00–19:00"
+            ],
+            "lastOrder": null,
+            "sourceUrl": "https://naver.me/FzSZPU8k",
+            "verifiedField": "close"
+          }
+        }
       },
       "photos": [
         {
@@ -2052,27 +2080,30 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "tue": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "wed": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "thu": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "fri": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "sat": [
-            "17:00–24:00"
+            "18:00–24:00"
           ],
           "sun": []
         },
-        "sourceUrl": "https://www.tabling.co.kr/place/677cd00666de5f0698855205",
-        "checkedDate": "2026-10-10"
+        "sourceUrl": "https://naver.me/GtURZCbs",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "23:30",
+        "previousSourceUrl": "https://www.tabling.co.kr/place/677cd00666de5f0698855205",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -2466,8 +2497,11 @@
             "10:00–22:00"
           ]
         },
-        "sourceUrl": "https://www.tabling.co.kr/place/677cd61366de5f0698905884",
-        "checkedDate": "2026-10-10"
+        "sourceUrl": "https://naver.me/GeURDKbO",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "21:30",
+        "previousSourceUrl": "https://www.tabling.co.kr/place/677cd61366de5f0698905884",
+        "verification": "naver-place"
       },
       "tip": {
         "ko": "푸짐한 부대찌개를 추천해요. 진하고 얼큰한 국물 맛이 특징이에요.",
@@ -2722,31 +2756,31 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "09:00–02:00 (+1)"
+            "10:00–02:00 (+1)"
           ],
           "tue": [
             "12:00–18:00"
           ],
           "wed": [
-            "09:00–02:00 (+1)"
+            "10:00–02:00 (+1)"
           ],
           "thu": [
-            "09:00–02:00 (+1)"
+            "10:00–02:00 (+1)"
           ],
           "fri": [
-            "12:00–02:00 (+1)"
+            "10:00–02:00 (+1)"
           ],
           "sat": [
-            "09:00–02:00 (+1)"
+            "10:00–02:00 (+1)"
           ],
           "sun": [
             "10:00–02:00 (+1)"
           ]
         },
-        "verification": "conflicting-sources",
+        "verification": "naver-place",
         "sourceUrl": "https://naver.me/55rFSbjK",
         "alternateSourceUrl": "https://www.ktriptips.com/kor/food/3486753",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "thirdSourceUrl": "https://www.diningcode.com/profile.php?rid=42C77rYa57pJ",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=42C77rYa57pJ",
         "dateOverrides": {
@@ -3914,7 +3948,7 @@
         },
         "sourceUrl": "https://naver.me/FRLN3MTP",
         "secondarySourceUrl": "https://www.daangn.com/kr/local-profile/soji-bread-coffee-8gphvp75du8m/",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=rTigdzdXUo1z",
         "lastOrderByDay": {
@@ -4297,8 +4331,10 @@
             "07:00–18:00"
           ]
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=xOAPSFIxvqdP",
-        "checkedDate": "2026-10-26"
+        "sourceUrl": "https://naver.me/xNLZDTek",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=xOAPSFIxvqdP",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -4659,7 +4695,17 @@
         },
         "sourceUrl": "https://www.tabling.co.kr/place/69365b147dadbfe8d3e99cf8",
         "checkedDate": "2026-10-26",
-        "lastOrder": "21:10"
+        "lastOrder": "21:10",
+        "dateOverrides": {
+          "2027-01-02": {
+            "slots": [
+              "10:00–22:00"
+            ],
+            "lastOrder": "21:00",
+            "sourceUrl": "https://naver.me/5QiPD9S9",
+            "verifiedField": "lastOrder"
+          }
+        }
       },
       "photos": [
         {
@@ -4835,8 +4881,11 @@
             "17:30–22:00"
           ]
         },
-        "sourceUrl": "https://www.google.com/maps/search/?api=1&query=Gnocchi+Room+Seongsu",
-        "checkedDate": "2026-10-26"
+        "sourceUrl": "https://naver.me/G9r5Wkxy",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "21:00",
+        "previousSourceUrl": "https://www.google.com/maps/search/?api=1&query=Gnocchi+Room+Seongsu",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -4917,9 +4966,20 @@
             "11:30–21:00"
           ]
         },
-        "sourceUrl": "https://www.koreatriptips.com/dining/2845592.html",
-        "checkedDate": "2026-10-26",
-        "lastOrder": "20:30"
+        "sourceUrl": "https://naver.me/GgWkGkCK",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "20:30",
+        "closedDates": [
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "previousSourceUrl": "https://www.koreatriptips.com/dining/2845592.html",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -5591,6 +5651,14 @@
               "15:00–24:00"
             ],
             "lastOrder": null
+          },
+          "2027-01-02": {
+            "slots": [
+              "15:00–02:00 (+1)"
+            ],
+            "lastOrder": null,
+            "sourceUrl": "https://naver.me/GyYbMNCZ",
+            "verifiedField": "close"
           }
         }
       },
@@ -6149,8 +6217,32 @@
         "zhHans": "如果不打算购买原版海报，可以看看明信片和小件艺术周边。营业时间和展览安排请提前确认。",
         "zhHant": "如果不打算購買原版海報，可以看看明信片和小件藝術周邊。營業時間和展覽安排請提前確認。"
       },
-      "hoursVerificationNote": "Hours vary daily per Seoul Beauty Travel Week; no fixed weekly schedule entered.",
-      "hoursSourceUrl": "https://www.seoulbeautytravel.com/bbs/board.php?bo_table=participation&wr_id=79"
+      "hoursSourceUrl": "https://www.seoulbeautytravel.com/bbs/board.php?bo_table=participation&wr_id=79",
+      "hours": {
+        "timeZone": "Asia/Seoul",
+        "weekly": {
+          "sat": [
+            "11:00–20:00"
+          ],
+          "sun": [
+            "11:00–20:00"
+          ],
+          "mon": [],
+          "tue": [],
+          "wed": [
+            "11:00–20:00"
+          ],
+          "thu": [
+            "11:00–20:00"
+          ],
+          "fri": [
+            "11:00–20:00"
+          ]
+        },
+        "sourceUrl": "https://naver.me/GyppIkkk",
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place"
+      }
     },
     {
       "name": "모나미스토어 성수점",
@@ -6207,7 +6299,15 @@
             "10:00–21:00"
           ]
         },
-        "monthlySpecialHours": "Third Monday of each month: 12:00–21:00",
+        "monthlySpecialHours": {
+          "weekday": "mon",
+          "weeks": [
+            3
+          ],
+          "slots": [
+            "12:00–21:00"
+          ]
+        },
         "specialHoursNotes": {
           "ko": "매월 셋째 주 월요일은 12:00에 개점합니다. 공휴일 및 특별 운영은 방문 전 확인해 주세요.",
           "en": "Opens at 12:00 on the third Monday of each month. Check holiday and special hours before visiting.",
@@ -6215,8 +6315,10 @@
           "zhHans": "每月第三个周一12:00开门，节假日及特殊营业时间请提前确认。",
           "zhHant": "每月第三個週一12:00開門，假日及特殊營業時間請提前確認。"
         },
-        "sourceUrl": "https://korean.visitseoul.net/entertainment/2024-monamiss/KOPk0r1d9",
-        "checkedDate": "2026-10-26"
+        "sourceUrl": "https://naver.me/IItcRHpR",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://korean.visitseoul.net/entertainment/2024-monamiss/KOPk0r1d9",
+        "verification": "naver-place"
       }
     },
     {
@@ -6345,7 +6447,48 @@
         "zhHans": "这里以活动场地为主，并非固定展馆。请提前查看快闪或展览日程、具体楼栋、门票和预约要求。",
         "zhHant": "這裡以活動場地為主，並非固定展館。請提前查看快閃或展覽日程、具體棟別、門票和預約要求。"
       },
-      "hoursVerificationNote": "No general visitor hours. Opening depends on event and tenant, per official SFACTORY website."
+      "hours": {
+        "timeZone": "Asia/Seoul",
+        "weekly": {
+          "sat": [
+            "09:00–19:00"
+          ],
+          "sun": [
+            "09:00–19:00"
+          ],
+          "mon": [
+            "09:00–19:00"
+          ],
+          "tue": [
+            "09:00–19:00"
+          ],
+          "wed": [
+            "09:00–19:00"
+          ],
+          "thu": [
+            "09:00–19:00"
+          ],
+          "fri": [
+            "09:00–19:00"
+          ]
+        },
+        "sourceUrl": "https://naver.me/IGJY8Oxw",
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place",
+        "specialHoursNotes": {
+          "ko": "매장별 운영시간은 방문 전 별도로 확인하세요.",
+          "en": "Check individual store hours before visiting.",
+          "ja": "各店舗の営業時間は事前にご確認ください。",
+          "zhHans": "请提前确认各店的营业时间。",
+          "zhHant": "請提前確認各店的營業時間。",
+          "fr": "Vérifiez les horaires de chaque boutique avant votre visite.",
+          "es": "Consulta antes el horario de cada tienda.",
+          "de": "Bitte vorab die Öffnungszeiten der einzelnen Geschäfte prüfen.",
+          "id": "Periksa jam buka masing-masing toko sebelum berkunjung.",
+          "vi": "Hãy kiểm tra giờ mở cửa của từng cửa hàng trước khi đến.",
+          "th": "ตรวจสอบเวลาเปิดของแต่ละร้านก่อนเดินทาง"
+        }
+      }
     },
     {
       "name": "LCDC SEOUL",
@@ -6420,13 +6563,13 @@
       "jaName": "ブラックロードコーヒー 聖水",
       "zhHansName": "Black Road Coffee 圣水",
       "zhHantName": "Black Road Coffee 聖水",
-      "desc": "Reservation-Only Fine Coffee Exhibition & Tasting",
+      "desc": "Specialty Coffee Showroom",
       "descs": {
-        "ko": "희소 원두의 산지와 이야기를 함께 경험하는 예약제 파인 커피 전시",
-        "en": "Reservation-only fine coffee exhibition · Guided tastings of rare specialty coffees",
-        "ja": "希少なスペシャルティコーヒーの背景や風味を学べる予約制のコーヒー展示・試飲体験",
-        "zhHans": "预约制精品咖啡展览 · 了解稀有咖啡豆的产地故事并参加导览品鉴",
-        "zhHant": "預約制精品咖啡展覽 · 認識稀有咖啡豆的產地故事並參加導覽品鑑"
+        "ko": "희소 원두를 만나는 스페셜티 커피 쇼룸",
+        "en": "Specialty coffee showroom featuring rare beans",
+        "ja": "希少な豆を紹介するスペシャルティコーヒーのショールーム",
+        "zhHans": "展示珍稀咖啡豆的精品咖啡展厅",
+        "zhHant": "展示珍稀咖啡豆的精品咖啡展間"
       },
       "category": "cafe",
       "lat": 37.54744578432,
@@ -6440,13 +6583,13 @@
       "sourceUrl": "https://www.blackroadss.kr/",
       "bookingInfoUrl": "https://www.blackroadss.kr/",
       "tip": {
-        "ko": "일반 카페가 아닌 사전예약제 커피 전시예요. 공식 홈페이지에서 현재 전시와 예약 가능 여부를 확인하고 방문하세요.",
-        "en": "This is a reservation-only coffee exhibition, not a walk-in café. Check the current exhibition and booking availability on the official website.",
-        "ja": "一般的なカフェではなく、事前予約制のコーヒー展示体験です。公式サイトで開催内容と予約状況を確認してから訪れましょう。",
-        "zhHans": "这里不是普通咖啡馆，而是需要提前预约的咖啡展览体验。请先在官网确认当期主题和预约名额。",
-        "zhHant": "這裡不是一般咖啡館，而是需要事先預約的咖啡展覽體驗。請先在官網確認當期主題和預約名額。"
+        "ko": "2027년 1월 6일부터 예약 없이 방문할 수 있어요. 방문 전 네이버 플레이스에서 당일 운영을 확인하세요.",
+        "en": "Walk-ins are welcome from January 6, 2027. Check Naver Place before visiting.",
+        "ja": "2027年1月6日から予約なしで来店できます。当日の営業はNaver Placeでご確認ください。",
+        "zhHans": "2027年1月6日起无需预约。请在到访前通过 Naver Place 确认当天的营业信息。",
+        "zhHant": "2027年1月6日起無需預約。到訪前請在 Naver Place 確認當天的營業資訊。"
       },
-      "hoursVerificationNote": "Reservation-only guided sessions. Official support hours are not visitor opening hours; refer to current booking availability.",
+      "hoursVerificationNote": "Naver Place 2027-01-02: Jan 2 and Jan 5 are exceptional closures. Regular Tuesday and Saturday hours not shown.",
       "photos": [
         {
           "src": "./photos/블랙로드커피3.jpg",
@@ -6533,7 +6676,37 @@
             "zhHant": "Black Road Coffee 手沖吧台"
           }
         }
-      ]
+      ],
+      "hours": {
+        "timeZone": "Asia/Seoul",
+        "weekly": {
+          "mon": [],
+          "tue": null,
+          "wed": [
+            "10:00–18:00"
+          ],
+          "thu": [
+            "10:00–18:00"
+          ],
+          "fri": [
+            "10:00–18:00"
+          ],
+          "sat": null,
+          "sun": []
+        },
+        "lastOrderByDay": {
+          "wed": "17:30",
+          "thu": "17:30",
+          "fri": "17:30"
+        },
+        "closedDates": [
+          "2027-01-02",
+          "2027-01-05"
+        ],
+        "sourceUrl": "https://naver.me/G4W5AJEI",
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place"
+      }
     },
     {
       "name": "하우스오브 비닐",
@@ -7442,21 +7615,32 @@
             "16:00–02:00 (+1)"
           ],
           "sat": [
-            "16:00–02:00 (+1)"
+            "15:00–02:00 (+1)"
           ],
           "sun": [
             "16:00–01:00 (+1)"
           ]
         },
-        "sourceUrl": "https://korean.visitseoul.net/restaurants/dalmazibbq/KOPjdhubv",
-        "checkedDate": "2026-10-31",
+        "sourceUrl": "https://naver.me/5cq5Zz6C",
+        "checkedDate": "2027-01-02",
         "specialHoursNotes": {
           "ko": "야외 좌석은 날씨와 현장 상황에 따라 운영됩니다. 현장 대기·예약 방식은 방문 전 확인하세요.",
           "en": "Outdoor seating depends on weather and operating conditions. Check the current waitlist or reservation process before visiting.",
           "ja": "屋外席は天候や営業状況によります。順番待ち・予約方法は来店前にご確認ください。",
           "zhHans": "露天座位视天气及现场情况开放，请提前确认排队或预约方式。",
           "zhHant": "露天座位視天氣及現場情況開放，請提前確認排隊或預約方式。"
-        }
+        },
+        "lastOrderByDay": {
+          "mon": "00:00 (+1)",
+          "tue": "00:00 (+1)",
+          "wed": "00:00 (+1)",
+          "thu": "00:00 (+1)",
+          "fri": "01:00 (+1)",
+          "sat": "01:00 (+1)",
+          "sun": "00:00 (+1)"
+        },
+        "previousSourceUrl": "https://korean.visitseoul.net/restaurants/dalmazibbq/KOPjdhubv",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -7711,8 +7895,10 @@
           "zhHans": "每月休息一天（通常是最后一个周一），出发前请查看官方Instagram。",
           "zhHant": "每月休息一天（通常是最後一個週一），出發前請查看官方Instagram。"
         },
-        "sourceUrl": "https://www.pointofview.kr/pointofview/about.html",
-        "checkedDate": "2026-11-04"
+        "sourceUrl": "https://naver.me/GL8if0xg",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://www.pointofview.kr/pointofview/about.html",
+        "verification": "naver-place"
       }
     },
     {
@@ -8476,19 +8662,19 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "11:00–20:00"
+            "10:00–19:00"
           ],
           "tue": [
-            "11:00–20:00"
+            "10:00–19:00"
           ],
           "wed": [
-            "11:00–20:00"
+            "10:00–19:00"
           ],
           "thu": [
-            "11:00–20:00"
+            "10:00–19:00"
           ],
           "fri": [
-            "11:00–20:00"
+            "10:00–19:00"
           ],
           "sat": [
             "10:00–18:00"
@@ -8497,16 +8683,11 @@
             "10:00–17:00"
           ]
         },
-        "sourceUrl": "https://www.hebecoffee.kr/about",
+        "sourceUrl": "https://naver.me/F6lTzmvL",
         "alternateSourceUrl": "https://www.tabling.co.kr/place/677cccfb66de5f06988020d5",
-        "checkedDate": "2026-11-04",
-        "specialHoursNotes": {
-          "ko": "공식 홈페이지 일부 안내에 주말 영업시간이 다르게 표기되어 있어요. 방문 전 최신 공지를 확인해주세요.",
-          "en": "Weekend hours differ across some official listings. Please check the latest notice before visiting.",
-          "ja": "公式サイト内でも週末の営業時間に異なる表記があります。来店前に最新情報をご確認ください。",
-          "zhHans": "官网部分页面显示的周末营业时间不一致，出发前请确认最新公告。",
-          "zhHant": "官網部分頁面顯示的週末營業時間不一致，出發前請確認最新公告。"
-        }
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://www.hebecoffee.kr/about",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -8831,7 +9012,7 @@
         },
         "sourceUrl": "https://naver.me/GsoXIAJM",
         "alternateSourceUrl": "https://www.youtube.com/watch?v=4-Vh0cVFji0",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/49893257",
         "dateOverrides": {
@@ -9008,7 +9189,7 @@
         },
         "sourceUrl": "https://naver.me/G3862fsF",
         "alternateSourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/49822783",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=EtsnMdRq0D1Y",
         "dateOverrides": {
@@ -9123,16 +9304,16 @@
         "zhHant": "聖水精品咖啡烘焙本店 · 單品手沖與自家拼配咖啡豆"
       },
       "category": "cafe",
-      "lat": 37.54914,
-      "lng": 127.0552,
+      "lat": 37.5489171,
+      "lng": 127.0548911,
       "address": "서울 성동구 광나루로4가길 24 1층",
       "icon": "☕",
       "naverUrl": "https://naver.me/5tJtik3r",
       "naverLinkStatus": "user-provided-share-link",
       "googleUrl": "https://www.google.com/maps/search/?api=1&query=PEER%20COFFEE%20Seongsu%2C%2024%20Gwangnaru-ro%204ga-gil%2C%20Seoul",
       "googleLinkStatus": "search-fallback",
-      "pinVerification": "nearby-address-approximate",
-      "pinSourceUrl": "https://www.data.go.kr/en/data/15034534/standard.do",
+      "pinVerification": "address-geocoded",
+      "pinSourceUrl": "https://findby.co.kr/details/04792-112004109031-st-652bf0ee4e0223ae180680da",
       "sourceUrl": "https://peercoffee24.cafe24.com/shopinfo/company.html",
       "tip": {
         "ko": "로스터리 본점이라 원두를 고르는 재미가 있어요. 취향에 따라 블렌드나 싱글 오리진 브루잉 커피를 추천받아 보세요.",
@@ -9168,7 +9349,7 @@
         },
         "sourceUrl": "https://naver.me/5tJtik3r",
         "alternateSourceUrl": "https://www.foodyas.com/KR/Seoul/718022314900381/Peercoffee-roasters-%ED%94%BC%EC%96%B4%EC%BB%A4%ED%94%BC",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=3BOv1ZjLuMDO",
         "dateOverrides": {
@@ -9284,7 +9465,8 @@
           }
         }
       ],
-      "hotelPick": true
+      "hotelPick": true,
+      "previousPinSourceUrl": "https://www.data.go.kr/en/data/15034534/standard.do"
     },
     {
       "name": "결",
@@ -9352,6 +9534,16 @@
           "ja": "祝日は営業時間が変更される場合があります。来店前にご確認ください。",
           "zhHans": "节假日营业时间可能调整，出发前请确认。",
           "zhHant": "國定假日營業時間可能調整，出發前請確認。"
+        },
+        "dateOverrides": {
+          "2027-01-02": {
+            "slots": [
+              "10:00–21:00"
+            ],
+            "lastOrder": "20:30",
+            "sourceUrl": "https://naver.me/FsRslsi1",
+            "verifiedField": "lastOrder"
+          }
         }
       },
       "photos": [
@@ -9457,16 +9649,16 @@
         "zhHant": "由舊鐵路職員宿舍改造的龍山精品咖啡館 · 單品咖啡與馥芮白"
       },
       "category": "cafe",
-      "lat": 37.5272,
-      "lng": 126.9659,
+      "lat": 37.5258,
+      "lng": 126.9629,
       "address": "서울 용산구 한강대로15길 19-16 1층",
       "icon": "☕",
       "naverUrl": "https://naver.me/xs3GDBsd",
       "naverLinkStatus": "user-provided-share-link",
       "googleUrl": "https://www.google.com/maps/search/?api=1&query=Pont%20Cafe%2C%2019-16%20Hangang-daero%2015-gil%2C%20Yongsan-gu%2C%20Seoul",
       "googleLinkStatus": "search-fallback",
-      "pinVerification": "approximate-neighborhood-pin-requires-check",
-      "pinSourceUrl": "https://dorojuso.kr/1117012800100400162011932/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9A%A9%EC%82%B0%EA%B5%AC-%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C15%EA%B8%B8-19-16-%ED%95%9C%EA%B0%95%EB%A1%9C3%EA%B0%80",
+      "pinVerification": "venue-map-coordinate",
+      "pinSourceUrl": "https://ijip.app/s/nkze5ry1",
       "sourceUrl": "https://www.pontcoffee.com/shopinfo/company.html",
       "tip": {
         "ko": "옛 철도 관사를 개조한 독특한 공간이에요. 싱글 오리진 브루잉이나 진한 플랫화이트를 추천해요. 좌석이 많지 않아 붐빌 수 있어요.",
@@ -9501,16 +9693,11 @@
           ]
         },
         "lastOrder": "20:30",
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=WFV6hXvR1O4s",
+        "sourceUrl": "https://naver.me/xs3GDBsd",
         "alternateSourceUrl": "https://www.tabling.co.kr/place/677cce5f66de5f069882c038",
-        "checkedDate": "2026-11-04",
-        "specialHoursNotes": {
-          "ko": "일부 오래된 자료에는 11:00 개점으로 표기돼 있어요. 방문 전 최신 정보를 확인해주세요.",
-          "en": "Some older listings show an 11 AM opening; check current hours before visiting.",
-          "ja": "以前の案内には11時開店との記載もあります。来店前に最新情報をご確認ください。",
-          "zhHans": "部分旧资料显示11:00开门，出发前请确认最新营业时间。",
-          "zhHant": "部分舊資料顯示11:00開門，出發前請確認最新營業時間。"
-        }
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=WFV6hXvR1O4s",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -9616,7 +9803,8 @@
           }
         }
       ],
-      "hotelPick": true
+      "hotelPick": true,
+      "previousPinSourceUrl": "https://dorojuso.kr/1117012800100400162011932/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C-%EC%9A%A9%EC%82%B0%EA%B5%AC-%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C15%EA%B8%B8-19-16-%ED%95%9C%EA%B0%95%EB%A1%9C3%EA%B0%80"
     },
     {
       "name": "익선동 한옥거리",
@@ -10065,16 +10253,24 @@
             "09:00–22:50"
           ]
         },
-        "sourceUrl": "https://stage-kr.visitseoul.net/restaurants/MabongnimHalmeonijip/KOP8wjib6",
-        "checkedDate": "2026-11-16",
-        "monthlyClosed": {"weekday":"mon","weeks":[2,4]},
+        "sourceUrl": "https://naver.me/5IS9e7ua",
+        "checkedDate": "2027-01-02",
+        "monthlyClosed": {
+          "weekday": "mon",
+          "weeks": [
+            2,
+            4
+          ]
+        },
         "specialHoursNotes": {
           "ko": "매월 둘째·넷째 월요일 휴무로 안내됩니다. 방문 전 확인하세요.",
           "en": "Listed as closed on the 2nd and 4th Mondays of each month. Please confirm before visiting.",
           "ja": "毎月第2・第4月曜は定休日と案内されています。訪問前にご確認ください。",
           "zhHans": "资料显示每月第二、第四个周一休息，请提前确认。",
           "zhHant": "資料顯示每月第二、第四個週一休息，請提前確認。"
-        }
+        },
+        "previousSourceUrl": "https://stage-kr.visitseoul.net/restaurants/MabongnimHalmeonijip/KOP8wjib6",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -10116,16 +10312,16 @@
         "zhHant": "明洞著名刀切麵老店 · 濃郁湯底的刀切麵與蒸餃"
       },
       "category": "food",
-      "lat": 37.562573,
-      "lng": 126.985761,
-      "address": "서울 중구 명동10길 29",
+      "lat": 37.561184,
+      "lng": 126.9860958,
+      "address": "서울 중구 퇴계로 129",
       "icon": "🍴",
       "naverUrl": "https://naver.me/Fy2FRbll",
       "naverLinkStatus": "user-provided-share-link",
-      "googleUrl": "https://www.google.com/maps/search/?api=1&query=Myeongdong%20Kyoja%20Main%20Branch%2C%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%9910%EA%B8%B8%2029%2C%20Seoul%2C%20South%20Korea",
+      "googleUrl": "https://www.google.com/maps/search/?api=1&query=Myeongdong%20Kyoja%20Main%20Branch%2C%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C%20129%2C%20Seoul%2C%20South%20Korea",
       "googleLinkStatus": "search-fallback",
-      "pinVerification": "source-coordinates",
-      "pinSourceUrl": "https://xju.purpleo.kr/article/14799",
+      "pinVerification": "address-geocoded",
+      "pinSourceUrl": "https://findby.co.kr/details/04537-111403101011-st-652c0cc3f27008be2c572bd0",
       "sourceUrl": "https://korean.visitseoul.net/citycenter/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90_/8570",
       "tip": {
         "ko": "진한 닭 육수의 칼국수를 추천해요. 둘이라면 만두 한 접시를 나눠 보세요. 마늘김치는 꽤 매워요.",
@@ -10159,15 +10355,18 @@
             "10:30–21:00"
           ]
         },
-        "sourceUrl": "https://korean.visitseoul.net/citycenter/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90_/8570",
-        "checkedDate": "2026-11-16",
+        "sourceUrl": "https://naver.me/Fy2FRbll",
+        "checkedDate": "2027-01-02",
         "specialHoursNotes": {
           "ko": "추석 당일 휴무로 안내됩니다.",
           "en": "Listed as closed on Chuseok day.",
           "ja": "秋夕（チュソク）当日は休業予定です。",
           "zhHans": "中秋节当天休息。",
           "zhHant": "中秋節當天休息。"
-        }
+        },
+        "lastOrder": "20:30",
+        "previousSourceUrl": "https://korean.visitseoul.net/citycenter/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90_/8570",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -10194,7 +10393,9 @@
         {
           "src": "photos/seoul-103/103-08.webp"
         }
-      ]
+      ],
+      "previousGoogleUrl": "https://www.google.com/maps/search/?api=1&query=Myeongdong%20Kyoja%20Main%20Branch%2C%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%9910%EA%B8%B8%2029%2C%20Seoul%2C%20South%20Korea",
+      "previousPinSourceUrl": "https://xju.purpleo.kr/article/14799"
     },
     {
       "name": "바토스",
@@ -10260,7 +10461,7 @@
           ]
         },
         "sourceUrl": "https://naver.me/5Rh0sCPk",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=bCIEgJcuFhbu",
         "lastOrderByDay": {
@@ -10513,10 +10714,7 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [],
-          "tue": [
-            "11:00–15:00",
-            "17:00–21:30"
-          ],
+          "tue": [],
           "wed": [
             "11:00–15:00",
             "17:00–21:30"
@@ -10532,11 +10730,20 @@
           "sat": [
             "11:00–21:30"
           ],
-          "sun": []
+          "sun": [
+            "11:00–21:30"
+          ]
         },
-        "sourceUrl": "https://korean.visitseoul.net/restaurants/GosariExpress/KOPujk758",
-        "checkedDate": "2026-11-16",
-        "lastOrder": "20:30"
+        "sourceUrl": "https://naver.me/5wWe7Yhl",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "20:30",
+        "previousSourceUrl": "https://korean.visitseoul.net/restaurants/GosariExpress/KOPujk758",
+        "verification": "naver-place",
+        "lastOrderByDay": {
+          "wed": "14:30 / 20:30",
+          "thu": "14:30 / 20:30",
+          "fri": "14:30 / 20:30"
+        }
       },
       "photos": [
         {
@@ -10711,7 +10918,7 @@
           "sun": []
         },
         "sourceUrl": "https://naver.me/xrSQIbhK",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/oilje",
         "lastOrder": "13:30",
@@ -10903,7 +11110,7 @@
           ]
         },
         "sourceUrl": "https://naver.me/xrSQ8idj",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=5owyTlBPVsSe",
         "lastOrderByDay": {
@@ -10980,36 +11187,39 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "tue": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "wed": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "thu": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "fri": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "sat": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ],
           "sun": [
-            "11:00–14:30",
-            "17:00–20:30"
+            "11:00–15:00",
+            "17:00–21:00"
           ]
         },
-        "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyewol-gomtang",
-        "checkedDate": "2026-11-16"
+        "sourceUrl": "https://naver.me/F3TXPuAs",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "14:30 / 20:30",
+        "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/kyewol-gomtang",
+        "verification": "naver-place"
       },
       "hotelPick": true,
       "photos": [
@@ -11090,8 +11300,11 @@
           ],
           "sun": []
         },
-        "sourceUrl": "https://www.tabling.co.kr/place/677cd3e266de5f06988c5f7b",
-        "checkedDate": "2026-11-16"
+        "sourceUrl": "https://naver.me/xFLDz3t0",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "20:00",
+        "previousSourceUrl": "https://www.tabling.co.kr/place/677cd3e266de5f06988c5f7b",
+        "verification": "naver-place"
       },
       "hotelPick": true,
       "photos": [
@@ -11161,36 +11374,39 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "tue": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "wed": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "thu": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "fri": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "sat": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ],
           "sun": [
-            "11:30–15:00",
-            "17:00–20:00"
+            "11:30–14:50",
+            "17:00–21:00"
           ]
         },
-        "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jeongmyeon",
-        "checkedDate": "2026-11-16"
+        "sourceUrl": "https://naver.me/5oE5QEbZ",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "19:50",
+        "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/jeongmyeon",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -11354,7 +11570,10 @@
       "hours": {
         "timeZone": "Asia/Seoul",
         "weekly": {
-          "mon": [],
+          "mon": [
+            "11:30–15:00",
+            "18:00–22:00"
+          ],
           "tue": [
             "11:30–15:00",
             "18:00–22:00"
@@ -11377,8 +11596,11 @@
           ],
           "sun": []
         },
-        "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/horapa",
-        "checkedDate": "2026-11-16"
+        "sourceUrl": "https://naver.me/G8s9Bw0N",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "14:00 / 21:00",
+        "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/horapa",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -11466,8 +11688,10 @@
             "17:00–21:00"
           ]
         },
-        "sourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/halmaejip",
-        "checkedDate": "2026-11-16"
+        "sourceUrl": "https://naver.me/5hua5mDy",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/halmaejip",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -11554,7 +11778,7 @@
           "sun": []
         },
         "sourceUrl": "https://naver.me/xJiB3hRy",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "verification": "naver-place",
         "previousSourceUrl": "https://info.koreacharts.com/tour/2914214/contents.html",
         "lastOrderByDay": {
@@ -11576,7 +11800,8 @@
           }
         },
         "closedDates": [
-          "2027-01-01"
+          "2027-01-01",
+          "2027-01-02"
         ],
         "applyClosures": true
       },
@@ -11662,9 +11887,11 @@
             "11:30–22:00"
           ]
         },
-        "sourceUrl": "https://uyukmi.com/ko",
-        "checkedDate": "2026-11-16",
-        "lastOrder": "21:00"
+        "sourceUrl": "https://naver.me/FioVgoqx",
+        "checkedDate": "2027-01-02",
+        "lastOrder": "21:00",
+        "previousSourceUrl": "https://uyukmi.com/ko",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -11854,8 +12081,13 @@
           "sun": []
         },
         "sourceUrl": "https://naver.me/GWi5BfRs",
-        "checkedDate": "2026-12-18",
-        "lastOrder": "20:25"
+        "checkedDate": "2027-01-02",
+        "lastOrder": "20:25",
+        "closedDates": [
+          "2027-01-02",
+          "2027-01-03"
+        ],
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -11934,7 +12166,8 @@
           ]
         },
         "sourceUrl": "https://naver.me/FHlgRxzX",
-        "checkedDate": "2026-12-18"
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -12011,7 +12244,8 @@
           ]
         },
         "sourceUrl": "https://naver.me/FgHDIDhz",
-        "checkedDate": "2026-12-18"
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -12777,7 +13011,8 @@
           ]
         },
         "sourceUrl": "https://naver.me/x67yPoRJ",
-        "checkedDate": "2026-12-19"
+        "checkedDate": "2027-01-02",
+        "verification": "naver-place"
       },
       "photos": [
         {
@@ -13020,7 +13255,7 @@
           ]
         },
         "sourceUrl": "https://map.naver.com/p/entry/place/1569901520",
-        "checkedDate": "2026-12-25",
+        "checkedDate": "2027-01-02",
         "lastOrder": "20:00",
         "verification": "naver-place",
         "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=HgXvPcEb0F8k",
@@ -13289,10 +13524,10 @@
       "sourceUrl": "https://polle.com/place/4JjLAV/%EC%B6%A9%EB%AC%B4%EC%A7%91",
       "tip": {
         "ko": "갈치조림에 통영식 멍게밥을 곁들여 보세요. 멍게밥은 단독 주문이 어려워요.",
-        "en": "Pair the braised cutlassfish with sea squirt rice, a Tongyeong specialty served as an add-on.",
-        "ja": "太刀魚の煮付けに統営名物のホヤご飯を追加してみてください。ホヤご飯は単品注文不可です。",
-        "zhHans": "炖带鱼配统营特色海鞘饭，海鞘饭需搭配主菜点。",
-        "zhHant": "燉白帶魚配統營特色海鞘飯，海鞘飯需搭配主菜點。"
+        "en": "Try the braised cutlassfish with Tongyeong-style sea squirt rice (멍게밥), served as an add-on.",
+        "ja": "太刀魚の煮付けに統営名物のホヤご飯（멍게밥）を添えてみてください。単品では注文しにくいメニューです。",
+        "zhHans": "推荐炖带鱼搭配统营特色海鞘饭（멍게밥），海鞘饭通常需要搭配主菜点。",
+        "zhHant": "推薦燉白帶魚搭配統營特色海鞘飯（멍게밥），海鞘飯通常需搭配主菜點。"
       },
       "hours": {
         "timeZone": "Asia/Seoul",
@@ -13381,23 +13616,23 @@
         "timeZone": "Asia/Seoul",
         "weekly": {
           "mon": [
-            "10:00–15:30",
+            "10:00–14:30",
             "17:00–21:00"
           ],
           "tue": [
-            "10:00–15:30",
+            "10:00–14:30",
             "17:00–21:00"
           ],
           "wed": [
-            "10:00–15:30",
+            "10:00–14:30",
             "17:00–21:00"
           ],
           "thu": [
-            "10:00–15:30",
+            "10:00–14:30",
             "17:00–21:00"
           ],
           "fri": [
-            "10:00–15:30",
+            "10:00–14:30",
             "17:00–21:00"
           ],
           "sat": [
@@ -13406,8 +13641,23 @@
           ],
           "sun": []
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=7hVyqU2qXf1W",
-        "checkedDate": "2026-12-19"
+        "sourceUrl": "https://map.naver.com/p/entry/place/32770171",
+        "checkedDate": "2027-01-02",
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=7hVyqU2qXf1W",
+        "verification": "naver-place",
+        "specialHoursNotes": {
+          "ko": "공휴일은 토요일과 같은 시간에 운영합니다.",
+          "en": "Public holidays follow Saturday hours.",
+          "ja": "祝日は土曜と同じ営業時間です。",
+          "zhHans": "节假日按周六时间营业。",
+          "zhHant": "國定假日按週六時間營業。",
+          "fr": "Jours fériés aux horaires du samedi.",
+          "es": "Los festivos se aplica el horario del sábado.",
+          "de": "Feiertags gelten die Samstagszeiten.",
+          "id": "Pada hari libur nasional berlaku jam buka hari Sabtu.",
+          "vi": "Ngày lễ áp dụng giờ mở cửa thứ Bảy.",
+          "th": "วันหยุดนักขัตฤกษ์เปิดตามเวลาวันเสาร์"
+        }
       },
       "photos": [
         {
@@ -13559,8 +13809,31 @@
           ],
           "sun": []
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=Te0e56ZL6lxA",
-        "checkedDate": "2026-12-19"
+        "sourceUrl": "https://map.naver.com/p/entry/place/11863403",
+        "checkedDate": "2027-01-02",
+        "lastOrderByDay": {
+          "mon": "14:40 / 20:10",
+          "tue": "14:40 / 20:10",
+          "wed": "14:40 / 20:10",
+          "thu": "14:40 / 20:10",
+          "fri": "14:40 / 20:10",
+          "sat": "19:10"
+        },
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=Te0e56ZL6lxA",
+        "verification": "naver-place",
+        "specialHoursNotes": {
+          "ko": "공휴일에는 브레이크타임이 없습니다.",
+          "en": "No afternoon break on public holidays.",
+          "ja": "祝日は中休みがありません。",
+          "zhHans": "节假日午后不休息。",
+          "zhHant": "國定假日下午不休息。",
+          "fr": "Service continu les jours fériés.",
+          "es": "Sin pausa por la tarde los festivos.",
+          "de": "An Feiertagen keine Nachmittagspause.",
+          "id": "Tanpa jeda siang pada hari libur nasional.",
+          "vi": "Không nghỉ giữa ca vào ngày lễ.",
+          "th": "ไม่มีเวลาพักช่วงบ่ายในวันหยุดนักขัตฤกษ์"
+        }
       },
       "photos": [
         {
@@ -14106,8 +14379,18 @@
           ],
           "sun": []
         },
-        "sourceUrl": "https://www.diningcode.com/profile.php?rid=3Iupq3x5RoJ6",
-        "checkedDate": "2026-12-19"
+        "sourceUrl": "https://map.naver.com/p/entry/place/11679660",
+        "checkedDate": "2027-01-02",
+        "lastOrderByDay": {
+          "mon": "20:30",
+          "tue": "20:30",
+          "wed": "20:30",
+          "thu": "20:30",
+          "fri": "20:30",
+          "sat": "19:30"
+        },
+        "previousSourceUrl": "https://www.diningcode.com/profile.php?rid=3Iupq3x5RoJ6",
+        "verification": "naver-place"
       },
       "photos": [
         {
